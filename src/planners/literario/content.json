@@ -1,0 +1,835 @@
+{
+ "latino": {
+  "intro": "Uma viagem pela América Latina em oito temas. Cada seção traz as indicações da TAG para marcar o que já leu, e um espaço pontilhado para as suas notas.",
+  "temas": [
+   {
+    "id": "realismo-maravilhoso",
+    "title": "Realismo Maravilhoso",
+    "intro": "Quando o extraordinário entra pela porta da cozinha e ninguém se espanta. Autoras e autores que fizeram do insólito uma forma de contar a história do continente.",
+    "books": [
+     {
+      "title": "O jogo da amarelinha",
+      "author": "Julio Cortázar",
+      "country": "Argentina"
+     },
+     {
+      "title": "A invenção de Morel",
+      "author": "Adolfo Bioy Casares",
+      "country": "Argentina"
+     },
+     {
+      "title": "A fúria — e outros contos",
+      "author": "Silvina Ocampo",
+      "country": "Argentina"
+     },
+     {
+      "title": "Pássaros na boca",
+      "author": "Samanta Schweblin",
+      "country": "Argentina"
+     },
+     {
+      "title": "Com armas sonolentas",
+      "author": "Carola Saavedra",
+      "country": "Chile"
+     },
+     {
+      "title": "O reino deste mundo",
+      "author": "Alejo Carpentier",
+      "country": "Cuba"
+     },
+     {
+      "title": "País sem chapéu",
+      "author": "Dany Laferrière",
+      "country": "Haiti"
+     }
+    ],
+    "quote": {
+     "text": "A realidade é que é mágica. Não invento nada.",
+     "author": "Gabriel García Márquez"
+    },
+    "patternSvg": "<svg aria-hidden=\"true\" preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 620 860\" style=\"position: absolute; inset: 0\">\n<defs><pattern id=\"p-realismo\" width=\"92\" height=\"92\" patternUnits=\"userSpaceOnUse\"><circle cx=\"26\" cy=\"28\" r=\"20\" fill=\"#EE4A23\"/><circle cx=\"20\" cy=\"24\" r=\"6\" fill=\"#EFE8D8\"/><circle cx=\"21\" cy=\"25\" r=\"3\" fill=\"#1F3F86\"/><path d=\"M44 28 L58 18 L58 38 Z\" fill=\"#EE4A23\"/><circle cx=\"72\" cy=\"72\" r=\"14\" fill=\"#2E5CB0\"/><circle cx=\"68\" cy=\"69\" r=\"4\" fill=\"#EFE8D8\"/><path d=\"M84 72 L94 64 L94 80 Z\" fill=\"#2E5CB0\"/></pattern></defs>\n<rect width=\"620\" height=\"860\" fill=\"#F4C9A6\"/><rect width=\"620\" height=\"860\" fill=\"url(#p-realismo)\"/></svg>",
+    "panel": "#CF3D14",
+    "titleBg": "#2E5CB0"
+   },
+   {
+    "id": "america-platina",
+    "title": "América Platina",
+    "intro": "Argentina, Uruguai e Paraguai: do Rio da Prata ao Chaco, bibliotecas imaginárias, memória das ditaduras, humor ácido e muita invenção formal.",
+    "books": [
+     {
+      "title": "A cidade ausente",
+      "author": "Ricardo Piglia",
+      "country": "Argentina"
+     },
+     {
+      "title": "Elena sabe",
+      "author": "Claudia Piñeiro",
+      "country": "Argentina"
+     },
+     {
+      "title": "O parque das irmãs magníficas",
+      "author": "Camila Sosa Villada",
+      "country": "Argentina"
+     },
+     {
+      "title": "As noites de flores",
+      "author": "César Aira",
+      "country": "Argentina"
+     },
+     {
+      "title": "Um, dois e já",
+      "author": "Inés Bortagaray",
+      "country": "Uruguai"
+     },
+     {
+      "title": "A vida breve",
+      "author": "Juan Carlos Onetti",
+      "country": "Uruguai"
+     },
+     {
+      "title": "As veias abertas da América Latina",
+      "author": "Eduardo Galeano",
+      "country": "Uruguai"
+     },
+     {
+      "title": "Eu o supremo",
+      "author": "Augusto Roa Bastos",
+      "country": "Paraguai"
+     }
+    ],
+    "quote": {
+     "text": "Sempre imaginei o paraíso como uma espécie de biblioteca.",
+     "author": "Jorge Luis Borges"
+    },
+    "patternSvg": "<svg aria-hidden=\"true\" preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 620 860\" style=\"position: absolute; inset: 0\">\n<defs><pattern id=\"p-platina\" width=\"100\" height=\"100\" patternUnits=\"userSpaceOnUse\"><path d=\"M50 60 Q20 30 22 4 M50 60 Q38 26 44 0 M50 60 Q62 26 56 0 M50 60 Q80 30 78 4\" stroke=\"#EE4A23\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M0 100 Q-30 70 -28 44 M0 100 Q30 70 28 44 M100 100 Q70 70 72 44 M100 100 Q130 70 128 44\" stroke=\"#2E5CB0\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"64\" r=\"7\" fill=\"#1F3F86\"/></pattern></defs>\n<rect width=\"620\" height=\"860\" fill=\"#A8C3DC\"/><rect width=\"620\" height=\"860\" fill=\"url(#p-platina)\"/></svg>",
+    "panel": "#2E5CB0",
+    "titleBg": "#CF3D14"
+   },
+   {
+    "id": "literatura-dos-povos-originarios",
+    "title": "Literatura dos Povos Originários",
+    "intro": "Vozes indígenas de norte a sul do continente: mitos de fundação, oralidade transformada em escrita e literatura como gesto de resistência.",
+    "books": [
+     {
+      "title": "Nós: uma antologia de literatura indígena",
+      "author": "Vários autores",
+      "country": "Brasil"
+     },
+     {
+      "title": "Popol Vuh — o esplendor da palavra antiga dos Maias-Quiché de Quauhtlemallan: aurora sangrenta, história e mito",
+      "author": "",
+      "country": "Guatemala"
+     },
+     {
+      "title": "Manchay Puytu: El amor que quiso ocultar Dios",
+      "author": "Néstor Taboada Terán",
+      "country": "Bolívia"
+     },
+     {
+      "title": "Walinto",
+      "author": "Graciela Huinao",
+      "country": "Chile"
+     },
+     {
+      "title": "Contos indígenas brasileiros",
+      "author": "Daniel Munduruku",
+      "country": "Brasil"
+     },
+     {
+      "title": "Coração na aldeia, pés no mundo",
+      "author": "Auritha Tabajara",
+      "country": "Brasil"
+     },
+     {
+      "title": "Tenochtitlan",
+      "author": "José León Sánchez",
+      "country": "Costa Rica"
+     },
+     {
+      "title": "Teya, un corazón de mujer",
+      "author": "Marisol Ceh Moo",
+      "country": "México"
+     }
+    ],
+    "quote": {
+     "text": "Não tive medo de lutar pela liberdade do meu povo.",
+     "author": "Juana Azurduy"
+    },
+    "patternSvg": "<svg aria-hidden=\"true\" preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 620 860\" style=\"position: absolute; inset: 0\">\n<defs><pattern id=\"p-povos\" width=\"80\" height=\"80\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 30 L10 20 L20 30 L30 20 L40 30 L50 20 L60 30 L70 20 L80 30\" stroke=\"#EE4A23\" stroke-width=\"6\" fill=\"none\"/><rect x=\"30\" y=\"50\" width=\"20\" height=\"20\" fill=\"#F4C9A6\" transform=\"rotate(45 40 60)\"/><circle cx=\"40\" cy=\"60\" r=\"4\" fill=\"#2E5CB0\"/></pattern></defs>\n<rect width=\"620\" height=\"860\" fill=\"#2E5CB0\"/><rect width=\"620\" height=\"860\" fill=\"url(#p-povos)\"/></svg>",
+    "panel": "#CF3D14",
+    "titleBg": "#CF3D14"
+   },
+   {
+    "id": "america-andina",
+    "title": "América Andina",
+    "intro": "A cordilheira como paisagem e personagem: cosmologias andinas, conflitos políticos, clássicos indigenistas e a nova safra do horror latino-americano.",
+    "books": [
+     {
+      "title": "Terra fresca da sua tumba",
+      "author": "Giovanna Rivero",
+      "country": "Bolívia"
+     },
+     {
+      "title": "Poeta chileno",
+      "author": "Alejandro Zambra",
+      "country": "Chile"
+     },
+     {
+      "title": "A noiva escura",
+      "author": "Laura Restrepo",
+      "country": "Colômbia"
+     },
+     {
+      "title": "Os rios profundos",
+      "author": "José María Arguedas",
+      "country": "Peru"
+     },
+     {
+      "title": "Huasipungo",
+      "author": "Jorge Icaza",
+      "country": "Equador"
+     },
+     {
+      "title": "Mandíbula",
+      "author": "Mónica Ojeda",
+      "country": "Equador"
+     },
+     {
+      "title": "Noite em Caracas",
+      "author": "Karina Sainz Borgo",
+      "country": "Venezuela"
+     },
+     {
+      "title": "A doença",
+      "author": "Alberto Barrera Tyszka",
+      "country": "Venezuela"
+     }
+    ],
+    "quote": {
+     "text": "O medo é uma emoção. E é a prova de que o primitivo nos habita.",
+     "author": "Mónica Ojeda"
+    },
+    "patternSvg": "<svg aria-hidden=\"true\" preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 620 860\" style=\"position: absolute; inset: 0\">\n<defs><pattern id=\"p-andina\" width=\"86\" height=\"86\" patternUnits=\"userSpaceOnUse\"><g transform=\"rotate(-18 43 43)\"><ellipse cx=\"31\" cy=\"34\" rx=\"15\" ry=\"20\" fill=\"#EE4A23\"/><ellipse cx=\"55\" cy=\"34\" rx=\"15\" ry=\"20\" fill=\"#EE4A23\"/><ellipse cx=\"33\" cy=\"58\" rx=\"9\" ry=\"11\" fill=\"#EE4A23\"/><ellipse cx=\"53\" cy=\"58\" rx=\"9\" ry=\"11\" fill=\"#EE4A23\"/><rect x=\"41\" y=\"24\" width=\"4\" height=\"44\" rx=\"2\" fill=\"#1F3F86\"/></g></pattern></defs>\n<rect width=\"620\" height=\"860\" fill=\"#A8C3DC\"/><rect width=\"620\" height=\"860\" fill=\"url(#p-andina)\"/></svg>",
+    "panel": "#2E5CB0",
+    "titleBg": "#CF3D14"
+   },
+   {
+    "id": "poesia",
+    "title": "Poesia",
+    "intro": "Versos que dão nome novo ao mundo: de Gabriela Mistral a Alejandra Pizarnik, a poesia que atravessa o continente em sete livros.",
+    "books": [
+     {
+      "title": "Poesia completa",
+      "author": "Alejandra Pizarnik",
+      "country": "Argentina"
+     },
+     {
+      "title": "Poemas escolhidos",
+      "author": "Gabriela Mistral",
+      "country": "Chile"
+     },
+     {
+      "title": "A universidade desconhecida",
+      "author": "Roberto Bolaño",
+      "country": "Chile"
+     },
+     {
+      "title": "Antologia",
+      "author": "José Martí",
+      "country": "Cuba"
+     },
+     {
+      "title": "O labirinto da solidão",
+      "author": "Octavio Paz",
+      "country": "México"
+     },
+     {
+      "title": "As núpcias silenciosas",
+      "author": "Lourdes Espínola",
+      "country": "Paraguai"
+     },
+     {
+      "title": "Poemas humanos",
+      "author": "César Vallejo",
+      "country": "Peru"
+     }
+    ],
+    "quote": {
+     "text": "O poeta não cumpre sua palavra se não muda o nome das coisas.",
+     "author": "Nicanor Parra"
+    },
+    "patternSvg": "<svg aria-hidden=\"true\" preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 620 860\" style=\"position: absolute; inset: 0\">\n<defs><pattern id=\"p-poesia\" width=\"110\" height=\"110\" patternUnits=\"userSpaceOnUse\"><path d=\"M30 105 L30 60 M30 72 L46 56\" stroke=\"#2E5CB0\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"30\" cy=\"44\" rx=\"26\" ry=\"16\" fill=\"#EE4A23\"/><ellipse cx=\"50\" cy=\"52\" rx=\"14\" ry=\"9\" fill=\"#F59A5B\"/><path d=\"M85 50 L85 20\" stroke=\"#2E5CB0\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"85\" cy=\"16\" rx=\"18\" ry=\"11\" fill=\"#F59A5B\"/></pattern></defs>\n<rect width=\"620\" height=\"860\" fill=\"#F6EFE2\"/><rect width=\"620\" height=\"860\" fill=\"url(#p-poesia)\"/></svg>",
+    "panel": "#CF3D14",
+    "titleBg": "#2E5CB0"
+   },
+   {
+    "id": "america-central",
+    "title": "América Central",
+    "intro": "Pequena no mapa, imensa na literatura: romances de ditador, vulcões, guerrilhas e o microconto levado à perfeição.",
+    "books": [
+     {
+      "title": "Poemas clandestinos",
+      "author": "Roque Dalton",
+      "country": "El Salvador"
+     },
+     {
+      "title": "O senhor presidente",
+      "author": "Miguel Ángel Asturias",
+      "country": "Guatemala"
+     },
+     {
+      "title": "O boxeador polaco",
+      "author": "Eduardo Halfon",
+      "country": "Guatemala"
+     },
+     {
+      "title": "Obras completas (e outros contos)",
+      "author": "Augusto Monterroso",
+      "country": "Honduras/Guatemala"
+     },
+     {
+      "title": "Prisión verde",
+      "author": "Ramón Amaya Amador",
+      "country": "Honduras"
+     },
+     {
+      "title": "A mulher habitada",
+      "author": "Gioconda Belli",
+      "country": "Nicarágua"
+     },
+     {
+      "title": "Poemas",
+      "author": "Rubén Darío",
+      "country": "Nicarágua"
+     },
+     {
+      "title": "Universos breves: antologia do microconto de língua espanhola",
+      "author": "",
+      "country": "vários autores e países"
+     }
+    ],
+    "quote": {
+     "text": "Um leitor aborrecido é o fracasso do escritor.",
+     "author": "Augusto Monterroso"
+    },
+    "patternSvg": "<svg aria-hidden=\"true\" preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 620 860\" style=\"position: absolute; inset: 0\">\n<defs><pattern id=\"p-central\" width=\"96\" height=\"96\" patternUnits=\"userSpaceOnUse\"><path d=\"M20 70 Q20 30 48 26 Q40 50 20 70 Z\" fill=\"#2E5CB0\"/><path d=\"M48 26 Q76 30 76 70 Q56 50 48 26 Z\" fill=\"#1F3F86\"/><circle cx=\"48\" cy=\"22\" r=\"6\" fill=\"#EE4A23\"/><path d=\"M0 96 Q12 80 24 96\" fill=\"#EE4A23\"/><path d=\"M72 96 Q84 80 96 96\" fill=\"#EE4A23\"/></pattern></defs>\n<rect width=\"620\" height=\"860\" fill=\"#F4C9A6\"/><rect width=\"620\" height=\"860\" fill=\"url(#p-central)\"/></svg>",
+    "panel": "#CF3D14",
+    "titleBg": "#2E5CB0"
+   },
+   {
+    "id": "literatura-por-mulheres",
+    "title": "Literatura por Mulheres",
+    "intro": "Autoras que reescrevem corpo, família, maternidade e memória a partir das próprias vozes — de clássicos venezuelanos à nova ficção chilena e colombiana.",
+    "books": [
+     {
+      "title": "Garotas mortas",
+      "author": "Selva Almada",
+      "country": "Argentina"
+     },
+     {
+      "title": "Contra os filhos",
+      "author": "Lina Meruane",
+      "country": "Chile"
+     },
+     {
+      "title": "A cachorra",
+      "author": "Pilar Quintana",
+      "country": "Colômbia"
+     },
+     {
+      "title": "Cartas para a minha mãe",
+      "author": "Teresa Cárdenas",
+      "country": "Cuba"
+     },
+     {
+      "title": "O corpo em que nasci",
+      "author": "Guadalupe Nettel",
+      "country": "México"
+     },
+     {
+      "title": "Antes da liberdade",
+      "author": "Julia Alvarez",
+      "country": "República Dominicana"
+     },
+     {
+      "title": "Espaços íntimos",
+      "author": "Cristina Peri Rossi",
+      "country": "Uruguai"
+     },
+     {
+      "title": "Ifigênia",
+      "author": "Teresa de la Parra",
+      "country": "Venezuela"
+     }
+    ],
+    "quote": {
+     "text": "O inevitável não é menos chocante só porque é inevitável.",
+     "author": "Jamaica Kincaid"
+    },
+    "patternSvg": "<svg aria-hidden=\"true\" preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 620 860\" style=\"position: absolute; inset: 0\">\n<defs><pattern id=\"p-mulheres\" width=\"96\" height=\"96\" patternUnits=\"userSpaceOnUse\"><g fill=\"#2E5CB0\"><ellipse cx=\"48\" cy=\"22\" rx=\"10\" ry=\"18\"/><ellipse cx=\"48\" cy=\"74\" rx=\"10\" ry=\"18\"/><ellipse cx=\"22\" cy=\"48\" rx=\"18\" ry=\"10\"/><ellipse cx=\"74\" cy=\"48\" rx=\"18\" ry=\"10\"/></g><circle cx=\"48\" cy=\"48\" r=\"9\" fill=\"#F4C9A6\"/><circle cx=\"0\" cy=\"0\" r=\"8\" fill=\"#F4C9A6\"/><circle cx=\"96\" cy=\"96\" r=\"8\" fill=\"#F4C9A6\"/></pattern></defs>\n<rect width=\"620\" height=\"860\" fill=\"#EE4A23\"/><rect width=\"620\" height=\"860\" fill=\"url(#p-mulheres)\"/></svg>",
+    "panel": "#2E5CB0",
+    "titleBg": "#2E5CB0"
+   },
+   {
+    "id": "mexico-e-caribe",
+    "title": "México e Caribe",
+    "intro": "Entre o deserto e o mar: cozinhas que guardam segredos, ilhas, diásporas, revoluções e a memória da escravidão no Caribe.",
+    "books": [
+     {
+      "title": "Festa no covil",
+      "author": "Juan Pablo Villalobos",
+      "country": "México"
+     },
+     {
+      "title": "Como água para chocolate",
+      "author": "Laura Esquivel",
+      "country": "México"
+     },
+     {
+      "title": "As lembranças do porvir",
+      "author": "Elena Garro",
+      "country": "México"
+     },
+     {
+      "title": "Nunca fui primeira-dama",
+      "author": "Wendy Guerra",
+      "country": "Cuba"
+     },
+     {
+      "title": "Clara da luz do mar",
+      "author": "Edwidge Danticat",
+      "country": "Haiti"
+     },
+     {
+      "title": "A fantástica vida breve de Oscar Wao",
+      "author": "Junot Díaz",
+      "country": "Rep. Dominicana"
+     },
+     {
+      "title": "O escravo do governador",
+      "author": "Serge Patient",
+      "country": "Guiana Francesa"
+     },
+     {
+      "title": "Omeros",
+      "author": "Derek Walcott",
+      "country": "Santa Lúcia"
+     }
+    ],
+    "quote": {
+     "text": "Quando o homem deixar de sonhar, toda a humanidade será derrotada.",
+     "author": "Leonardo Padura"
+    },
+    "patternSvg": "<svg aria-hidden=\"true\" preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 620 860\" style=\"position: absolute; inset: 0\">\n<defs><pattern id=\"p-mexico\" width=\"104\" height=\"104\" patternUnits=\"userSpaceOnUse\"><rect x=\"38\" y=\"22\" width=\"20\" height=\"62\" rx=\"10\" fill=\"#F4C9A6\"/><rect x=\"18\" y=\"40\" width=\"14\" height=\"30\" rx=\"7\" fill=\"#F4C9A6\"/><rect x=\"64\" y=\"34\" width=\"14\" height=\"28\" rx=\"7\" fill=\"#F4C9A6\"/><circle cx=\"48\" cy=\"18\" r=\"7\" fill=\"#EE4A23\"/><path d=\"M0 98 Q13 88 26 98 T52 98 T78 98 T104 98\" stroke=\"#A8C3DC\" stroke-width=\"4\" fill=\"none\"/></pattern></defs>\n<rect width=\"620\" height=\"860\" fill=\"#2E5CB0\"/><rect width=\"620\" height=\"860\" fill=\"url(#p-mexico)\"/></svg>",
+    "panel": "#CF3D14",
+    "titleBg": "#CF3D14"
+   }
+  ]
+ },
+ "leste": {
+  "intro": "Depois da América Latina, a viagem segue para o Leste Asiático. Oito territórios, sete grandes eixos de leitura e espaço de sobra para planejar, anotar e registrar o que cada livro deixou.",
+  "quote": {
+   "text": "Quanto mais lemos, mais empáticos nós ficamos.",
+   "author": "Hwang Bo-reum"
+  },
+  "territorios": [
+   "China",
+   "Japão",
+   "Mongólia",
+   "Coreia do Norte",
+   "Coreia do Sul",
+   "Hong Kong",
+   "Macau",
+   "Taiwan"
+  ],
+  "eixos": [
+   {
+    "id": "memoria-e-identidade",
+    "number": 1,
+    "title": "Memória e Identidade",
+    "intro": "Lembrar não é só recuperar acontecimentos: é interpretá-los. Memórias pessoais e coletivas — perdas, guerras, revoluções, repressão — moldam quem somos, e a identidade se elabora no encontro com o outro.",
+    "color": "#24766F",
+    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#E4566E\"/><path d=\"M50 80 L14 40 A50 50 0 0 1 86 40 Z\" fill=\"#E4566E\"/><path d=\"M50 80 L30 38 M50 80 L50 32 M50 80 L70 38\" stroke=\"#F1E8D6\" stroke-width=\"3\"/></svg>",
+    "books": [
+     {
+      "title": "Irmãos",
+      "author": "Yu Hua"
+     },
+     {
+      "title": "A mulher que chora",
+      "author": "Su Tong"
+     },
+     {
+      "title": "Impostora",
+      "author": "R. F. Kuang"
+     },
+     {
+      "title": "Kokoro",
+      "author": "Natsume Soseki"
+     },
+     {
+      "title": "Sul da fronteira, oeste do sol",
+      "author": "Haruki Murakami",
+      "note": "Enviado na TAG Curadoria"
+     },
+     {
+      "title": "Beleza e tristeza",
+      "author": "Yasunari Kawabata"
+     },
+     {
+      "title": "Atos humanos",
+      "author": "Han Kang"
+     },
+     {
+      "title": "A história de Hong Gildong",
+      "author": "Heo Gyun"
+     },
+     {
+      "title": "Um rio na escuridão",
+      "author": "Masaji Ishikawa",
+      "note": "Enviado na TAG Inéditos"
+     }
+    ],
+    "quote": {
+     "text": "Só agora podia, enfim, expressar a felicidade que sentia.",
+     "author": "Yu Hua, Irmãos"
+    }
+   },
+   {
+    "id": "corpos",
+    "number": 2,
+    "title": "Corpos",
+    "intro": "O corpo raramente é só biológico: é metáfora, disciplina e campo de tensão social — lugar onde se inscrevem desejo, violência, memória e resistência, ora submetido às normas, ora rebelado contra elas.",
+    "color": "#24766F",
+    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#3F9C6B\"/><rect x=\"24\" y=\"24\" width=\"52\" height=\"52\" rx=\"10\" fill=\"none\" stroke=\"#E4566E\" stroke-width=\"5\" transform=\"rotate(45 50 50)\"/><circle cx=\"50\" cy=\"50\" r=\"9\" fill=\"#3F9C6B\"/></svg>",
+    "books": [
+     {
+      "title": "A vegetariana",
+      "author": "Han Kang"
+     },
+     {
+      "title": "Coelho maldito",
+      "author": "Bora Chung"
+     },
+     {
+      "title": "O pavilhão dourado",
+      "author": "Yukio Mishima"
+     },
+     {
+      "title": "Morte em pleno verão",
+      "author": "Yukio Mishima"
+     },
+     {
+      "title": "Voragem",
+      "author": "Junichiro Tanizaki",
+      "note": "Enviado na TAG Curadoria"
+     },
+     {
+      "title": "A casa das belas adormecidas",
+      "author": "Yasunari Kawabata"
+     },
+     {
+      "title": "As rãs",
+      "author": "Mo Yan"
+     },
+     {
+      "title": "O sonho da aldeia Ding",
+      "author": "Yan Lianke"
+     },
+     {
+      "title": "Crônica de um vendedor de sangue",
+      "author": "Yu Hua"
+     },
+     {
+      "title": "Histórias de amor no novo milênio",
+      "author": "Can Xue"
+     }
+    ],
+    "quote": {
+     "text": "O amor lhe parecia uma montanha distante e misteriosa.",
+     "author": "Juhea Kim, Como tigres na neve"
+    }
+   },
+   {
+    "id": "tradicao-e-familias",
+    "number": 3,
+    "title": "Tradição e Famílias",
+    "intro": "A tradição confucionista — piedade filial, hierarquia entre gerações, harmonia coletiva — moldou política e imaginação literária. Hoje, a família segue como espaço de conflito, reinvenção e diálogo entre passado e presente.",
+    "color": "#24766F",
+    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#F3B33D\"/><rect x=\"44\" y=\"12\" width=\"12\" height=\"8\" fill=\"#1E4F4B\"/><ellipse cx=\"50\" cy=\"50\" rx=\"26\" ry=\"32\" fill=\"#F3B33D\"/><path d=\"M36 30 Q50 50 36 70 M64 30 Q50 50 64 70\" stroke=\"#E4566E\" stroke-width=\"3\" fill=\"none\"/><rect x=\"44\" y=\"80\" width=\"12\" height=\"8\" fill=\"#1E4F4B\"/></svg>",
+    "books": [
+     {
+      "title": "As filhas sem nome",
+      "author": "Xinran"
+     },
+     {
+      "title": "Viver",
+      "author": "Yu Hua"
+     },
+     {
+      "title": "Cisnes selvagens",
+      "author": "Jung Chang"
+     },
+     {
+      "title": "As irmãs Makioka",
+      "author": "Junichiro Tanizaki"
+     },
+     {
+      "title": "Uma questão pessoal",
+      "author": "Kenzaburo Oe"
+     },
+     {
+      "title": "Há quem prefira urtigas",
+      "author": "Junichiro Tanizaki"
+     },
+     {
+      "title": "Contos contemporâneos coreanos",
+      "author": "Vários"
+     },
+     {
+      "title": "O bom filho",
+      "author": "You-jeong Jeong",
+      "note": "Enviado na TAG Inéditos"
+     },
+     {
+      "title": "Amor e dedinhos de pé",
+      "author": "Henrique de Senna Fernandes"
+     }
+    ],
+    "quote": {
+     "text": "É porque somos irmãos. Mesmo que hoje fosse o fim do mundo, continuaríamos sendo irmãos.",
+     "author": "Yu Hua, Irmãos"
+    }
+   },
+   {
+    "id": "questoes-do-eu-e-da-impermanencia",
+    "number": 4,
+    "title": "Questões do Eu e da Impermanência",
+    "intro": "O budismo atravessa a literatura da região e dá corpo à mutabilidade do eu e à impermanência — não como abstração, mas como experiência comum: envelhecer, perder alguém, mudar de casa, viver as estações.",
+    "color": "#24766F",
+    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#D9D2EC\"/><path d=\"M10 90 Q40 60 90 20\" stroke=\"#1E4F4B\" stroke-width=\"4\" fill=\"none\"/><g fill=\"#E4566E\"><circle cx=\"40\" cy=\"58\" r=\"8\"/><circle cx=\"62\" cy=\"40\" r=\"8\"/><circle cx=\"80\" cy=\"28\" r=\"6\"/><circle cx=\"26\" cy=\"74\" r=\"6\"/></g></svg>",
+    "books": [
+     {
+      "title": "Kafka à beira-mar",
+      "author": "Haruki Murakami"
+     },
+     {
+      "title": "Caçando carneiros",
+      "author": "Haruki Murakami"
+     },
+     {
+      "title": "Um grito de amor do centro do mundo",
+      "author": "Kyoichi Katayama"
+     },
+     {
+      "title": "O livro branco",
+      "author": "Han Kang"
+     },
+     {
+      "title": "A inconveniente loja de conveniência",
+      "author": "Kim Ho-yeon"
+     },
+     {
+      "title": "Enterro celestial",
+      "author": "Xinran"
+     },
+     {
+      "title": "A festa de um homem só",
+      "author": "Lao Ma"
+     },
+     {
+      "title": "Esforços olímpicos",
+      "author": "Anelise Chen"
+     }
+    ],
+    "quote": {
+     "text": "A palavra ‘Mamãe’ é familiar e esconde um apelo: por favor, tome conta de mim.",
+     "author": "Kyung-sook Shin, Por favor, cuide da mamãe"
+    }
+   },
+   {
+    "id": "imperialismos",
+    "number": 5,
+    "title": "Imperialismos",
+    "intro": "De um lado, a memória dos que foram impérios; do outro, a voz dos que foram conquistados e colonizados. Nostalgia imperial e resistência convivem na mesma paisagem narrativa — do Japão de Oe à Coreia ocupada e à Macau luso-chinesa.",
+    "color": "#24766F",
+    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#E4566E\"/><path d=\"M0 90 L38 30 L56 58 L70 40 L100 90 Z\" fill=\"#3F9C6B\"/><path d=\"M38 30 L30 43 L46 43 Z\" fill=\"#F1E8D6\"/><circle cx=\"78\" cy=\"22\" r=\"10\" fill=\"#E4566E\"/></svg>",
+    "books": [
+     {
+      "title": "Morte na água",
+      "author": "Kenzaburo Oe"
+     },
+     {
+      "title": "Neve de primavera",
+      "author": "Yukio Mishima"
+     },
+     {
+      "title": "Como tigres na neve",
+      "author": "Juhea Kim"
+     },
+     {
+      "title": "A trança feiticeira",
+      "author": "Henrique de Senna Fernandes"
+     },
+     {
+      "title": "Nam Van: contos de Macau",
+      "author": "Henrique de Senna Fernandes"
+     },
+     {
+      "title": "Na terra do cervo branco",
+      "author": "Chen Zhongshi"
+     },
+     {
+      "title": "A Guerra da Papoula",
+      "author": "R. F. Kuang"
+     }
+    ],
+    "quote": {
+     "text": "Neles se sente com penetrante intensidade a passagem das estações.",
+     "author": "Junichiro Tanizaki, Em louvor da sombra"
+    }
+   },
+   {
+    "id": "modernismos",
+    "number": 6,
+    "title": "Modernismos",
+    "intro": "Em Xangai, Tóquio e Seul, a modernidade literária nasceu do cruzamento entre referências ocidentais e urgências locais: industrialização, guerras e colonização fizeram do modernismo asiático também um gesto político.",
+    "color": "#24766F",
+    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#3F9C6B\"/><path d=\"M0 70 Q15 40 30 60 Q45 80 60 55 Q75 30 100 50 L100 100 L0 100 Z\" fill=\"#2E9A92\"/><path d=\"M10 64 Q20 52 30 60\" stroke=\"#F1E8D6\" stroke-width=\"3\" fill=\"none\"/></svg>",
+    "books": [
+     {
+      "title": "O garoto do riquixá",
+      "author": "Lao She"
+     },
+     {
+      "title": "O diário de um louco: contos completos de Lu Xun",
+      "author": "Lu Xun",
+      "note": "Enviado na TAG Curadoria"
+     },
+     {
+      "title": "Balzac e a costureirinha chinesa",
+      "author": "Dai Sijie"
+     },
+     {
+      "title": "A cozinha da revolução",
+      "author": "Ma Jian"
+     },
+     {
+      "title": "Olho-de-corvo: e outras obras de Yi Sang",
+      "author": "Yi Sang"
+     },
+     {
+      "title": "Pachinko",
+      "author": "Min Jin Lee"
+     },
+     {
+      "title": "Adeus, meu livro!",
+      "author": "Kenzaburo Oe"
+     },
+     {
+      "title": "A fábrica",
+      "author": "Hiroko Oyamada"
+     },
+     {
+      "title": "A gangue escarlate de Asakusa",
+      "author": "Yasunari Kawabata"
+     }
+    ],
+    "quote": {
+     "text": "Elas demonstravam com o corpo que estavam ouvindo atentamente.",
+     "author": "Kyung-sook Shin, Por favor, cuide da mamãe"
+    }
+   },
+   {
+    "id": "espacos-e-natureza",
+    "number": 7,
+    "title": "Espaços e Natureza",
+    "intro": "Paisagens que não são só cenário: montanhas e rios como travessia espiritual, o cosmos como palco da sobrevivência humana, a neve e a duna como estados de espírito, e casas e cidades como memória do que se perdeu.",
+    "color": "#24766F",
+    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#F3B33D\"/><path d=\"M0 90 L38 30 L56 58 L70 40 L100 90 Z\" fill=\"#3F9C6B\"/><path d=\"M38 30 L30 43 L46 43 Z\" fill=\"#F1E8D6\"/><circle cx=\"78\" cy=\"22\" r=\"10\" fill=\"#E4566E\"/></svg>",
+    "books": [
+     {
+      "title": "A montanha da alma",
+      "author": "Gao Xingjian"
+     },
+     {
+      "title": "O fim da morte (Livro 3 da saga O problema dos três corpos)",
+      "author": "Cixin Liu"
+     },
+     {
+      "title": "O país das neves",
+      "author": "Yasunari Kawabata"
+     },
+     {
+      "title": "A mulher das dunas",
+      "author": "Kobo Abe"
+     },
+     {
+      "title": "Em louvor da sombra",
+      "author": "Junichiro Tanizaki"
+     },
+     {
+      "title": "Odisseia estelar",
+      "author": "Kim Bo-Young"
+     },
+     {
+      "title": "Sem despedidas",
+      "author": "Han Kang"
+     }
+    ],
+    "quote": {
+     "text": "Como não somos cientistas, podemos utilizar outros meios para tal. Como, por exemplo, o amor.",
+     "author": "Kyoichi Katayama, Um grito de amor do centro do mundo"
+    }
+   }
+  ],
+  "glossario": [
+   {
+    "lang": "mn",
+    "chars": "ᠮᠣᠩᠭᠣᠯ",
+    "romanization": "Mongólia",
+    "meaning": "Escrita mongol tradicional, grafada na vertical."
+   },
+   {
+    "lang": "zh",
+    "chars": "文学",
+    "romanization": "wénxué",
+    "meaning": "“Literatura”, em mandarim."
+   },
+   {
+    "lang": "zh",
+    "chars": "書道",
+    "romanization": "shodō",
+    "meaning": "“Caligrafia”, em japonês."
+   },
+   {
+    "lang": "ko",
+    "chars": "문학",
+    "romanization": "munhak",
+    "meaning": "“Literatura”, em coreano."
+   },
+   {
+    "lang": "zh",
+    "chars": "香港",
+    "romanization": "Hong Kong",
+    "meaning": "Caracteres chineses dos letreiros da cidade."
+   }
+  ],
+  "monthIcons": [
+   "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#E4566E\"/><rect x=\"44\" y=\"12\" width=\"12\" height=\"8\" fill=\"#1E4F4B\"/><ellipse cx=\"50\" cy=\"50\" rx=\"26\" ry=\"32\" fill=\"#F3B33D\"/><path d=\"M36 30 Q50 50 36 70 M64 30 Q50 50 64 70\" stroke=\"#E4566E\" stroke-width=\"3\" fill=\"none\"/><rect x=\"44\" y=\"80\" width=\"12\" height=\"8\" fill=\"#1E4F4B\"/></svg>",
+   "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#F3B33D\"/><path d=\"M10 90 Q40 60 90 20\" stroke=\"#1E4F4B\" stroke-width=\"4\" fill=\"none\"/><g fill=\"#E4566E\"><circle cx=\"40\" cy=\"58\" r=\"8\"/><circle cx=\"62\" cy=\"40\" r=\"8\"/><circle cx=\"80\" cy=\"28\" r=\"6\"/><circle cx=\"26\" cy=\"74\" r=\"6\"/></g></svg>",
+   "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#3F9C6B\"/><path d=\"M50 80 L14 40 A50 50 0 0 1 86 40 Z\" fill=\"#E4566E\"/><path d=\"M50 80 L30 38 M50 80 L50 32 M50 80 L70 38\" stroke=\"#F1E8D6\" stroke-width=\"3\"/></svg>",
+   "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#D9D2EC\"/><rect x=\"24\" y=\"24\" width=\"52\" height=\"52\" rx=\"10\" fill=\"none\" stroke=\"#E4566E\" stroke-width=\"5\" transform=\"rotate(45 50 50)\"/><circle cx=\"50\" cy=\"50\" r=\"9\" fill=\"#3F9C6B\"/></svg>",
+   "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#E4566E\"/><path d=\"M0 90 L38 30 L56 58 L70 40 L100 90 Z\" fill=\"#3F9C6B\"/><path d=\"M38 30 L30 43 L46 43 Z\" fill=\"#F1E8D6\"/><circle cx=\"78\" cy=\"22\" r=\"10\" fill=\"#E4566E\"/></svg>",
+   "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#F3B33D\"/><path d=\"M0 70 Q15 40 30 60 Q45 80 60 55 Q75 30 100 50 L100 100 L0 100 Z\" fill=\"#2E9A92\"/><path d=\"M10 64 Q20 52 30 60\" stroke=\"#F1E8D6\" stroke-width=\"3\" fill=\"none\"/></svg>",
+   "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#3F9C6B\"/><rect x=\"44\" y=\"12\" width=\"12\" height=\"8\" fill=\"#1E4F4B\"/><ellipse cx=\"50\" cy=\"50\" rx=\"26\" ry=\"32\" fill=\"#F3B33D\"/><path d=\"M36 30 Q50 50 36 70 M64 30 Q50 50 64 70\" stroke=\"#E4566E\" stroke-width=\"3\" fill=\"none\"/><rect x=\"44\" y=\"80\" width=\"12\" height=\"8\" fill=\"#1E4F4B\"/></svg>",
+   "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#D9D2EC\"/><path d=\"M10 90 Q40 60 90 20\" stroke=\"#1E4F4B\" stroke-width=\"4\" fill=\"none\"/><g fill=\"#E4566E\"><circle cx=\"40\" cy=\"58\" r=\"8\"/><circle cx=\"62\" cy=\"40\" r=\"8\"/><circle cx=\"80\" cy=\"28\" r=\"6\"/><circle cx=\"26\" cy=\"74\" r=\"6\"/></g></svg>",
+   "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#E4566E\"/><path d=\"M50 80 L14 40 A50 50 0 0 1 86 40 Z\" fill=\"#E4566E\"/><path d=\"M50 80 L30 38 M50 80 L50 32 M50 80 L70 38\" stroke=\"#F1E8D6\" stroke-width=\"3\"/></svg>",
+   "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#F3B33D\"/><rect x=\"24\" y=\"24\" width=\"52\" height=\"52\" rx=\"10\" fill=\"none\" stroke=\"#E4566E\" stroke-width=\"5\" transform=\"rotate(45 50 50)\"/><circle cx=\"50\" cy=\"50\" r=\"9\" fill=\"#3F9C6B\"/></svg>",
+   "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#3F9C6B\"/><path d=\"M0 90 L38 30 L56 58 L70 40 L100 90 Z\" fill=\"#3F9C6B\"/><path d=\"M38 30 L30 43 L46 43 Z\" fill=\"#F1E8D6\"/><circle cx=\"78\" cy=\"22\" r=\"10\" fill=\"#E4566E\"/></svg>",
+   "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#D9D2EC\"/><path d=\"M0 70 Q15 40 30 60 Q45 80 60 55 Q75 30 100 50 L100 100 L0 100 Z\" fill=\"#2E9A92\"/><path d=\"M10 64 Q20 52 30 60\" stroke=\"#F1E8D6\" stroke-width=\"3\" fill=\"none\"/></svg>"
+  ]
+ },
+ "latinoCapa": "<div style=\"position: relative; width: 620px; height: 860px; overflow: hidden; background: #EE4A23; font-family: Outfit, 'Helvetica Neue', Arial, sans-serif\">\n<div style=\"position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr))\">\n<div style=\"overflow: hidden\"><svg aria-hidden=\"true\" viewBox=\"0 0 184 184\" style=\"width: 100%; height: 100%; display: block\"><defs><pattern id=\"c0\" width=\"92\" height=\"92\" patternUnits=\"userSpaceOnUse\"><circle cx=\"26\" cy=\"28\" r=\"20\" fill=\"#EE4A23\"/><circle cx=\"20\" cy=\"24\" r=\"6\" fill=\"#EFE8D8\"/><circle cx=\"21\" cy=\"25\" r=\"3\" fill=\"#1F3F86\"/><path d=\"M44 28 L58 18 L58 38 Z\" fill=\"#EE4A23\"/><circle cx=\"72\" cy=\"72\" r=\"14\" fill=\"#2E5CB0\"/><circle cx=\"68\" cy=\"69\" r=\"4\" fill=\"#EFE8D8\"/><path d=\"M84 72 L94 64 L94 80 Z\" fill=\"#2E5CB0\"/></pattern></defs><rect width=\"184\" height=\"184\" fill=\"#F4C9A6\"/><rect width=\"184\" height=\"184\" fill=\"url(#c0)\"/></svg></div>\n<div style=\"overflow: hidden\"><svg aria-hidden=\"true\" viewBox=\"0 0 200 200\" style=\"width: 100%; height: 100%; display: block\"><defs><pattern id=\"c1\" width=\"100\" height=\"100\" patternUnits=\"userSpaceOnUse\"><path d=\"M50 60 Q20 30 22 4 M50 60 Q38 26 44 0 M50 60 Q62 26 56 0 M50 60 Q80 30 78 4\" stroke=\"#EE4A23\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M0 100 Q-30 70 -28 44 M0 100 Q30 70 28 44 M100 100 Q70 70 72 44 M100 100 Q130 70 128 44\" stroke=\"#2E5CB0\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"64\" r=\"7\" fill=\"#1F3F86\"/></pattern></defs><rect width=\"200\" height=\"200\" fill=\"#A8C3DC\"/><rect width=\"200\" height=\"200\" fill=\"url(#c1)\"/></svg></div>\n<div style=\"overflow: hidden\"><svg aria-hidden=\"true\" viewBox=\"0 0 160 160\" style=\"width: 100%; height: 100%; display: block\"><defs><pattern id=\"c2\" width=\"80\" height=\"80\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 30 L10 20 L20 30 L30 20 L40 30 L50 20 L60 30 L70 20 L80 30\" stroke=\"#EE4A23\" stroke-width=\"6\" fill=\"none\"/><rect x=\"30\" y=\"50\" width=\"20\" height=\"20\" fill=\"#F4C9A6\" transform=\"rotate(45 40 60)\"/><circle cx=\"40\" cy=\"60\" r=\"4\" fill=\"#2E5CB0\"/></pattern></defs><rect width=\"160\" height=\"160\" fill=\"#2E5CB0\"/><rect width=\"160\" height=\"160\" fill=\"url(#c2)\"/></svg></div>\n<div style=\"overflow: hidden\"><svg aria-hidden=\"true\" viewBox=\"0 0 172 172\" style=\"width: 100%; height: 100%; display: block\"><defs><pattern id=\"c3\" width=\"86\" height=\"86\" patternUnits=\"userSpaceOnUse\"><g transform=\"rotate(-18 43 43)\"><ellipse cx=\"31\" cy=\"34\" rx=\"15\" ry=\"20\" fill=\"#EE4A23\"/><ellipse cx=\"55\" cy=\"34\" rx=\"15\" ry=\"20\" fill=\"#EE4A23\"/><ellipse cx=\"33\" cy=\"58\" rx=\"9\" ry=\"11\" fill=\"#EE4A23\"/><ellipse cx=\"53\" cy=\"58\" rx=\"9\" ry=\"11\" fill=\"#EE4A23\"/><rect x=\"41\" y=\"24\" width=\"4\" height=\"44\" rx=\"2\" fill=\"#1F3F86\"/></g></pattern></defs><rect width=\"172\" height=\"172\" fill=\"#A8C3DC\"/><rect width=\"172\" height=\"172\" fill=\"url(#c3)\"/></svg></div>\n<div style=\"overflow: hidden\"><svg aria-hidden=\"true\" viewBox=\"0 0 220 220\" style=\"width: 100%; height: 100%; display: block\"><defs><pattern id=\"c4\" width=\"110\" height=\"110\" patternUnits=\"userSpaceOnUse\"><path d=\"M30 105 L30 60 M30 72 L46 56\" stroke=\"#2E5CB0\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"30\" cy=\"44\" rx=\"26\" ry=\"16\" fill=\"#EE4A23\"/><ellipse cx=\"50\" cy=\"52\" rx=\"14\" ry=\"9\" fill=\"#F59A5B\"/><path d=\"M85 50 L85 20\" stroke=\"#2E5CB0\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"85\" cy=\"16\" rx=\"18\" ry=\"11\" fill=\"#F59A5B\"/></pattern></defs><rect width=\"220\" height=\"220\" fill=\"#F6EFE2\"/><rect width=\"220\" height=\"220\" fill=\"url(#c4)\"/></svg></div>\n<div style=\"overflow: hidden\"><svg aria-hidden=\"true\" viewBox=\"0 0 192 192\" style=\"width: 100%; height: 100%; display: block\"><defs><pattern id=\"c5\" width=\"96\" height=\"96\" patternUnits=\"userSpaceOnUse\"><path d=\"M20 70 Q20 30 48 26 Q40 50 20 70 Z\" fill=\"#2E5CB0\"/><path d=\"M48 26 Q76 30 76 70 Q56 50 48 26 Z\" fill=\"#1F3F86\"/><circle cx=\"48\" cy=\"22\" r=\"6\" fill=\"#EE4A23\"/><path d=\"M0 96 Q12 80 24 96\" fill=\"#EE4A23\"/><path d=\"M72 96 Q84 80 96 96\" fill=\"#EE4A23\"/></pattern></defs><rect width=\"192\" height=\"192\" fill=\"#F4C9A6\"/><rect width=\"192\" height=\"192\" fill=\"url(#c5)\"/></svg></div>\n<div style=\"overflow: hidden\"><svg aria-hidden=\"true\" viewBox=\"0 0 192 192\" style=\"width: 100%; height: 100%; display: block\"><defs><pattern id=\"c6\" width=\"96\" height=\"96\" patternUnits=\"userSpaceOnUse\"><g fill=\"#2E5CB0\"><ellipse cx=\"48\" cy=\"22\" rx=\"10\" ry=\"18\"/><ellipse cx=\"48\" cy=\"74\" rx=\"10\" ry=\"18\"/><ellipse cx=\"22\" cy=\"48\" rx=\"18\" ry=\"10\"/><ellipse cx=\"74\" cy=\"48\" rx=\"18\" ry=\"10\"/></g><circle cx=\"48\" cy=\"48\" r=\"9\" fill=\"#F4C9A6\"/><circle cx=\"0\" cy=\"0\" r=\"8\" fill=\"#F4C9A6\"/><circle cx=\"96\" cy=\"96\" r=\"8\" fill=\"#F4C9A6\"/></pattern></defs><rect width=\"192\" height=\"192\" fill=\"#EE4A23\"/><rect width=\"192\" height=\"192\" fill=\"url(#c6)\"/></svg></div>\n<div style=\"overflow: hidden\"><svg aria-hidden=\"true\" viewBox=\"0 0 208 208\" style=\"width: 100%; height: 100%; display: block\"><defs><pattern id=\"c7\" width=\"104\" height=\"104\" patternUnits=\"userSpaceOnUse\"><rect x=\"38\" y=\"22\" width=\"20\" height=\"62\" rx=\"10\" fill=\"#F4C9A6\"/><rect x=\"18\" y=\"40\" width=\"14\" height=\"30\" rx=\"7\" fill=\"#F4C9A6\"/><rect x=\"64\" y=\"34\" width=\"14\" height=\"28\" rx=\"7\" fill=\"#F4C9A6\"/><circle cx=\"48\" cy=\"18\" r=\"7\" fill=\"#EE4A23\"/><path d=\"M0 98 Q13 88 26 98 T52 98 T78 98 T104 98\" stroke=\"#A8C3DC\" stroke-width=\"4\" fill=\"none\"/></pattern></defs><rect width=\"208\" height=\"208\" fill=\"#2E5CB0\"/><rect width=\"208\" height=\"208\" fill=\"url(#c7)\"/></svg></div>\n<div style=\"overflow: hidden\"><svg aria-hidden=\"true\" viewBox=\"0 0 184 184\" style=\"width: 100%; height: 100%; display: block\"><defs><pattern id=\"c8\" width=\"92\" height=\"92\" patternUnits=\"userSpaceOnUse\"><circle cx=\"26\" cy=\"28\" r=\"20\" fill=\"#EE4A23\"/><circle cx=\"20\" cy=\"24\" r=\"6\" fill=\"#EFE8D8\"/><circle cx=\"21\" cy=\"25\" r=\"3\" fill=\"#1F3F86\"/><path d=\"M44 28 L58 18 L58 38 Z\" fill=\"#EE4A23\"/><circle cx=\"72\" cy=\"72\" r=\"14\" fill=\"#2E5CB0\"/><circle cx=\"68\" cy=\"69\" r=\"4\" fill=\"#EFE8D8\"/><path d=\"M84 72 L94 64 L94 80 Z\" fill=\"#2E5CB0\"/></pattern></defs><rect width=\"184\" height=\"184\" fill=\"#F4C9A6\"/><rect width=\"184\" height=\"184\" fill=\"url(#c8)\"/></svg></div>\n<div style=\"overflow: hidden\"><svg aria-hidden=\"true\" viewBox=\"0 0 200 200\" style=\"width: 100%; height: 100%; display: block\"><defs><pattern id=\"c9\" width=\"100\" height=\"100\" patternUnits=\"userSpaceOnUse\"><path d=\"M50 60 Q20 30 22 4 M50 60 Q38 26 44 0 M50 60 Q62 26 56 0 M50 60 Q80 30 78 4\" stroke=\"#EE4A23\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M0 100 Q-30 70 -28 44 M0 100 Q30 70 28 44 M100 100 Q70 70 72 44 M100 100 Q130 70 128 44\" stroke=\"#2E5CB0\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"64\" r=\"7\" fill=\"#1F3F86\"/></pattern></defs><rect width=\"200\" height=\"200\" fill=\"#A8C3DC\"/><rect width=\"200\" height=\"200\" fill=\"url(#c9)\"/></svg></div>\n<div style=\"overflow: hidden\"><svg aria-hidden=\"true\" viewBox=\"0 0 160 160\" style=\"width: 100%; height: 100%; display: block\"><defs><pattern id=\"c10\" width=\"80\" height=\"80\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 30 L10 20 L20 30 L30 20 L40 30 L50 20 L60 30 L70 20 L80 30\" stroke=\"#EE4A23\" stroke-width=\"6\" fill=\"none\"/><rect x=\"30\" y=\"50\" width=\"20\" height=\"20\" fill=\"#F4C9A6\" transform=\"rotate(45 40 60)\"/><circle cx=\"40\" cy=\"60\" r=\"4\" fill=\"#2E5CB0\"/></pattern></defs><rect width=\"160\" height=\"160\" fill=\"#2E5CB0\"/><rect width=\"160\" height=\"160\" fill=\"url(#c10)\"/></svg></div>\n<div style=\"overflow: hidden\"><svg aria-hidden=\"true\" viewBox=\"0 0 172 172\" style=\"width: 100%; height: 100%; display: block\"><defs><pattern id=\"c11\" width=\"86\" height=\"86\" patternUnits=\"userSpaceOnUse\"><g transform=\"rotate(-18 43 43)\"><ellipse cx=\"31\" cy=\"34\" rx=\"15\" ry=\"20\" fill=\"#EE4A23\"/><ellipse cx=\"55\" cy=\"34\" rx=\"15\" ry=\"20\" fill=\"#EE4A23\"/><ellipse cx=\"33\" cy=\"58\" rx=\"9\" ry=\"11\" fill=\"#EE4A23\"/><ellipse cx=\"53\" cy=\"58\" rx=\"9\" ry=\"11\" fill=\"#EE4A23\"/><rect x=\"41\" y=\"24\" width=\"4\" height=\"44\" rx=\"2\" fill=\"#1F3F86\"/></g></pattern></defs><rect width=\"172\" height=\"172\" fill=\"#A8C3DC\"/><rect width=\"172\" height=\"172\" fill=\"url(#c11)\"/></svg></div>\n</div>\n<div style=\"position: absolute; left: 60px; right: 60px; top: 300px; background: #2E5CB0; padding: 34px 30px; display: flex; flex-direction: column; align-items: center; gap: 14px\">\n<p style=\"margin: 0; color: #EFE8D8; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase\">Meu planner pessoal · Seção 1</p>\n<h1 style=\"margin: 0; color: #FFFFFF; font-weight: 800; font-size: 40px; line-height: 1.08; text-align: center; text-transform: uppercase\">O planner maravilhoso da literatura latino-americana</h1>\n<p style=\"margin: 0; color: #EFE8D8; font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 16px\">8 temas · 62 indicações da TAG</p>\n</div>\n</div>",
+ "lesteCapa": "<div style=\"width: 620px; height: 860px; box-sizing: border-box; padding: 34px; background: #F1E8D6; font-family: Quicksand, 'Helvetica Neue', Arial, sans-serif; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 14px\">\n<div style=\"border-radius: 10px; overflow: hidden\"><svg aria-hidden=\"true\" viewBox=\"0 0 100 100\" style=\"width: 100%; height: 100%; display: block\"><rect width=\"100\" height=\"100\" fill=\"#D9D2EC\"/><path d=\"M50 80 L14 40 A50 50 0 0 1 86 40 Z\" fill=\"#E4566E\"/><path d=\"M50 80 L30 38 M50 80 L50 32 M50 80 L70 38\" stroke=\"#F1E8D6\" stroke-width=\"3\"/></svg></div><div style=\"border-radius: 10px; overflow: hidden\"><div style=\"width: 100%; height: 100%; background: #2E9A92; display: flex; align-items: center; justify-content: center\"><span aria-hidden=\"true\" style=\"font-family: 'Noto Sans SC'; font-weight: 700; font-size: 44px; color: #F1E8D6; line-height: 1\">書道</span></div></div><div style=\"border-radius: 10px; overflow: hidden\"><svg aria-hidden=\"true\" viewBox=\"0 0 100 100\" style=\"width: 100%; height: 100%; display: block\"><rect width=\"100\" height=\"100\" fill=\"#F1E8D6\"/><rect x=\"44\" y=\"12\" width=\"12\" height=\"8\" fill=\"#1E4F4B\"/><ellipse cx=\"50\" cy=\"50\" rx=\"26\" ry=\"32\" fill=\"#F3B33D\"/><path d=\"M36 30 Q50 50 36 70 M64 30 Q50 50 64 70\" stroke=\"#E4566E\" stroke-width=\"3\" fill=\"none\"/><rect x=\"44\" y=\"80\" width=\"12\" height=\"8\" fill=\"#1E4F4B\"/></svg></div>\n<div style=\"border-radius: 10px; overflow: hidden\"><svg aria-hidden=\"true\" viewBox=\"0 0 100 100\" style=\"width: 100%; height: 100%; display: block\"><rect width=\"100\" height=\"100\" fill=\"#F3B33D\"/><path d=\"M10 90 Q40 60 90 20\" stroke=\"#1E4F4B\" stroke-width=\"4\" fill=\"none\"/><g fill=\"#E4566E\"><circle cx=\"40\" cy=\"58\" r=\"8\"/><circle cx=\"62\" cy=\"40\" r=\"8\"/><circle cx=\"80\" cy=\"28\" r=\"6\"/><circle cx=\"26\" cy=\"74\" r=\"6\"/></g></svg></div>\n<div style=\"grid-row: span 2; border: 3px solid #24766F; border-radius: 10px; background: #FBF6EC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 12px; text-align: center\">\n<p style=\"margin: 0; font-family: 'Josefin Slab', Georgia, serif; font-weight: 700; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; color: #1E4F4B\">Planner literário</p>\n<span aria-hidden=\"true\" style=\"width: 60px; height: 3px; background: #E4566E\"></span>\n<h1 style=\"margin: 0; font-family: 'Josefin Slab', Georgia, serif; font-weight: 700; font-size: 25px; line-height: 1.15; text-transform: uppercase; color: #24766F\">Caligrafias do Leste Asiático</h1>\n<p style=\"margin: 0; font-weight: 600; font-size: 12px; color: #1E4F4B\">Seção 2</p>\n</div>\n<div style=\"border-radius: 10px; overflow: hidden\"><svg aria-hidden=\"true\" viewBox=\"0 0 100 100\" style=\"width: 100%; height: 100%; display: block\"><rect width=\"100\" height=\"100\" fill=\"#E4566E\"/><rect x=\"24\" y=\"24\" width=\"52\" height=\"52\" rx=\"10\" fill=\"none\" stroke=\"#E4566E\" stroke-width=\"5\" transform=\"rotate(45 50 50)\"/><circle cx=\"50\" cy=\"50\" r=\"9\" fill=\"#3F9C6B\"/></svg></div>\n<div style=\"border-radius: 10px; overflow: hidden\"><div style=\"width: 100%; height: 100%; background: #3F9C6B; display: flex; align-items: center; justify-content: center\"><span aria-hidden=\"true\" style=\"font-family: 'Noto Sans SC'; font-weight: 700; font-size: 44px; color: #F1E8D6; line-height: 1\">文学</span></div></div>\n<div style=\"border-radius: 10px; overflow: hidden\"><svg aria-hidden=\"true\" viewBox=\"0 0 100 100\" style=\"width: 100%; height: 100%; display: block\"><rect width=\"100\" height=\"100\" fill=\"#D9D2EC\"/><path d=\"M0 70 Q15 40 30 60 Q45 80 60 55 Q75 30 100 50 L100 100 L0 100 Z\" fill=\"#2E9A92\"/><path d=\"M10 64 Q20 52 30 60\" stroke=\"#F1E8D6\" stroke-width=\"3\" fill=\"none\"/></svg></div>\n<div style=\"border-radius: 10px; overflow: hidden\"><svg aria-hidden=\"true\" viewBox=\"0 0 100 100\" style=\"width: 100%; height: 100%; display: block\"><rect width=\"100\" height=\"100\" fill=\"#F1E8D6\"/><path d=\"M0 90 L38 30 L56 58 L70 40 L100 90 Z\" fill=\"#3F9C6B\"/><path d=\"M38 30 L30 43 L46 43 Z\" fill=\"#F1E8D6\"/><circle cx=\"78\" cy=\"22\" r=\"10\" fill=\"#E4566E\"/></svg></div><div style=\"border-radius: 10px; overflow: hidden\"><div style=\"width: 100%; height: 100%; background: #E4566E; display: flex; align-items: center; justify-content: center\"><span aria-hidden=\"true\" style=\"font-family: 'Noto Sans KR'; font-weight: 700; font-size: 44px; color: #F1E8D6; line-height: 1\">문학</span></div></div><div style=\"border-radius: 10px; overflow: hidden\"><svg aria-hidden=\"true\" viewBox=\"0 0 100 100\" style=\"width: 100%; height: 100%; display: block\"><rect width=\"100\" height=\"100\" fill=\"#F3B33D\"/><path d=\"M50 80 L14 40 A50 50 0 0 1 86 40 Z\" fill=\"#E4566E\"/><path d=\"M50 80 L30 38 M50 80 L50 32 M50 80 L70 38\" stroke=\"#F1E8D6\" stroke-width=\"3\"/></svg></div>\n</div>"
+}
