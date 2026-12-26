@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Capa } from "@/components/capa";
-import { ANO, MESES, leste } from "@/planners/literario";
+import { leste } from "@/planners/literario";
 
 export default function Leste() {
   return (
@@ -31,23 +31,10 @@ export default function Leste() {
               </li>
             ))}
           </ol>
+          <p className="credito">Baseado no planner literário da TAG.</p>
         </section>
       </div>
       <div className="spread">
-        <section className="page apresentacao">
-          <h2>Ferramentas de {ANO}</h2>
-          <ul className="ferramentas">
-            <li><Link href="/literario/leste/ano">{ANO} em um olhar</Link></li>
-            <li><Link href="/literario/leste/metas">Metas de leitura</Link></li>
-            <li><Link href="/literario/leste/semana">Semana</Link></li>
-            <li><Link href="/literario/leste/ficha">Fichas de leitura</Link></li>
-            <li><Link href="/literario/leste/registro">Registro de leituras</Link></li>
-          </ul>
-          <h2>Calendário mensal</h2>
-          <ul className="chips">
-            {MESES.map((m, i) => <li key={m}><Link href={`/literario/leste/mes/${i + 1}`}>{m}</Link></li>)}
-          </ul>
-        </section>
         <section className="page glossario">
           <h2>Glossário da capa</h2>
           <p>Os caracteres que aparecem na capa, e o que significam.</p>

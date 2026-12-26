@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Svg } from "@/components/capa";
-import { Check } from "@/components/fields";
+import { Area, Check } from "@/components/fields";
 import { leste, slug } from "@/planners/literario";
 
 // Todas as rotas vêm de generateStaticParams; a espera real é a sessão, já em <Suspense> no layout.
@@ -43,6 +43,8 @@ export default async function Eixo({ params }: PageProps<"/literario/leste/eixo/
               </li>
             ))}
           </ul>
+          <h2>Notas de leitura</h2>
+          <Area k={`leste.${e.id}.notas`} label={`Notas de leitura: ${e.title}`} rows={8} />
           {e.quote && (
             <figure>
               <blockquote>“{e.quote.text}”</blockquote>

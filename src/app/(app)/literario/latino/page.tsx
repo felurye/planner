@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Capa } from "@/components/capa";
-import { Check, Line } from "@/components/fields";
 import { latino } from "@/planners/literario";
 
 export default function Latino() {
@@ -22,19 +21,7 @@ export default function Latino() {
               </li>
             ))}
           </ol>
-        </section>
-      </div>
-      <div className="spread">
-        <section className="page sumario">
-          <h2 className="tag">Livros que quero ler</h2>
-          <ul className="lines">
-            {Array.from({ length: 20 }, (_, i) => (
-              <li key={i}>
-                <Line k={`latino.quero-ler.${i}`} label={`Livro que quero ler ${i + 1}`} />
-                <Check k={`latino.quero-ler.${i}.lido`} label={`Livro ${i + 1} lido`} />
-              </li>
-            ))}
-          </ul>
+          <p className="credito">Baseado no planner literário da TAG.</p>
         </section>
       </div>
     </main>
