@@ -1,0 +1,58 @@
+# Planner anual (Almanaque)
+
+Terceiro caderno do sistema: sonhar o ano, transformar em metas e acompanhar.
+
+## Fluxo
+
+1. **Abertura** (`/anual/2027`): palavra do ano, como quero me sentir, o que deixo para trás.
+2. **Vision board**: cada área reúne várias cenas (foto, frase ou as duas). "Virar meta" cria a meta já ligada à cena.
+   - `/visao`: o board inteiro, montado em colagem com todas as áreas.
+   - `/visao/<área>`: uma área aberta, para pôr fotos (várias de uma vez), escrever e virar meta. No board e na área, cada cena tem lápis (trocar a foto, escolher o ponto que o corte preserva, frase, área) e lixeira.
+   - `/visao/areas`: escolher as áreas do ano, renomear, trocar estampa e criar novas. Área desmarcada sai do board e guarda as cenas.
+3. **Metas** (`/metas`): lista do ano. Cada meta (`/metas/<id>`) tem o porquê e o **plano de ação**: passos com ritmo diário, semanal, mensal, trimestral ou único.
+4. **Semana** (`/semana`): onde se marca o que foi feito.
+5. **Panorama** (`/panorama`): progresso por meta e por mês, comparado com o ritmo esperado até hoje.
+
+## Referências open source
+
+| Projeto | O que inspirou |
+|---|---|
+| [Mindful Milestones](https://github.com/ggar46/mindfulmilestones) | A meta nasce de uma imagem do board, e a ligação continua visível |
+| [bises/goal-tracker](https://github.com/bises/goal-tracker) (MIT) | Progresso das partes sobe para a meta |
+| [Loop Habit Tracker](https://github.com/iSoron/uhabits) (GPL-3.0) | "X vezes por semana" em vez de só diário; falhar um dia não zera nada |
+| [Neohabit](https://github.com/Vsein/Neohabit) (AGPL-3.0) | Mapa de calor para ver o ano |
+
+Só as ideias foram aproveitadas; nenhum código foi copiado.
+
+## Regras do progresso
+
+- Cada passo tem N marcações por período. Total = N × períodos entre "a partir de" e "até", dentro do ano.
+- **Esperado até hoje** conta só períodos já encerrados: a semana em curso nunca aparece como atraso.
+- Progresso da meta = média dos passos. "Meta cumprida" vale 100%.
+- No panorama, cada período entra no mês em que termina.
+
+## Dados
+
+Tabela `entries`, planner `anual`, uma chave por campo: `<ano>.areas` (vazia = as oito sugeridas), `<ano>.area.<id>.nome`, `<ano>.visao.<id>.frase`, `<ano>.meta.<id>.titulo`, `<ano>.acao.<id>.ritmo`, `<ano>.acao.<id>.<período>.<n>`. As imagens ficam na tabela `images` e só a pessoa dona consegue abri-las (`/imagens/<id>`).
+
+## Design system
+
+Estilos em `src/app/(app)/anual/anual.css`; áreas e estampas em `src/planners/anual/areas.tsx`. A página inicial e o painel usam os mesmos tokens, em `src/app/inicio.css`.
+
+- **Herdado dos cadernos literários:** spread de duas páginas, capa 620×860 em grade de azulejos 3×4, página de estampa com placa de título, papel quadriculado, linhas e caixas de marcar.
+- **Próprio:** tinta ameixa `#5A2A55`, abas de índice coloridas e azulejos que se preenchem conforme o mês avança.
+- **Tipos:** Josefin Slab (títulos), Source Serif 4 (texto), Outfit (rótulos e números).
+- **Tokens:** `--tinta`, `--papel`, `--linha`, `--marca`, `--cor` (cor forte da área, com texto branco) e `--fundo` (fundo da estampa).
+
+| Área | `--cor` | `--fundo` | Motivo |
+|---|---|---|---|
+| Saúde e corpo | `#24766F` | `#CFE6D8` | ramo |
+| Trabalho | `#1F3F86` | `#A8C3DC` | degraus |
+| Estudos e leitura | `#C23A13` | `#F6CDA9` | livro |
+| Dinheiro | `#2E6B45` | `#F3B33D` | sementes |
+| Família e afetos | `#B5304C` | `#D9D2EC` | corações |
+| Casa | `#8A4B12` | `#F6DFA6` | casa |
+| Viagens e lazer | `#2E5CB0` | `#F1E8D6` | barco |
+| Vida interior | `#5A2A55` | `#E9B9C4` | lua |
+
+Quatro estampas extras para áreas próprias: sol, pássaro, flor e onda.
