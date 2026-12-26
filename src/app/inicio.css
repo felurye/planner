@@ -1,0 +1,83 @@
+/* ===== Página inicial e painel ===== */
+.inicio { --tinta: #5A2A55; --linha: #C9B8AE; --marca: #5A2A55; --papel: #FBF6EC; min-height: 100dvh; background: var(--papel); color: #3E2440; font: 400 18px/1.55 "Source Serif 4", Georgia, serif; }
+.inicio h1, .inicio h2, .inicio h3 { margin: 0; font-family: "Josefin Slab", Georgia, serif; font-weight: 700; line-height: 1.08; color: var(--tinta); text-wrap: balance; }
+.inicio p { margin: 0; max-width: 56ch; text-wrap: pretty; }
+.inicio .botao { min-height: 52px; padding: 10px 26px; font-size: 17px; }
+.inicio-barra { display: flex; justify-content: space-between; align-items: center; max-width: 1240px; margin: 0 auto; padding: 18px 24px; font-family: Outfit, sans-serif; font-weight: 700; }
+.inicio-barra strong { font: 700 28px/1 "Josefin Slab", Georgia, serif; color: var(--tinta); }
+.inicio-barra a:has(strong) { text-decoration: none; }
+.inicio-barra .link { min-height: 44px; font-weight: 700; }
+
+.abre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 48px; max-width: 1240px; margin: 0 auto; padding: 32px 24px 72px; }
+.abre > div:first-child { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.abre h1 { font-size: clamp(40px, 5.4vw, 72px); }
+.abre p { font-size: 20px; }
+.abre .categoria { font-family: Outfit, sans-serif; font-weight: 700; font-size: 16px; color: #C23A13; }
+.capas { display: flex; justify-content: center; }
+.capas .capa { --s: .4; flex: none; box-shadow: 0 6px 24px rgb(62 36 64 / .28); }
+.abre .capas .capa { --s: .36; }
+.abre .capas .capa:nth-child(2) { --s: .46; z-index: 1; margin: 0 -70px; }
+.abre .capas .capa:not(:nth-child(2)) { margin-top: 64px; }
+.leituras .capas { gap: 24px; }
+.friso { display: grid; grid-template-columns: repeat(12, 1fr); }
+
+.faixa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 40px 72px; max-width: 1240px; margin: 0 auto; padding: 88px 24px 0; }
+.faixa > div:first-child { display: flex; flex-direction: column; gap: 16px; }
+.faixa h2, .fecha h2 { font-size: clamp(30px, 3.6vw, 46px); }
+.inverte > div:first-child { order: 1; }
+.mostra-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mostra-board > * { aspect-ratio: 1; }
+.mostra-board > p { grid-column: span 2; aspect-ratio: auto; display: flex; align-items: center; padding: 20px 24px; background: var(--cor); color: #fff; font: 700 clamp(18px, 2.2vw, 27px)/1.2 "Josefin Slab", Georgia, serif; }
+.mostra-board > p:last-child { grid-column: 1 / -1; }
+.peca { position: relative; }
+.peca strong { position: absolute; inset: auto 0 0; padding: 6px 10px; background: var(--cor); color: #fff; font: 700 15px/1.2 Outfit, sans-serif; }
+.mostra-plano { padding: 32px 36px; background: #fff; border-top: 12px solid var(--cor); box-shadow: 0 2px 16px rgb(62 36 64 / .14); }
+.mostra-plano .azulejo { width: 72px; height: 72px; }
+.inicio .mostra-plano h3 { margin: 16px 0 10px; font-size: 28px; color: var(--cor); }
+.mostra-plano ul { margin: 0; padding: 0; list-style: none; }
+.mostra-plano li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 12px 0; border-top: 1.5px solid var(--linha); font-weight: 600; }
+.mostra-plano li span { font: 600 15px/1.8 Outfit, sans-serif; color: var(--cor); }
+.mostra-meses { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px 8px; text-align: center; }
+.mostra-meses small { font: 600 14px/1.8 Outfit, sans-serif; }
+.fecha { display: flex; flex-direction: column; align-items: center; gap: 18px; margin-top: 104px; padding: 80px 24px; background: var(--tinta); color: #F6EFE2; text-align: center; }
+.inicio .fecha h2 { color: #fff; }
+.fecha .botao { border-color: #fff; }
+.inicio-pe { padding: 24px; text-align: center; font-size: 16px; }
+
+/* Painel */
+.painel { max-width: 1240px; margin: 0 auto; padding: 24px 24px 72px; }
+.painel h1 { font-size: 46px; }
+.painel section { margin-top: 36px; }
+.painel h2 { font-size: 28px; padding-bottom: 10px; border-bottom: 3px solid var(--tinta); }
+.painel ul { margin: 24px 0 0; padding: 0; list-style: none; }
+.painel .capa { flex: none; box-shadow: 0 2px 16px rgb(62 36 64 / .22); }
+.cadernos-uso { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 36px 48px; }
+.cadernos-uso li { display: flex; gap: 24px; }
+.cadernos-uso .capa { --s: .3; }
+.cadernos-uso li > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.painel h3 { font-size: 27px; }
+.painel h3 a { color: var(--cor); text-decoration: none; }
+.painel h3 a:hover { text-decoration: underline; }
+.cadernos-uso nav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: auto; font: 600 16px/1.4 Outfit, sans-serif; }
+.cadernos-uso nav a { padding: 8px 0; }
+.cadernos-novos { display: flex; flex-wrap: wrap; gap: 28px; }
+.cadernos-novos a { display: flex; flex-direction: column; gap: 6px; width: 186px; text-decoration: none; }
+.cadernos-novos .capa { --s: .3; }
+.cadernos-novos a > strong { margin-top: 8px; line-height: 1.25; }
+.cadernos-novos a:hover > strong { text-decoration: underline; }
+.cadernos-novos a > span { font-size: 16px; line-height: 1.4; }
+
+@media (max-width: 860px) {
+  .abre, .faixa { grid-template-columns: minmax(0, 1fr); }
+  .inverte > div:first-child { order: 0; }
+  .faixa { padding-top: 64px; }
+  .leituras .capas { gap: 24px; }
+.friso { grid-template-columns: repeat(6, 1fr); }
+}
+@media (max-width: 520px) {
+  .abre .capas .capa { --s: .2; }
+  .abre .capas .capa:nth-child(2) { --s: .28; margin: 0 -50px; }
+  .capas .capa { --s: .23; }
+  .cadernos-uso .capa { --s: .2; }
+  .cadernos-uso li { gap: 16px; }
+}

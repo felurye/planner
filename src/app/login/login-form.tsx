@@ -3,8 +3,8 @@
 import { useActionState, useState } from "react";
 import { login, signup, type AuthState } from "../actions";
 
-export function LoginForm() {
-  const [mode, setMode] = useState<"login" | "signup">("login");
+export function LoginForm({ inicial = "login" }: { inicial?: "login" | "signup" }) {
+  const [mode, setMode] = useState(inicial);
   const [state, action, pending] = useActionState<AuthState, FormData>(mode === "login" ? login : signup, {});
   const novo = mode === "signup";
 

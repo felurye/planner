@@ -1,0 +1,31 @@
+/* ===== Navegação única do app ===== */
+.app { display: grid; grid-template-columns: 236px minmax(0, 1fr); }
+.conteudo { grid-column: 2; min-width: 0; min-height: 100dvh; }
+.lateral { position: fixed; inset: 0 auto 0 0; display: flex; flex-direction: column; width: 236px; z-index: 20; height: 100dvh; max-height: none; margin: 0; padding: 26px 14px 18px; border: 0; overflow-y: auto; background: #3E2440; color: #F6EFE2; font-family: Outfit, sans-serif; font-size: 16px; }
+.lateral .marca { padding: 0 10px 18px; font: 700 32px/1 "Josefin Slab", Georgia, serif; text-decoration: none; }
+.lateral h2 { margin: 22px 0 4px; padding: 0 10px; font-size: 14px; font-weight: 600; color: #E9B9C4; }
+.lateral ul { margin: 0; padding: 0; list-style: none; }
+.lateral li a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 10px; border-radius: 4px; font-weight: 600; text-decoration: none; }
+.lateral li a:hover { background: #573659; }
+.lateral li a[aria-current] { background: #F6EFE2; color: #3E2440; }
+.lateral .lombada { flex: none; width: 9px; height: 28px; }
+.lateral form { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding: 18px 10px 0; }
+.lateral form span { min-width: 0; overflow-wrap: anywhere; }
+.lateral .link { min-height: 44px; }
+.lateral :focus-visible, .barra-app :focus-visible { outline-color: #F3B33D; }
+.barra-app { display: none; }
+.save-status { position: fixed; right: 16px; bottom: 16px; z-index: 5; margin: 0; padding: 6px 12px; border-radius: 4px; background: #3E2440; color: #F6EFE2; font: 600 14px/1.4 Outfit, sans-serif; }
+/* "Tudo salvo" confirma e some, para não cobrir a página. */
+.save-salvo { animation: sumir .3s 1.8s forwards; }
+@keyframes sumir { to { opacity: 0; visibility: hidden; } }
+.save-status.save-erro { background: #A3261B; color: #fff; }
+
+@media (max-width: 1000px) {
+  .app { display: block; }
+  .barra-app { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 8px; padding: 4px 10px; background: #3E2440; color: #F6EFE2; }
+  .barra-app button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: inherit; }
+  .barra-app a { font: 700 26px/1 "Josefin Slab", Georgia, serif; text-decoration: none; }
+  .lateral { width: min(300px, 84vw); }
+  .lateral:not(:popover-open) { display: none; }
+  .lateral::backdrop { background: rgb(62 36 64 / .5); }
+}
