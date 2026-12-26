@@ -1,5 +1,6 @@
 import "server-only";
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { db } from "./db";
@@ -52,5 +53,7 @@ export async function getUser(): Promise<User | null> {
 export async function requireUser() {
   const user = await getUser();
   if (!user) redirect("/login");
+  // As telas logadas leem a data de hoje: sem isto, o pré-carregamento do Next falha nelas.
+  await io();
   return user;
 }

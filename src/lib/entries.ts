@@ -3,7 +3,7 @@ import { db } from "./db";
 
 export type Entries = Record<string, string>;
 
-export const PLANNERS = ["literario"] as const;
+export const PLANNERS = ["literario", "anual"] as const;
 export const KEY_RE = /^[a-z0-9:._-]{1,160}$/;
 export const MAX_VALUE = 20_000;
 
