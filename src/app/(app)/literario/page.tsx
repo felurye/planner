@@ -1,17 +1,17 @@
 import Link from "next/link";
-import { Capa } from "@/components/capa";
+import { Cover } from "@/components/cover";
 
-export default function Literario() {
+export default function ReadingPlanner() {
   return (
-    <main className="cadernos">
+    <main className="notebooks">
       <h1>Planner literário</h1>
       <p>Escolha um caderno.</p>
-      <div className="cadernos-grid">
-        <Link href="/literario/latino" aria-label="Seção 1: Literatura Latino-Americana">
-          <Capa caderno="latino" />
+      <div className="notebooks-grid">
+        <Link href="/literario/latino" aria-label="Latino-Americana">
+          <Cover notebook="latino" />
         </Link>
-        <Link href="/literario/leste" aria-label="Seção 2: Caligrafias do Leste Asiático">
-          <Capa caderno="leste" />
+        <Link href="/literario/leste" aria-label="Leste Asiático">
+          <Cover notebook="leste" />
         </Link>
       </div>
     </main>

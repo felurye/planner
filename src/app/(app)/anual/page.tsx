@@ -1,24 +1,22 @@
+"use client";
+
 import Link from "next/link";
-import { requireUser } from "@/lib/auth";
-import { loadEntries } from "@/lib/entries";
-import { anosDoPlanner } from "@/planners/anual/ano";
-import { CapaAnual } from "@/planners/anual/areas";
+import { useValues } from "@/components/vault";
+import { plannerYears } from "@/planners/anual/year-turn";
+import { YearlyCover } from "@/planners/anual/areas";
+import { yearlyName } from "@/planners/anual/plan";
 
-// A espera real é a sessão, já em <Suspense> no layout.
-export const instant = false;
-
-export default async function Anual() {
-  const user = await requireUser();
-  const anos = anosDoPlanner(loadEntries(user.id, "anual"));
+export default function YearlyPlanner() {
+  const years = plannerYears(useValues("anual"));
 
   return (
-    <main className="cadernos">
+    <main className="notebooks">
       <h1>Planner anual</h1>
       <p>Escolha um ano.</p>
-      <div className="cadernos-grid">
-        {anos.map((ano) => (
-          <Link key={ano} href={`/anual/${ano}`} aria-label={`Almanaque ${ano}`}>
-            <CapaAnual ano={ano} />
+      <div className="notebooks-grid">
+        {years.map((year) => (
+          <Link key={year} href={`/anual/${year}`} aria-label={yearlyName(year)}>
+            <YearlyCover year={year} />
           </Link>
         ))}
       </div>

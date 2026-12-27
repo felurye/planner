@@ -13,125 +13,203 @@ button { font: inherit; cursor: pointer; }
 .link { background: none; border: 0; padding: 0; text-decoration: underline; color: inherit; }
 .loading { padding: 48px; text-align: center; }
 
-/* Login */
-.auth { max-width: 380px; margin: 12vh auto; padding: 32px; background: #fff; border-radius: 12px; }
-.auth h1 { margin: 0; font-family: "Josefin Slab", Georgia, serif; font-size: 40px; }
-.auth-form { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+::placeholder { color: #6B6258; opacity: 1; }
+
+/* Entrada: escolha da pasta, permissão, senha e página não encontrada */
+.gate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); min-height: 100dvh; background: #FBF6EC; color: #3E2440; font: 400 18px/1.55 "Source Serif 4", Georgia, serif; --brand: #5A2A55; }
+.gate-cover { display: grid; place-items: center; overflow: hidden; background: #E9B9C4; }
+.gate-cover .cover { --scale: .62; box-shadow: 0 6px 24px rgb(62 36 64 / .28); }
+.gate main { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 18px; max-width: 640px; padding: 40px clamp(24px, 5vw, 72px); }
+.logo { display: block; flex: none; }
+.gate-brand .logo { height: 44px; }
+.gate h1 { margin: 0; font: 700 clamp(34px, 4vw, 52px)/1.08 "Josefin Slab", Georgia, serif; color: #5A2A55; text-wrap: balance; overflow-wrap: anywhere; }
+.gate p { margin: 0; max-width: 56ch; }
+.gate .button { min-height: 52px; padding: 10px 26px; font-size: 17px; }
+.gate main > a:not(.button), .gate .link { min-height: 44px; padding: 10px 0; }
+.gate-steps { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.gate-steps li { display: flex; gap: 14px; }
+.gate-steps svg { flex: none; margin-top: 2px; color: #5A2A55; }
+.address:empty { display: none; }
+@media (max-width: 860px) { .gate { display: block; } .gate-cover { display: none; } }
+
+.auth-form { display: flex; flex-direction: column; gap: 14px; width: min(380px, 100%); }
 .auth-form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
-.auth-form input { padding: 10px 12px; border: 1.5px solid #9A9384; border-radius: 6px; font: inherit; }
+.auth-form label.option { flex-direction: row; align-items: center; gap: 10px; min-height: 32px; }
+.auth-form .option input { flex: none; width: 20px; height: 20px; accent-color: #24766F; }
+.auth-form input { padding: 10px 12px; border: 1.5px solid #857A63; border-radius: 6px; font: inherit; }
 .auth-form button[type="submit"] { padding: 12px; min-height: 44px; border: 0; border-radius: 6px; background: #24766F; color: #fff; font-weight: 700; }
+.auth-form button:disabled { opacity: .6; }
 .auth-error { margin: 0; color: #A3261B; font-weight: 600; }
+.auth-error:empty { display: none; }
 
 /* Estrutura de páginas: um spread = duas páginas lado a lado, como no canvas */
-main.latino, main.leste, main.cadernos { padding: 32px 16px 64px; }
+main.latino, main.leste, main.notebooks { padding: 32px 16px 64px; }
 .spread { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); max-width: 1240px; margin: 0 auto 32px; box-shadow: 0 2px 16px rgb(0 0 0 / .12); }
 main > .page { max-width: 1240px; margin: 0 auto; box-shadow: 0 2px 16px rgb(0 0 0 / .12); }
 .page { position: relative; min-height: 860px; padding: 56px; display: flex; flex-direction: column; gap: 18px; }
 .page-center { align-items: center; justify-content: center; padding: 24px; }
 .pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 24px; max-width: 1240px; margin: 0 auto 24px; font-weight: 700; }
-.pager button { padding: 8px 14px; min-height: 44px; border: 1.5px solid currentColor; background: transparent; border-radius: 6px; }
-.pager button:disabled { opacity: .4; cursor: default; }
 
 /* Capas: arte fixa de 620×860 escalada */
-.capa { --s: 1; width: calc(620px * var(--s)); height: calc(860px * var(--s)); overflow: hidden; }
-.capa-inner { width: 620px; height: 860px; transform: scale(var(--s)); transform-origin: top left; }
-.cadernos { max-width: 1240px; margin: 0 auto; }
-.cadernos h1 { font-family: "Josefin Slab", Georgia, serif; font-size: 40px; margin: 0; }
-.cadernos-grid { display: flex; flex-wrap: wrap; gap: 32px; }
-.cadernos-grid a { text-decoration: none; }
-.cadernos-grid .capa { --s: .5; box-shadow: 0 2px 16px rgb(0 0 0 / .2); transition: transform .15s; }
-.cadernos-grid a:hover .capa { transform: translateY(-4px); }
+.cover { --scale: 1; width: calc(620px * var(--scale)); height: calc(860px * var(--scale)); overflow: hidden; }
+.cover-inner { width: 620px; height: 860px; transform: scale(var(--scale)); transform-origin: top left; }
+.notebooks { max-width: 1240px; margin: 0 auto; }
+.notebooks h1 { font-family: "Josefin Slab", Georgia, serif; font-size: 40px; margin: 0; }
+/* O título desenhado na capa mantém a fonte dela em qualquer página. */
+.notebooks .cover h1, .home .cover h1 { font-family: inherit; }
+.notebooks-grid { display: flex; flex-wrap: wrap; gap: 32px; }
+.notebooks-grid a { text-decoration: none; }
+.notebooks-grid .cover { --scale: .5; box-shadow: 0 2px 16px rgb(0 0 0 / .2); transition: transform .15s; }
+.notebooks-grid a:hover .cover { transform: translateY(-4px); }
 @media (max-width: 700px) { .page { padding: 32px 24px; min-height: 0; } }
 
 /* A capa acompanha a página, não a tela: a barra lateral também ocupa espaço. */
 .page-center { container-type: inline-size; }
-@container (max-width: 640px) { .page-center > .capa { --s: .7; } }
-@container (max-width: 440px) { .page-center > .capa { --s: .5; } }
-@container (max-width: 320px) { .page-center > .capa { --s: .42; } }
+@container (max-width: 640px) { .page-center > .cover { --scale: .7; } }
+@container (max-width: 440px) { .page-center > .cover { --scale: .5; } }
+@container (max-width: 320px) { .page-center > .cover { --scale: .42; } }
 
 /* Campos editáveis */
-.line { flex: 1; min-width: 0; padding: 6px 2px; border: 0; border-bottom: 1.5px solid var(--linha, #9A9384); background: transparent; font: inherit; color: inherit; }
-.area { width: 100%; padding: 10px; border: 1.5px solid var(--linha, #9A9384); border-radius: 4px; background: rgb(255 255 255 / .55); font: inherit; color: inherit; resize: vertical; }
+.line { flex: 1; min-width: 0; padding: 6px 2px; border: 0; border-bottom: 1.5px solid var(--field-border, #857A63); background: transparent; font: inherit; color: inherit; }
+.area { width: 100%; padding: 10px; border: 1.5px solid var(--field-border, #857A63); border-radius: 4px; background: rgb(255 255 255 / .55); font: inherit; color: inherit; resize: vertical; }
 .check { position: relative; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; min-height: 32px; }
 .check input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-.check .box { flex: none; width: 18px; height: 18px; border: 2px solid var(--marca, currentColor); border-radius: 3px; }
-.check input:checked + .box { background: var(--marca, currentColor); box-shadow: inset 0 0 0 3px var(--fundo-marca, #fff); }
-.check input:focus-visible + .box { outline: 3px solid #2E5CB0; outline-offset: 2px; }
-.lines { list-style: none; margin: 0; padding: 0; }
-.lines li { display: flex; align-items: center; gap: 12px; padding: 4px 0; }
+.check .box { flex: none; width: 18px; height: 18px; border: 2px solid var(--brand, currentColor); border-radius: 3px; }
+.check input:checked + .box { background: var(--brand, currentColor); box-shadow: inset 0 0 0 3px var(--mark-gap, #fff); }
+.check input:focus-visible + .box { outline: 3px solid var(--focus-ring, #2E5CB0); outline-offset: 2px; }
 figure { margin: 0; text-align: center; }
 blockquote { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 600; }
 figcaption { margin-top: 6px; font-weight: 700; font-size: 12px; }
 .toc { list-style: none; margin: 0; padding: 0; }
-.toc li { display: flex; align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--linha); }
+.toc li { display: flex; align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
 .toc a { flex: 1; font-size: 18px; text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
 
-.credito { margin: auto 0 0; padding-top: 12px; font-size: 15px; font-style: italic; }
+.credit { margin: auto 0 0; padding-top: 12px; font-size: 15px; font-style: italic; }
 
-/* ===== Caderno 1: Literatura Latino-Americana ===== */
-.latino { --linha: #A8C3DC; --marca: #1F3F86; color: #1F3F86; font-family: "Source Serif 4", Georgia, serif; }
-.latino .sumario { background: #F6EFE2; }
-.latino .tag { align-self: flex-start; margin: 0; padding: 8px 14px; background: #CF3D14; color: #fff; font-family: Outfit, sans-serif; font-weight: 800; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; }
-.latino .num, .latino .count { font-family: Outfit, sans-serif; font-weight: 800; font-size: 14px; color: #CF3D14; }
-.latino .count { font-weight: 700; font-size: 12px; color: #2E5CB0; }
-.tema-capa { overflow: hidden; justify-content: center; padding: 70px; }
-.tema-capa .pattern, .tema-capa .pattern svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.tema-titulo { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; }
-.tema-titulo h1 { margin: 0; padding: 22px 34px; color: #fff; font-family: Outfit, sans-serif; font-weight: 800; font-size: clamp(30px, 4vw, 44px); line-height: 1.05; letter-spacing: .02em; text-transform: uppercase; text-align: center; }
-.tema-titulo p { margin: 0; padding: 22px 26px; background: #EFE8D8; font-size: 16px; line-height: 1.55; text-align: center; }
-.tema-livros { padding: 0; gap: 0; }
-.indica { --marca: #fff; --fundo-marca: #CF3D14; padding: 44px 52px 34px; color: #fff; }
-.indica h2 { margin: 0 0 22px; font-family: Outfit, sans-serif; font-weight: 800; font-size: 18px; letter-spacing: .06em; text-transform: uppercase; }
-.indica ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px 28px; }
-.indica li { display: flex; gap: 10px; align-items: flex-start; }
-.indica p { margin: 0; font-size: 15px; line-height: 1.35; }
-.indica .pais { margin-top: 3px; font-family: Outfit, sans-serif; font-weight: 700; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
-.notas { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 26px 52px 30px; background-color: #EFE8D8; background-image: radial-gradient(#B9B2A3 1.1px, transparent 1.3px); background-size: 18px 18px; }
-.notas h2 { margin: 0; font-family: Outfit, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
-.notas .area { flex: 1; background: transparent; border-style: dashed; }
-.latino figcaption { font-family: Outfit, sans-serif; color: #CF3D14; }
-.latino .pager { color: #1F3F86; }
-
-/* ===== Caderno 2: Caligrafias do Leste Asiático ===== */
-.leste { --linha: #CFC4AD; --marca: #24766F; color: #1E4F4B; }
-.leste .page { background: #FBF6EC; }
-.leste .grade { background-color: #FBF6EC; background-image: linear-gradient(#E3D9C3 1px, transparent 1px), linear-gradient(90deg, #E3D9C3 1px, transparent 1px); background-size: 20px 20px; }
-.leste h1, .leste h2, .leste h3 { margin: 0; font-family: "Josefin Slab", Georgia, serif; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #24766F; }
-.leste h1 { font-size: 34px; }
-.leste h2 { font-size: 20px; }
-.leste p { margin: 0; line-height: 1.6; font-weight: 500; }
-.leste .num { font-weight: 700; color: #E4566E; }
-.leste .rotulo { font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #24766F; }
+/* ===== Cadernos literários: a mesma estrutura; cada caderno só troca cor, tipo e papel ===== */
+.contents h1, .contents h2, .contents p { margin: 0; }
+.contents h2 { margin-top: 10px; }
+.contents p { line-height: 1.6; }
+.contents .credit { margin-top: auto; }
+.num { font-weight: 800; font-size: 14px; }
+.count { flex: none; font-weight: 700; font-size: 13px; }
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.chips li { padding: 6px 12px; border: 1.5px solid #CFC4AD; border-radius: 999px; font-weight: 600; }
-.chips a { text-decoration: none; }
-.leste figcaption { color: #E4566E; }
-.glossario ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
-.glossario li { display: flex; gap: 18px; align-items: center; }
-.glifo { flex: none; width: 88px; text-align: center; font-size: 32px; font-weight: 700; color: #E4566E; font-family: "Noto Sans SC", "Noto Sans KR", sans-serif; }
-.glifo-ko { font-family: "Noto Sans KR", sans-serif; }
-.glifo-mn { font-family: "Noto Sans Mongolian", sans-serif; writing-mode: vertical-lr; height: 96px; font-size: 26px; }
-.glossario .rom { font-weight: 700; }
-.eixo-capa { justify-content: center; gap: 28px; color: #fff; }
-.eixo-capa .icone { width: 150px; height: 150px; border-radius: 16px; overflow: hidden; }
-.icone svg { width: 100%; height: 100%; display: block; }
-.eixo-capa .kicker { font-weight: 700; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #F1E8D6; }
-.leste .eixo-capa h1 { color: #fff; font-size: clamp(32px, 4vw, 46px); line-height: 1.05; }
-.eixo-capa p { max-width: 440px; font-size: 17px; }
-.eixo-livros h2 { text-align: center; }
-.leste .eixo-livros .area { flex: 1; }
-.eixo-livros ul { list-style: none; margin: 0; padding: 0; }
-.eixo-livros li { display: flex; gap: 14px; align-items: center; min-height: 48px; padding: 5px 0; border-bottom: 1.5px solid #9BBFB9; }
-.eixo-livros li > div { flex: 1; }
-.eixo-livros .titulo { font-weight: 700; font-style: italic; font-size: 15px; line-height: 1.3; }
-.eixo-livros .nota { font-size: 12px; font-weight: 700; color: #E4566E; }
-.eixo-livros .check { flex-direction: column-reverse; gap: 4px; }
-.lido { font-weight: 700; font-size: 10px; letter-spacing: .1em; color: #24766F; }
-.semana-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 20px; }
-.semana-nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-left: auto; }
-.semana-nav button { min-height: 44px; padding: 8px 14px; border: 1.5px solid #24766F; background: transparent; color: #24766F; border-radius: 6px; font-weight: 700; }
-.semana-nav input { margin-left: 6px; padding: 8px; font: inherit; }
-.pares { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.tabela { overflow-x: auto; }
-.leste .pager { color: #24766F; }
+.chips li { padding: 5px 12px; border: 1.5px solid var(--rule); border-radius: 999px; font-size: 15px; font-weight: 600; }
+.theme-cover { overflow: hidden; justify-content: center; gap: 28px; padding: 70px; }
+.theme-title { position: relative; display: flex; flex-direction: column; gap: 22px; }
+.theme-title h1, .theme-title p { margin: 0; }
+.theme-title h1 { font-size: clamp(30px, 4vw, 44px); line-height: 1.05; text-transform: uppercase; }
+.kicker { font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.theme-title .intro { font-size: 16px; line-height: 1.55; }
+.theme-books { padding: 0; gap: 0; }
+.books { padding: 44px 52px 34px; }
+.books h2, .notes h2 { margin: 0; }
+.books ul { margin: 22px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px 28px; }
+.books li { display: flex; gap: 10px; align-items: flex-start; }
+.books li p { margin: 0; font-size: 15px; line-height: 1.35; }
+.books em { font-weight: 700; }
+.books li .detail { margin-top: 3px; font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.notes { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 26px 52px 30px; }
+.notes .area { flex: 1; }
+@media (max-width: 700px) { .theme-cover { padding: 56px 32px; } .books, .notes { padding-inline: 28px; } }
+
+/* Latino-Americana */
+.latino { --rule: #A8C3DC; --field-border: #5F7FA6; --brand: #1F3F86; color: #1F3F86; font-family: "Source Serif 4", Georgia, serif; }
+.latino h1, .latino h2, .latino .num, .latino .count, .latino .kicker, .latino .detail, .latino figcaption { font-family: Outfit, sans-serif; }
+.latino h2 { font-weight: 800; font-size: 18px; letter-spacing: .06em; text-transform: uppercase; }
+.latino .contents { background: #F6EFE2; }
+.latino .contents h1 { align-self: flex-start; padding: 8px 14px; background: #CF3D14; color: #fff; font-weight: 800; font-size: 22px; letter-spacing: .08em; text-transform: uppercase; }
+.latino .num, .latino figcaption { color: #B5330F; }
+.latino .count { color: #2E5CB0; }
+.latino .pattern, .latino .pattern svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.latino .theme-title { align-items: center; text-align: center; }
+.latino .theme-title h1 { padding: 22px 34px; color: #fff; font-weight: 800; letter-spacing: .02em; }
+.latino .kicker { padding: 6px 14px; background: #EFE8D8; }
+.latino .intro { padding: 22px 26px; background: #EFE8D8; }
+.latino .books { --brand: #fff; --focus-ring: #fff; --mark-gap: #CF3D14; color: #fff; }
+.latino .notes { background-color: #EFE8D8; background-image: radial-gradient(#B9B2A3 1.1px, transparent 1.3px); background-size: 18px 18px; }
+.latino .notes .area { background: transparent; border-style: dashed; }
+
+/* Leste Asiático */
+.leste { --rule: #CFC4AD; --brand: #24766F; color: #1E4F4B; }
+.leste .page { background-color: #FBF6EC; }
+.leste p { margin: 0; line-height: 1.6; font-weight: 500; }
+.leste h1, .leste h2 { margin: 0; font-family: "Josefin Slab", Georgia, serif; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #24766F; }
+.leste .contents h1 { font-size: 34px; }
+.leste h2 { font-size: 20px; }
+.leste .num, .leste figcaption, .leste .detail { color: #B5304C; }
+.leste .icon { width: 150px; height: 150px; border-radius: 16px; overflow: hidden; }
+.icon svg { width: 100%; height: 100%; display: block; }
+.leste .theme-title, .leste .theme-title h1 { color: #fff; }
+.leste .intro { max-width: 440px; }
+.leste .theme-books { background-image: linear-gradient(#E3D9C3 1px, transparent 1px), linear-gradient(90deg, #E3D9C3 1px, transparent 1px); background-size: 20px 20px; }
+
+/* Glossário da capa: só o leste tem caracteres para explicar */
+.leste .glossary { min-height: 0; }
+.glossary ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.glossary li { display: flex; gap: 18px; align-items: center; }
+.glyph { flex: none; width: 88px; text-align: center; font-size: 32px; font-weight: 700; color: #B5304C; font-family: "Noto Sans SC", "Noto Sans KR", sans-serif; }
+.glyph-ko { font-family: "Noto Sans KR", sans-serif; }
+.glyph-mn { font-family: "Noto Sans Mongolian", sans-serif; writing-mode: vertical-lr; height: 96px; font-size: 26px; }
+.glossary .rom { font-weight: 700; }
+.week-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 20px; }
+.week-nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-left: auto; }
+.week-nav button { min-height: 44px; padding: 8px 14px; border: 1.5px solid #24766F; background: transparent; color: #24766F; border-radius: 6px; font-weight: 700; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.table-scroll { overflow-x: auto; }
+
+/* Alto contraste do Windows: o sistema tira as cores de fundo, então o que está marcado ou cheio usa a cor de seleção. */
+@media (forced-colors: active) {
+  .check input:checked + .box, .progress-fill, .month > span { forced-color-adjust: none; background: Highlight; }
+  .progress-expected { forced-color-adjust: none; background: CanvasText; }
+  .tabs a[aria-current], .sidebar a[aria-current], .areas a[aria-current], .button[aria-current] { outline: 3px solid Highlight; outline-offset: -3px; }
+}
+
+/* ===== Virar a página (components/page-turn.tsx) =====
+   Metade do tempo sobe e metade desce, com a velocidade igual no meio: parece uma folha só. */
+:root { --turn: .42s; --ease-up: cubic-bezier(.45, .05, .75, .7); --ease-down: cubic-bezier(.25, .3, .4, 1); }
+::view-transition { pointer-events: none; }
+::view-transition-old(.turning-page), ::view-transition-new(.turning-page) { animation: none; mix-blend-mode: normal; backface-visibility: hidden; }
+
+/* A semana é uma folha só, presa pela borda esquerda. */
+::view-transition-old(.single.forward) { z-index: 1; transform-origin: left center; animation: turn-out-right .6s ease-in-out both; }
+::view-transition-new(.single.back) { transform-origin: left center; animation: turn-out-right .6s ease-in-out reverse both; }
+
+/* Caderno aberto, com a dobra no meio */
+@media (min-width: 1190px) {
+  .notebook { view-transition-name: none !important; }
+  /* Desliza até o alto da página enquanto vira, em vez de saltar. */
+  ::view-transition-group(.turning-page) { animation-duration: calc(var(--turn) * 2); animation-timing-function: ease-in-out; }
+  ::view-transition-old(.right.forward) { z-index: 1; transform-origin: left center; animation: turn-out-right var(--turn) var(--ease-up) both; }
+  ::view-transition-new(.right.forward) { animation: uncover var(--turn) var(--ease-up) both; }
+  ::view-transition-new(.left.forward) { transform-origin: right center; animation: turn-in-left var(--turn) var(--turn) var(--ease-down) both; }
+  ::view-transition-old(.left.back) { z-index: 1; transform-origin: right center; animation: turn-out-left var(--turn) var(--ease-up) both; }
+  ::view-transition-new(.left.back) { animation: uncover var(--turn) var(--ease-up) both; }
+  ::view-transition-new(.right.back) { transform-origin: left center; animation: turn-out-right var(--turn) var(--turn) var(--ease-up) reverse both; }
+}
+/* Páginas empilhadas: o caderno inteiro é a folha. O menu do topo fica por cima. */
+@media (max-width: 1189px) {
+  .spread > .page { view-transition-name: none !important; }
+  .notebook { background: #EFEAE0; }
+  :root:active-view-transition-type(turn-forward, turn-back) .app-bar { view-transition-name: app-bar; }
+  ::view-transition-group(app-bar) { z-index: 3; }
+  /* O grupo já nasce no alto da página nova; a folha antiga sobe o que estava rolado e fica onde estava. */
+  ::view-transition-group(.stack) { animation: none; }
+  ::view-transition-old(.stack) { transform: translateY(calc(-1 * var(--scroll, 0px))); transform-origin: left calc(var(--scroll, 0px) + 50vh); }
+  ::view-transition-new(.stack) { transform-origin: left 50vh; }
+  ::view-transition-old(.stack.forward) { z-index: 1; animation: stack-out .6s ease-in-out both; }
+  ::view-transition-new(.stack.forward) { animation: uncover .6s ease-in-out both; }
+  ::view-transition-new(.stack.back) { animation: turn-out-right .6s ease-in-out reverse both; }
+}
+@keyframes turn-out-right { to { transform: perspective(3200px) rotateY(-90deg); filter: brightness(.8); } }
+@keyframes turn-out-left { to { transform: perspective(3200px) rotateY(90deg); filter: brightness(.8); } }
+@keyframes turn-in-left { from { transform: perspective(3200px) rotateY(90deg); filter: brightness(.8); } }
+@keyframes stack-out {
+  from { transform: translateY(calc(-1 * var(--scroll, 0px))) perspective(3200px) rotateY(0); }
+  to { transform: translateY(calc(-1 * var(--scroll, 0px))) perspective(3200px) rotateY(-90deg); filter: brightness(.8); }
+}
+@keyframes uncover { from { filter: brightness(.82); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
