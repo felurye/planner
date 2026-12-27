@@ -1,0 +1,59 @@
+// Autoteste do plano de ação: node scripts/plan.test.mjs
+import assert from "node:assert/strict";
+const { inWeek, periodOf, periods, byMonth, progress, mondayOf, addDays } = await import("../src/planners/anual/plan.ts");
+const step = (x) => ({ id: "a", title: "", rhythm: "semanal", times: 1, start: "2027-01-01", end: "", ...x });
+const noop = () => false;
+
+assert.equal(mondayOf("2027-01-01"), "2026-12-28"); // 1/1/2027 é sexta
+assert.equal(addDays("2028-02-28", 1), "2028-02-29");
+assert.equal(periodOf("mensal", "2028-02-10").end, "2028-02-29");
+assert.deepEqual(periodOf("trimestral", "2027-05-20"), { key: "t2027-2", start: "2027-04-01", end: "2027-06-30" });
+
+assert.equal(periods(step({ rhythm: "diaria" }), "2027").length, 365);
+assert.equal(periods(step({ rhythm: "diaria", start: "" }), "2028").length, 366);
+assert.equal(periods(step({ rhythm: "mensal" }), "2027").length, 12);
+assert.equal(periods(step({ rhythm: "trimestral", start: "2027-05-10" }), "2027").length, 3);
+assert.equal(periods(step({ rhythm: "unica", end: "2027-06-15" }), "2027")[0].end, "2027-06-15");
+assert.equal(periods(step({ start: "2027-06-01", end: "2027-05-01" }), "2027").length, 0);
+
+// Semanas das pontas são cortadas no ano, sem buracos nem sobreposição.
+const weeks = periods(step({}), "2027");
+assert.deepEqual(weeks[0], { key: "s2026-12-28", start: "2027-01-01", end: "2027-01-03" });
+assert.equal(weeks.at(-1).end, "2027-12-31");
+weeks.slice(1).forEach((p, i) => assert.equal(p.start, addDays(weeks[i].end, 1)));
+
+// 3x por semana, marcada 2x na primeira; a semana em curso (4 a 10/1) não é atraso.
+const marks = new Set(["s2026-12-28.0", "s2026-12-28.2", "s2026-12-28.5"]); // .5 está fora das 3 vezes
+const p = progress(step({ times: 3 }), "2027", "2027-01-06", (k) => marks.has(k));
+assert.equal(p.done, 2);
+assert.equal(p.expected, 3);
+assert.equal(p.total, weeks.length * 3);
+
+assert.deepEqual(byMonth(step({ rhythm: "trimestral" }), "2027", noop).map((m) => m.total), [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1]);
+assert.equal(byMonth(step({}), "2027", noop).reduce((t, m) => t + m.total, 0), weeks.length);
+// Semana de 28/12/2026: a parte de 2026 tem 4 dias; ritmos mais longos não entram.
+assert.deepEqual(inWeek(step({ rhythm: "diaria", start: "" }), "2026", "2026-12-30", (k) => k === "d2026-12-29.0"), { done: 1, total: 4 });
+assert.deepEqual(inWeek(step({ times: 3 }), "2027", "2027-01-06", () => true), { done: 3, total: 3 });
+assert.equal(inWeek(step({ rhythm: "mensal" }), "2027", "2027-01-06", noop).total, 0);
+
+// Virada de ano: vêm as áreas e só as metas escolhidas, sem marcações nem prazos, e sem passar por cima do que já existe.
+const { plannerYears, carryEntries } = await import("../src/planners/anual/year-turn.ts");
+const old = {
+  "2026.areas": "saude,x1", "2026.areas.minhas": "x1", "2026.area.x1.nome": "Ateliê", "2026.area.saude.nome": "Corpo",
+  "2026.meta.ids": "m1,m2", "2026.meta.m1.titulo": "Correr", "2026.meta.m1.area": "x1", "2026.meta.m1.acoes": "a1", "2026.meta.m2.titulo": "Outra",
+  "2026.acao.a1.titulo": "Treino", "2026.acao.a1.ritmo": "diaria", "2026.acao.a1.fim": "2026-06-01", "2026.acao.a1.d2026-01-02.0": "1",
+  "2027.area.saude.nome": "Saúde nova", "2027.meta.ids": "m9",
+};
+const brought = Object.fromEntries(carryEntries(old, "2026", "2027", ["m1"]));
+assert.deepEqual(brought, {
+  "2027.areas": "saude,x1", "2027.areas.minhas": "x1", "2027.area.x1.nome": "Ateliê", "2027.meta.ids": "m9,m1",
+  "2027.meta.m1.titulo": "Correr", "2027.meta.m1.area": "x1", "2027.meta.m1.acoes": "a1",
+  "2027.acao.a1.titulo": "Treino", "2027.acao.a1.ritmo": "diaria", "2027.acao.a1.inicio": "2027-01-01",
+});
+
+// Em dezembro o ano atual só aparece se tiver algo; campos soltos de itens removidos não contam.
+const leftovers = { "2026.visao.x.imagem": "f", "2025.palavra": "calma" };
+assert.deepEqual(plannerYears(leftovers, new Date(2026, 11, 26)), ["2027", "2025"]);
+assert.deepEqual(plannerYears({ ...leftovers, "2026.meta.ids": "m" }, new Date(2026, 11, 26)), ["2026", "2027", "2025"]);
+assert.deepEqual(plannerYears({}, new Date(2027, 0, 5)), ["2027", "2028"]);
+console.log("plano ok");

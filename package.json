@@ -5,9 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
     "lint": "eslint",
-    "test": "node scripts/plano.test.mjs"
+    "test": "node scripts/plan.test.mjs && node scripts/queue.test.mjs && node scripts/vault.test.mjs",
+    "export": "node scripts/export.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",
