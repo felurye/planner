@@ -42,3 +42,6 @@ next-env.d.ts
 
 # banco local (SQLite)
 /data/
+
+# configuração local do editor
+/.claude/
