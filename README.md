@@ -1,19 +1,45 @@
-# planner
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo/horizontal-on-dark.svg">
+  <img src="docs/logo/horizontal-color.svg" alt="Planner" height="72">
+</picture>
 
-Planner pessoal digital. O primeiro tipo de planner do sistema é o **Planner literário**, com dois cadernos:
+Planner pessoal ilustrado, em português: vision board, metas e leituras em cadernos. Tudo o que você escreve fica em uma pasta do seu computador.
 
-- **Literatura Latino-Americana**: capa, sumário e 8 temas com 62 livros indicados, onde você marca o que já leu e escreve suas notas.
-- **Caligrafias do Leste Asiático**: apresentação, glossário da capa e 7 eixos com livros indicados e notas de leitura.
+**[Abrir o Planner](https://felurye.github.io/planner/)** · sem cadastro, no Chrome ou no Edge, no computador
 
-Os dois são baseados nos planners literários da TAG.
+![Capas dos cadernos: Latino-Americana, Planner 2027 e Leste Asiático](public/share.png)
 
-O segundo é o **Planner anual** (Almanaque): abertura do ano, vision board com várias fotos por área (áreas personalizáveis, board inteiro ou uma área por vez), metas com plano de ação (passos diários, semanais, mensais, trimestrais ou únicos), semana para marcar e panorama do ano. Desenho, regras de progresso e design system em [docs/planejamento-anual.md](docs/planejamento-anual.md).
+## Os cadernos
 
-O conteúdo dos cadernos literários veio do canvas de design "Planner Literário" e fica em `src/planners/literario/content.json`.
+**Planner anual**
+- Vision board com várias fotos por área. Você escolhe as áreas, os nomes e as estampas.
+- Metas com plano de ação: passos diários, semanais, mensais, trimestrais ou únicos.
+- Semana para marcar o que foi feito e panorama do ano.
+- Na virada, as áreas e as metas que continuam vão para o ano seguinte.
 
-## Rodando
+**Planner literário**
+- *Latino-Americana*: 8 temas e 62 livros indicados.
+- *Leste Asiático*: 7 temas e 59 livros indicados, com o glossário da capa.
+- Nos dois, você marca o que leu e escreve suas notas.
 
-Precisa do Node 24 ou mais novo (o banco usa o SQLite nativo do Node, `node:sqlite`).
+Os cadernos literários são baseados nos planners literários da TAG.
+
+## Seus dados
+
+O navegador lê e grava direto na pasta que você escolher:
+
+- `planner.json` guarda os textos e as marcações.
+- `fotos/` guarda as fotos do vision board, reduzidas a 1000 px.
+
+**Em mais de um computador:** ponha a pasta no Dropbox, Google Drive ou OneDrive. O app junta as mudanças campo a campo, inclusive as cópias de conflito que a nuvem criar.
+
+**Com senha:** ela é opcional e fica em "Meus dados". Textos e fotos passam a ser cifrados. Se você esquecer a senha, não há como recuperar.
+
+**No celular:** ainda não funciona. O app depende da [File System Access API](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API), que só o Chrome e o Edge de computador oferecem por completo.
+
+## Rodar no seu computador
+
+Precisa do Node 24 ou mais novo.
 
 ```powershell
 npm install
@@ -23,17 +49,40 @@ npm install
 npm run dev
 ```
 
-Abra http://localhost:3000, crie uma conta e entre. A página inicial (`/`) é pública; seus planners ficam em `/painel`. Os dados ficam em `data/planner.db` (fora do Git). Para usar outro arquivo, defina `DATABASE_PATH`.
+Abra http://localhost:3000 e escolha uma pasta.
 
-## Como funciona
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` | Gera o site estático em `out/` |
+| `npm run lint` | ESLint |
+| `npm test` | Testes do plano de ação, da fila de gravação e da pasta com senha |
+| `npm run export -- <pasta>` | Leva os dados da versão antiga (`data/planner.db`) para uma pasta, sem alterar o banco |
 
-- Login com e-mail e senha (hash `scrypt`), sessão em cookie `httpOnly` guardada no banco.
-- Cada campo do planner (caixa de seleção, linha, nota) é salvo sozinho, com chave por usuário, planner e campo (tabela `entries`). As imagens do vision board ficam na tabela `images`.
-- Para adicionar um novo tipo de planner: crie a rota em `src/app/(app)/<tipo>`, inclua o id em `PLANNERS` (`src/lib/entries.ts`) e os cadernos dele no painel (`src/app/(app)/painel/page.tsx`) e o link na barra lateral (`src/components/lateral.tsx`).
+## Código
 
-## Scripts
+Next.js com exportação estática, React e TypeScript, sem servidor.
 
-- `npm run dev`: servidor de desenvolvimento
-- `npm run build`: build de produção
-- `npm run lint`: ESLint
-- `npm test`: autoteste do plano de ação
+| Onde | O que tem |
+|---|---|
+| `src/lib/vault.ts` | Arquivo, senha e junção das mudanças |
+| `src/components/vault.tsx` | Abertura da pasta e aviso de gravação |
+| `src/components/store.tsx` | Leitura e gravação dos campos nas telas |
+| `src/planners/anual/` | Regras do planner anual |
+| `src/planners/literario/content.json` | Temas, livros e glossário |
+| `src/app/(app)/` | Páginas dos planners |
+
+**Para criar outro tipo de planner:**
+1. Crie a rota em `src/app/(app)/<tipo>`, com `<PlannerStore planner="<tipo>">` no layout.
+2. Inclua os cadernos dele no painel, em `src/components/dashboard.tsx`.
+3. Inclua o link na barra lateral, em `src/components/sidebar.tsx`.
+
+Mais detalhes: [planner anual](docs/planejamento-anual.md), [logo](docs/logo/README.md) e [convenções do código](AGENTS.md).
+
+## Publicação
+
+Cada push na `main` roda lint, testes e build, e publica no GitHub Pages ([pages.yml](.github/workflows/pages.yml)). Os anos disponíveis, de 2025 a 2050, saem da lista em `src/app/(app)/anual/[year]/layout.tsx`.
+
+## Licença
+
+Código sob licença [MIT](LICENSE). As fontes têm licença [OFL](src/app/fonts/OFL.txt).

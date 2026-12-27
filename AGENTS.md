@@ -1,3 +1,31 @@
+# Planner
+
+Site estático (Next.js, `output: "export"`) que lê e grava em uma pasta do computador da pessoa. Não há servidor, conta nem banco. O que o app faz e como rodar está no [README](README.md); as regras do planner anual, em [docs/planejamento-anual.md](docs/planejamento-anual.md).
+
+## Antes de terminar
+
+Rode `npm run lint`, `npm test` e `npm run build`. O workflow roda os três a cada push na `main` e publica o site.
+
+## Não quebre os dados de quem já usa
+
+Estes nomes estão gravados na pasta e no navegador das pessoas. Mudar um deles faz o app não achar o que foi salvo:
+
+- O formato do `planner.json` (`planner`, `campos`, `cifra`, `dados`) e a pasta `fotos/`.
+- Os nomes dos planners (`anual`, `literario`), todas as chaves de campo (`2027.meta.<id>.titulo`, `latino.<tema>.lido.<livro>`) e os ids de áreas, estampas, ritmos, temas e livros.
+- O banco `planner` do IndexedDB, onde fica a pasta escolhida.
+
+Por isso eles continuam em português, mesmo com o código em inglês. Não os traduza.
+
+## Convenções
+
+- Identificadores, arquivos, classes, ids e variáveis de CSS em inglês. Textos da tela, comentários e endereços das páginas em português.
+- Nada de chamadas a serviços de fora: as fontes ficam em `src/app/fonts/`.
+- Toda rota precisa existir no build. O que a pessoa cria vai na query: `/anual/2027/metas/meta?id=…`.
+- O site é publicado em `/planner`. Use `<Link>`, que já põe esse prefixo; fora dele, use `process.env.BASE_PATH`.
+- Para mostrar dados, use `useField`, `useSelection` ou `useYearData`, com o menor recorte possível. `useStore().get` não atualiza a tela: é para eventos.
+- `shortcut:` em um comentário marca um limite conhecido e quando resolvê-lo.
+- Ícones: `lucide-react`, importados um a um. A logo vem de `src/components/logo.tsx`; regras de uso em [docs/logo](docs/logo/README.md).
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

@@ -1,4 +1,4 @@
-# Planner anual (Almanaque)
+# Planner anual
 
 Terceiro caderno do sistema: sonhar o ano, transformar em metas e acompanhar.
 
@@ -7,11 +7,12 @@ Terceiro caderno do sistema: sonhar o ano, transformar em metas e acompanhar.
 1. **Abertura** (`/anual/2027`): palavra do ano, como quero me sentir, o que deixo para trás.
 2. **Vision board**: cada área reúne várias cenas (foto, frase ou as duas). "Virar meta" cria a meta já ligada à cena.
    - `/visao`: o board inteiro, montado em colagem com todas as áreas.
-   - `/visao/<área>`: uma área aberta, para pôr fotos (várias de uma vez), escrever e virar meta. No board e na área, cada cena tem lápis (trocar a foto, escolher o ponto que o corte preserva, frase, área) e lixeira.
+   - `/visao/area?id=<área>`: uma área aberta, para pôr fotos (várias de uma vez), escrever e virar meta. No board e na área, cada cena tem lápis (trocar a foto, escolher o ponto que o corte preserva, frase, área) e lixeira.
    - `/visao/areas`: escolher as áreas do ano, renomear, trocar estampa e criar novas. Área desmarcada sai do board e guarda as cenas.
-3. **Metas** (`/metas`): lista do ano. Cada meta (`/metas/<id>`) tem o porquê e o **plano de ação**: passos com ritmo diário, semanal, mensal, trimestral ou único.
+3. **Metas** (`/metas`): lista do ano. Cada meta (`/metas/meta?id=<id>`) tem o porquê e o **plano de ação**: passos com ritmo diário, semanal, mensal, trimestral ou único.
 4. **Semana** (`/semana`): onde se marca o que foi feito.
-5. **Panorama** (`/panorama`): progresso por meta e por mês, comparado com o ritmo esperado até hoje.
+5. **Panorama** (`/panorama`): progresso por meta e por mês, comparado com o ritmo esperado até hoje. A partir de dezembro, abre com o fechamento do ano.
+6. **Virada**: na abertura do ano seguinte, a pessoa traz as áreas e as metas que continuam. Os passos vêm sem marcações nem prazos.
 
 ## Referências open source
 
@@ -30,21 +31,23 @@ Só as ideias foram aproveitadas; nenhum código foi copiado.
 - **Esperado até hoje** conta só períodos já encerrados: a semana em curso nunca aparece como atraso.
 - Progresso da meta = média dos passos. "Meta cumprida" vale 100%.
 - No panorama, cada período entra no mês em que termina.
+- Cada ritmo guarda as próprias marcações: trocar o ritmo de um passo avisa, oferece desfazer e não apaga nada.
+- Remover cena, meta, passo ou área dá 10 segundos para desfazer; a foto só é apagada depois.
 
 ## Dados
 
-Tabela `entries`, planner `anual`, uma chave por campo: `<ano>.areas` (vazia = as oito sugeridas), `<ano>.area.<id>.nome`, `<ano>.visao.<id>.frase`, `<ano>.meta.<id>.titulo`, `<ano>.acao.<id>.ritmo`, `<ano>.acao.<id>.<período>.<n>`. As imagens ficam na tabela `images` e só a pessoa dona consegue abri-las (`/imagens/<id>`).
+Em `planner.json`, planner `anual`, uma chave por campo: `<ano>.areas` (vazia = as oito sugeridas), `<ano>.area.<id>.nome`, `<ano>.visao.<id>.frase`, `<ano>.meta.<id>.titulo`, `<ano>.acao.<id>.ritmo`, `<ano>.acao.<id>.<período>.<n>`. As imagens ficam em `fotos/<id>.jpg`, na mesma pasta.
 
 ## Design system
 
-Estilos em `src/app/(app)/anual/anual.css`; áreas e estampas em `src/planners/anual/areas.tsx`. A página inicial e o painel usam os mesmos tokens, em `src/app/inicio.css`.
+Estilos em `src/app/(app)/anual/anual.css`; áreas e estampas em `src/planners/anual/areas.tsx`. A página inicial e o painel (`src/components/dashboard.tsx`) usam os mesmos tokens, em `src/app/home.css`.
 
 - **Herdado dos cadernos literários:** spread de duas páginas, capa 620×860 em grade de azulejos 3×4, página de estampa com placa de título, papel quadriculado, linhas e caixas de marcar.
 - **Próprio:** tinta ameixa `#5A2A55`, abas de índice coloridas e azulejos que se preenchem conforme o mês avança.
 - **Tipos:** Josefin Slab (títulos), Source Serif 4 (texto), Outfit (rótulos e números).
-- **Tokens:** `--tinta`, `--papel`, `--linha`, `--marca`, `--cor` (cor forte da área, com texto branco) e `--fundo` (fundo da estampa).
+- **Tokens:** `--ink`, `--paper`, `--rule`, `--brand`, `--accent` (cor forte da área, com texto branco) e `--accent-soft` (fundo da estampa).
 
-| Área | `--cor` | `--fundo` | Motivo |
+| Área | `--accent` | `--accent-soft` | Motivo |
 |---|---|---|---|
 | Saúde e corpo | `#24766F` | `#CFE6D8` | ramo |
 | Trabalho | `#1F3F86` | `#A8C3DC` | degraus |
