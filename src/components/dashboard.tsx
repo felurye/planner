@@ -6,9 +6,9 @@ import { readYear } from "@/planners/anual/year";
 import { YearlyCover, areaColors } from "@/planners/anual/areas";
 import { isoLocal, yearlyName } from "@/planners/anual/plan";
 import { isYearInUse, plannerYears } from "@/planners/anual/year-turn";
-import { latino, leste } from "@/planners/literario";
+import { latino, leste, readings, READINGS_NAME } from "@/planners/literario";
 import { ProgressBar } from "./yearly";
-import { Cover } from "./cover";
+import { Cover, ReadingsCover } from "./cover";
 import { useValues } from "./vault";
 
 type Notebook = { href: string; name: string; cover: ReactNode; summary: string; pattern: string; done?: number; shortcuts: [string, string][]; inUse: boolean };
@@ -47,10 +47,17 @@ export function Dashboard() {
       done: inUse ? readCount(id) / total : undefined,
     };
   };
+  const shelf = readings(reading);
+  const shelfRead = shelf.filter((b) => b.read).length;
+  const shelfNotebook: Notebook = {
+    href: "/literario/leituras", name: READINGS_NAME, cover: <ReadingsCover />, pattern: "estudos", inUse: shelf.length > 0, shortcuts: [],
+    summary: shelf.length ? `${plural(shelfRead, "livro lido", "livros lidos")}, ${shelf.length - shelfRead} para ler.` : "Os livros que você leu e os que quer ler, com notas de cada um.",
+  };
   const countBooks = (groups: { books: unknown[] }[]) => groups.reduce((t, g) => t + g.books.length, 0);
 
   const notebooks = [
     ...yearlyNotebooks,
+    shelfNotebook,
     readingNotebook("latino", "Latino-Americana", countBooks(latino.themes), "Livros indicados por tema, com espaço para notas.", "trabalho"),
     readingNotebook("leste", "Leste Asiático", countBooks(leste.themes), "Livros indicados por tema, com espaço para notas.", "saude"),
   ];

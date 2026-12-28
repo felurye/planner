@@ -3,13 +3,13 @@
 import { memo } from "react";
 import { useField, useStore } from "./store";
 
-export const Check = memo(function Check({ k, label, children }: { k: string; label: string; children?: React.ReactNode }) {
+export const Check = memo(function Check({ k, label, children, onToggle }: { k: string; label: string; children?: React.ReactNode; onToggle?: (checked: boolean) => void }) {
   const { set } = useStore();
   const checked = useField(k) === "1";
   return (
     <label className="check">
       {children}
-      <input type="checkbox" checked={checked} onChange={(e) => set(k, e.target.checked ? "1" : "", true)} aria-label={label} />
+      <input type="checkbox" checked={checked} onChange={(e) => (onToggle ? onToggle(e.target.checked) : set(k, e.target.checked ? "1" : "", true))} aria-label={label} />
       <span className="box" aria-hidden="true" />
     </label>
   );

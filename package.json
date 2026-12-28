@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint",
-    "test": "node scripts/plan.test.mjs && node scripts/queue.test.mjs && node scripts/vault.test.mjs",
+    "test": "node scripts/plan.test.mjs && node scripts/readings.test.mjs && node scripts/covers.test.mjs && node scripts/photo-link.test.mjs && node scripts/queue.test.mjs && node scripts/vault.test.mjs",
     "export": "node scripts/export.mjs"
   },
   "dependencies": {

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Cover } from "@/components/cover";
+import { Cover, ReadingsCover } from "@/components/cover";
 
 export default function ReadingPlanner() {
   return (
@@ -7,6 +7,9 @@ export default function ReadingPlanner() {
       <h1>Planner literário</h1>
       <p>Escolha um caderno.</p>
       <div className="notebooks-grid">
+        <Link href="/literario/leituras" aria-label="Minhas leituras">
+          <ReadingsCover />
+        </Link>
         <Link href="/literario/latino" aria-label="Latino-Americana">
           <Cover notebook="latino" />
         </Link>

@@ -18,6 +18,8 @@
 .tile { display: block; width: 100%; height: 100%; }
 .cover-plate { position: absolute; inset: 316px 60px auto; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 34px 30px 30px; background: #F6EFE2; color: #5A2A55; text-align: center; }
 .cover-plate strong { font-family: "Source Serif 4", Georgia, serif; font-size: 68px; line-height: .95; text-wrap: balance; }
+.cover-readings { position: relative; background: #5A2A55; }
+.cover-readings .cover-plate { inset: 282px 60px auto; }
 .cover-plate span { font-family: Outfit, sans-serif; font-weight: 800; font-size: 60px; line-height: 1; color: #C23A13; }
 
 /* Abas de índice, presas no alto da página */

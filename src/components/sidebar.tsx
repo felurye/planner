@@ -6,10 +6,12 @@ import { usePathname } from "next/navigation";
 import { useRef } from "react";
 import { plannerYears } from "@/planners/anual/year-turn";
 import { yearlyName } from "@/planners/anual/plan";
+import { READINGS_NAME } from "@/planners/literario";
 import { Logo } from "./logo";
 import { useSession, useValues } from "./vault";
 
 const READING = [
+  { href: "/literario/leituras", name: READINGS_NAME, spine: "#E9B9C4" },
   { href: "/literario/latino", name: "Latino-Americana", spine: "#EE4A23" },
   { href: "/literario/leste", name: "Leste Asiático", spine: "#2E9A92" },
 ];
