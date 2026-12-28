@@ -3,7 +3,7 @@ type Entries = Record<string, string>;
 /** Listas são guardadas como ids separados por vírgula. */
 export const splitIds = (list = "") => list.split(",").filter(Boolean);
 
-/** Itens removidos deixam campos soltos; só conta o que ainda aparece em alguma tela. */
+/** Itens removidos em versões antigas deixaram campos soltos; só conta o que ainda aparece em alguma tela. */
 export const isYearInUse = (v: Entries, year: string) =>
   ["palavra", "intencao", "deixar", "visao.ids", "meta.ids", "areas", "areas.minhas", "fechamento"].some((c) => v[`${year}.${c}`]);
 

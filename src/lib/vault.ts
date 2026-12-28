@@ -109,6 +109,9 @@ export type Folder = FileSystemDirectoryHandle & {
   requestPermission(o: { mode: "readwrite" }): Promise<PermissionState>;
 };
 
+/** Fotos a apagar, uma chave por foto: se a página fechar antes, a próxima abertura termina. */
+const TO_DELETE = "planner.apagar.";
+
 const isMissing = (e: unknown) => e instanceof DOMException && e.name === "NotFoundError";
 
 async function writeFile(folder: FileSystemDirectoryHandle, name: string, data: string | Bytes) {
@@ -177,7 +180,37 @@ export function createVault(folder: Folder, initialKey?: VaultKey) {
   const photosFolder = () => folder.getDirectoryHandle("fotos", { create: true });
   const readPhoto = async (name: string): Promise<Bytes> =>
     new Uint8Array(await (await (await (await photosFolder()).getFileHandle(name)).getFile()).arrayBuffer());
+  const writePhoto = async (id: string, b: Bytes) => writeFile(await photosFolder(), `${id}.jpg`, vaultKey ? await encryptBytes(vaultKey.aes, b) : b);
   const isPlainPhoto = (b: Bytes) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff;
+  const decodePhoto = async (b: Bytes) => (!isPlainPhoto(b) && vaultKey ? decryptBytes(vaultKey.aes, b) : b);
+
+  // O que falta fazer na pasta: apagar a foto ou, se a pessoa desfez, devolver. Só sai daqui quando dá certo.
+  const pendingPhotos = new Map<string, "delete" | "restore">(Object.keys(globalThis.localStorage ?? {})
+    .filter((k) => k.startsWith(TO_DELETE)).map((k) => [k.slice(TO_DELETE.length), "delete"]));
+  // shortcut: as fotos apagadas ficam na memória até fechar a aba, para desfazer; soltar junto com o aviso se pesar.
+  const deleted = new Map<string, Bytes>();
+  const settlePhotos = async () => {
+    for (const [id, action] of [...pendingPhotos]) {
+      const copy = deleted.get(id);
+      if (action === "restore") {
+        if (copy) await writePhoto(id, copy);
+        deleted.delete(id);
+      // Se a página fechou antes de gravar a remoção, a foto continua em uso e fica.
+      } else if (!JSON.stringify(values).includes(id)) {
+        try {
+          const b = await readPhoto(`${id}.jpg`);
+          deleted.set(id, await decodePhoto(b).catch(() => b));
+          await (await photosFolder()).removeEntry(`${id}.jpg`);
+        } catch (e) { if (!isMissing(e)) throw e; }
+        const url = urls.get(id);
+        if (url) { URL.revokeObjectURL(url); urls.delete(id); }
+      }
+      // Se a pessoa desfez durante a espera, a nova ação fica para a próxima gravação.
+      if (pendingPhotos.get(id) !== action) continue;
+      pendingPhotos.delete(id);
+      globalThis.localStorage?.removeItem(TO_DELETE + id);
+    }
+  };
   /** Põe ou tira a senha de todas as fotos. Pode ser repetido: pula as que já estão como devem. */
   const convertPhotos = async (aes: CryptoKey, lock: boolean) => {
     const photos = (await photosFolder()) as Folder;
@@ -207,6 +240,7 @@ export function createVault(folder: Folder, initialKey?: VaultKey) {
     sync: () => withLock(async () => {
       const onDisk = await pull();
       if (!onDisk || JSON.stringify(onDisk) !== JSON.stringify(fields)) await save();
+      await settlePhotos();
     }),
     /** Aceita a senha posta em outro aparelho. Falha se ela estiver errada. */
     unlock: async (password: string) => {
@@ -230,7 +264,7 @@ export function createVault(folder: Folder, initialKey?: VaultKey) {
     savePhoto: async (photo: Blob) => {
       const b = new Uint8Array(await photo.arrayBuffer());
       const id = crypto.randomUUID();
-      await writeFile(await photosFolder(), `${id}.jpg`, vaultKey ? await encryptBytes(vaultKey.aes, b) : b);
+      await writePhoto(id, b);
       return id;
     },
     /** Endereço temporário da foto, ou nada se ela ainda não chegou à pasta. */
@@ -238,18 +272,16 @@ export function createVault(folder: Folder, initialKey?: VaultKey) {
       const cached = urls.get(id);
       if (cached) return cached;
       try {
-        let b = await readPhoto(`${id}.jpg`);
-        if (!isPlainPhoto(b) && vaultKey) b = await decryptBytes(vaultKey.aes, b);
+        const b = deleted.get(id) ?? (await decodePhoto(await readPhoto(`${id}.jpg`)));
         const url = URL.createObjectURL(new Blob([b], { type: "image/jpeg" }));
         urls.set(id, url);
         return url;
       } catch { return undefined; }
     },
-    deletePhoto: async (id: string) => {
-      const url = urls.get(id);
-      if (url) { URL.revokeObjectURL(url); urls.delete(id); }
-      try { await (await photosFolder()).removeEntry(`${id}.jpg`); } catch (e) { if (!isMissing(e)) console.error(e); }
-    },
+    /** Apaga a foto da pasta no próximo `sync`, que a mudança do campo já agenda. */
+    deletePhoto: (id: string) => { pendingPhotos.set(id, "delete"); globalThis.localStorage?.setItem(TO_DELETE + id, "1"); },
+    /** Desfaz o deletePhoto, mesmo que a foto já tenha saído da pasta. */
+    restorePhoto: (id: string) => { pendingPhotos.set(id, "restore"); globalThis.localStorage?.removeItem(TO_DELETE + id); },
   };
 }
 

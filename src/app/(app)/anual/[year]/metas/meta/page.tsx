@@ -31,7 +31,7 @@ export default function GoalPage() {
     if (title) addItem(`meta.${id}.acoes`, "acao", { titulo: title, ritmo: String(form.get("rhythm")), inicio: referenceDay });
   };
   const deleteGoal = () => {
-    removeItem("meta.ids", id, `Meta removida: ${goal.title || "sem título"}.`);
+    removeItem("meta.ids", "meta", id, `Meta removida: ${goal.title || "sem título"}.`);
     router.push(`/anual/${year}/metas`);
   };
 
@@ -70,7 +70,7 @@ export default function GoalPage() {
           <h2>Plano de ação</h2>
           {goal.steps.length === 0 && <p>Quebre a meta em passos pequenos e diga de quanto em quanto tempo cada um acontece.</p>}
           <ul className="steps">
-            {goal.steps.map((a) => <StepItem key={a.id} a={a} onRemove={() => removeItem(`meta.${id}.acoes`, a.id, `Passo removido: ${a.title || "sem título"}.`)} />)}
+            {goal.steps.map((a) => <StepItem key={a.id} a={a} onRemove={() => removeItem(`meta.${id}.acoes`, "acao", a.id, `Passo removido: ${a.title || "sem título"}.`)} />)}
           </ul>
           <form className="new-item" action={addStep}>
             <label>Novo passo <input className="line" name="title" required maxLength={160} placeholder="Ex.: ler 20 páginas" /></label>

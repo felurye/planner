@@ -87,6 +87,52 @@ await c.changePassword("");
 assert.ok((await text(folder)).includes("coragem"));
 assert.deepEqual(await photoBytes(), jpg);
 
+// Foto removida sai da pasta na gravação seguinte, e desfazer a devolve, mesmo com a senha posta no meio.
+const photoFiles = folder.items.get("fotos").items;
+a.deletePhoto(photo);
+await a.sync();
+assert.ok(!photoFiles.has(`${photo}.jpg`));
+await a.changePassword("senha posta no meio");
+a.restorePhoto(photo);
+assert.ok(await a.photo(photo)); // já aparece na tela, antes de voltar para a pasta
+await a.sync();
+assert.notDeepEqual((await photoBytes()).slice(0, 3), jpg.slice(0, 3));
+await a.changePassword("");
+assert.deepEqual(await photoBytes(), jpg);
+
+// Desfazer antes ou durante a gravação não perde a foto.
+a.deletePhoto(photo);
+a.restorePhoto(photo);
+await a.sync();
+assert.deepEqual(await photoBytes(), jpg);
+const { removeEntry } = folder.items.get("fotos");
+folder.items.get("fotos").removeEntry = async (n) => { await removeEntry(n); a.restorePhoto(photo); };
+a.deletePhoto(photo);
+await a.sync();
+await a.sync();
+assert.deepEqual(await photoBytes(), jpg);
+
+// Arquivo em uso: a gravação falha, para a fila insistir, e a foto sai na tentativa seguinte.
+folder.items.get("fotos").removeEntry = async () => { throw new DOMException("em uso", "NoModificationAllowedError"); };
+a.deletePhoto(photo);
+await assert.rejects(a.sync());
+folder.items.get("fotos").removeEntry = removeEntry;
+await a.sync();
+assert.equal(photoFiles.size, 0);
+
+// Página fechada antes de apagar: a próxima abertura termina, mas não mexe em foto ainda em uso.
+Object.defineProperty(globalThis, "localStorage", { configurable: true, value: Object.create({
+  setItem(k, v) { this[k] = v; }, removeItem(k) { delete this[k]; },
+}) });
+const [gone, inUse] = [await a.savePhoto(new Blob([jpg])), await a.savePhoto(new Blob([jpg]))];
+a.set("anual", "2027.visao.x.imagem", inUse);
+await a.sync();
+a.deletePhoto(gone);
+a.deletePhoto(inUse);
+await createVault(folder).sync();
+assert.deepEqual([...photoFiles.keys()], [`${inUse}.jpg`]);
+assert.deepEqual(Object.keys(localStorage), []);
+
 // Arquivo estragado nunca é sobrescrito.
 await writeRaw(folder, "planner.json", "{ pela metade");
 a.set("anual", "2027.palavra", "x");

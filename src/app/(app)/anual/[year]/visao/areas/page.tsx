@@ -59,7 +59,7 @@ const AreaRow = memo(function AreaRow(a: AreaRowProps) {
         </fieldset>
       </details>
       {a.custom && !inUse && !last && (
-        <button type="button" className="close" title="Remover" aria-label={`Remover a área ${a.name}`} onClick={() => { if (active) toggleArea(a.id, false); removeItem("areas.minhas", a.id, `Área removida: ${a.name}.`, { undo: () => { if (active) toggleArea(a.id, true); } }); }}><Trash2 size={20} aria-hidden="true" /></button>
+        <button type="button" className="close" title="Remover" aria-label={`Remover a área ${a.name}`} onClick={() => { if (active) toggleArea(a.id, false); removeItem("areas.minhas", "area", a.id, `Área removida: ${a.name}.`, () => { if (active) toggleArea(a.id, true); }); }}><Trash2 size={20} aria-hidden="true" /></button>
       )}
     </li>
   );

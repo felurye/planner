@@ -2,18 +2,16 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 
-type Notice = { text: string; undo?: () => void; onDismiss?: () => void };
+type Notice = { text: string; undo?: () => void };
 
 let current: Notice | undefined;
 const listeners = new Set<() => void>();
-const replaceNotice = (next?: Notice, undone = false) => {
-  const before = current;
+const replaceNotice = (next?: Notice) => {
   current = next;
-  if (!undone) before?.onDismiss?.();
   listeners.forEach((o) => o());
 };
 
-/** Mostra o que acabou de acontecer. `onDismiss` faz o que não tem volta, e só roda se a pessoa não desfizer. */
+/** Mostra o que acabou de acontecer, com a opção de desfazer. */
 export const notify = (text: string, options: Omit<Notice, "text"> = {}) => replaceNotice({ text, ...options });
 
 const subscribe = (o: () => void) => { listeners.add(o); return () => { listeners.delete(o); }; };
@@ -41,19 +39,13 @@ export function Notices() {
     const timer = setTimeout(() => replaceNotice(), 10_000);
     return () => clearTimeout(timer);
   }, [notice, paused]);
-  useEffect(() => {
-    // shortcut: fechar a aba com o aviso aberto pode deixar uma foto sem uso na pasta; varrer as órfãs se isso pesar.
-    const dismiss = () => replaceNotice();
-    window.addEventListener("pagehide", dismiss);
-    return () => window.removeEventListener("pagehide", dismiss);
-  }, []);
 
   return (
     <div className="notices" role="status" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
       {notice && (
         <p>
           {notice.text}
-          {notice.undo && <button type="button" onClick={() => { const { undo } = notice; replaceNotice(undefined, true); setPaused(false); undo?.(); focusTitle(); }}>Desfazer</button>}
+          {notice.undo && <button type="button" onClick={() => { const { undo } = notice; replaceNotice(); setPaused(false); undo?.(); focusTitle(); }}>Desfazer</button>}
         </p>
       )}
     </div>
