@@ -40,7 +40,7 @@ Fundos aprovados: branco, papel `#FBF6EC`, ameixa escura `#3E2440` e preto. Sobr
 
 ## Tipografia
 
-O nome é Josefin Slab 700. Nos textos do site, títulos em Josefin Slab, corpo em Source Serif 4 e botões em Outfit. Todas têm licença OFL, que permite uso em logo.
+O nome é Josefin Slab 700. Ele já está em curvas nos arquivos, e o site não carrega essa fonte. Nos textos do site, títulos e corpo em Source Serif 4 e botões em Outfit. Todas têm licença OFL, que permite uso em logo.
 
 ## Evite
 

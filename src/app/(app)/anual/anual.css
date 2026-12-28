@@ -3,7 +3,7 @@
 .yearly .page { background-color: var(--paper); }
 .yearly > .page { min-height: 0; }
 .yearly .grid-paper { background-image: linear-gradient(#EBE0D0 1px, transparent 1px), linear-gradient(90deg, #EBE0D0 1px, transparent 1px); background-size: 20px 20px; }
-.yearly h1, .yearly h2 { margin: 0; font-family: "Josefin Slab", Georgia, serif; font-weight: 700; color: var(--ink); line-height: 1.1; text-wrap: balance; }
+.yearly h1, .yearly h2 { margin: 0; font-family: "Source Serif 4", Georgia, serif; font-weight: 700; color: var(--ink); line-height: 1.1; text-wrap: balance; }
 .yearly h1 { font-size: 38px; }
 .yearly h2 { font-size: 24px; }
 .yearly p { margin: 0; line-height: 1.5; max-width: 62ch; }
@@ -17,7 +17,7 @@
 .cover-yearly { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); gap: 10px; padding: 26px; background: #5A2A55; }
 .tile { display: block; width: 100%; height: 100%; }
 .cover-plate { position: absolute; inset: 316px 60px auto; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 34px 30px 30px; background: #F6EFE2; color: #5A2A55; text-align: center; }
-.cover-plate strong { font-family: "Josefin Slab", Georgia, serif; font-size: 68px; line-height: .95; text-wrap: balance; }
+.cover-plate strong { font-family: "Source Serif 4", Georgia, serif; font-size: 68px; line-height: .95; text-wrap: balance; }
 .cover-plate span { font-family: Outfit, sans-serif; font-weight: 800; font-size: 60px; line-height: 1; color: #C23A13; }
 
 /* Abas de índice, presas no alto da página */
@@ -48,7 +48,7 @@
 /* Abertura */
 .opening .area { margin-top: 6px; }
 .word { display: flex; flex-direction: column; }
-.word .line { font-family: "Josefin Slab", Georgia, serif; font-weight: 700; font-size: 44px; color: #C23A13; }
+.word .line { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: 44px; color: #C23A13; }
 
 /* Vision board */
 .board-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
@@ -70,7 +70,7 @@
 .piece-area a { position: absolute; inset: 0; text-decoration: none; }
 .piece-area strong { position: absolute; inset: auto 0 0; padding: 8px 10px; background: var(--accent); color: #fff; font-family: Outfit, sans-serif; font-size: 15px; line-height: 1.2; overflow-wrap: anywhere; }
 .piece-area a:focus-visible { outline-offset: -4px; }
-.collage p { font: 700 19px/1.2 "Josefin Slab", Georgia, serif; overflow-wrap: anywhere; }
+.collage p { font: 700 19px/1.2 "Source Serif 4", Georgia, serif; overflow-wrap: anywhere; }
 .piece-photo p { position: absolute; inset: auto 10px 10px 10px; width: fit-content; padding: 8px 12px; background: var(--accent); color: #fff; }
 .piece-photo:not(.large) p { inset: auto 0 0; width: auto; font-size: 16px; }
 .piece-phrase { display: flex; align-items: center; padding: 16px; }
@@ -136,7 +136,7 @@
 .scene-card:nth-child(5n + 4), .scene-card:nth-child(5n) { grid-column: span 3; }
 .scene { position: relative; display: flex; align-items: flex-end; height: 340px; overflow: hidden; }
 .pattern-fill, .scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.plate { position: relative; width: calc(100% - 32px); max-width: 420px; margin: 0 16px 16px; padding: 14px 16px; border: 0; border-radius: 0; background: var(--accent); color: #fff; font: 700 21px/1.2 "Josefin Slab", Georgia, serif; resize: none; field-sizing: content; }
+.plate { position: relative; width: calc(100% - 32px); max-width: 420px; margin: 0 16px 16px; padding: 14px 16px; border: 0; border-radius: 0; background: var(--accent); color: #fff; font: 700 21px/1.2 "Source Serif 4", Georgia, serif; resize: none; field-sizing: content; }
 .plate::placeholder { color: #fff; opacity: 1; font-style: italic; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 10px; }
 .actions .error { flex-basis: 100%; }
@@ -159,7 +159,7 @@
 .goal-footer { margin-top: auto; font-weight: 600; }
 .goal-footer .check { flex-direction: row-reverse; }
 
-.badge { display: flex; align-items: center; gap: 8px; width: fit-content; padding: 8px 14px; background: var(--accent); color: #fff; font: 700 19px/1.2 "Josefin Slab", Georgia, serif; }
+.badge { display: flex; align-items: center; gap: 8px; width: fit-content; padding: 8px 14px; background: var(--accent); color: #fff; font: 700 19px/1.2 "Source Serif 4", Georgia, serif; }
 @media (prefers-reduced-motion: no-preference) { .badge { animation: stamp .45s cubic-bezier(.16, 1, .3, 1); } }
 @keyframes stamp { from { transform: scale(1.5) rotate(-6deg); clip-path: inset(0 0 100% 0); } }
 

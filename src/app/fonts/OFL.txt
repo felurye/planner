@@ -1,6 +1,5 @@
 Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
 Copyright 2011 The Quicksand Project Authors (https://github.com/andrew-paglinawan/QuicksandFamily), with Reserved Font Name “Quicksand”.
-Copyright 2020 The Josefin Slab Project Authors (https://github.com/googlefonts/josefinslab/)
 Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif)
 Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
 Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
