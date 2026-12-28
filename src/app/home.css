@@ -16,11 +16,14 @@
 .hero .category { font-family: Outfit, sans-serif; font-weight: 700; font-size: 16px; color: #C23A13; }
 .hero .requirement { font-size: 17px; }
 .covers { display: flex; justify-content: center; }
-.covers .cover { --scale: .4; flex: none; box-shadow: 0 6px 24px rgb(62 36 64 / .28); }
+.covers .cover { flex: none; box-shadow: 0 6px 24px rgb(62 36 64 / .28); }
 .hero .covers .cover { --scale: .36; }
 .hero .covers .cover:nth-child(2) { --scale: .46; z-index: 1; margin: 0 -70px; }
 .hero .covers .cover:not(:nth-child(2)) { margin-top: 64px; }
-.readings .covers { gap: 24px; }
+.readings .covers { gap: 16px; }
+.readings .covers .cover { --scale: .28; }
+@media (max-width: 1240px) { .readings .covers .cover { --scale: .18; } }
+@media (min-width: 861px) and (max-width: 1240px) { .hero .covers .cover { --scale: .24; } .hero .covers .cover:nth-child(2) { --scale: .32; margin: 0 -55px; } }
 .frieze { display: grid; grid-template-columns: repeat(12, 1fr); }
 
 .band { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 40px 72px; max-width: 1240px; margin: 0 auto; padding: 88px 24px 0; }
@@ -97,7 +100,8 @@
   .home-bar .logo { height: 36px; }
   .hero .covers .cover { --scale: .2; }
   .hero .covers .cover:nth-child(2) { --scale: .28; margin: 0 -50px; }
-  .covers .cover { --scale: .23; }
+  .readings .covers { gap: 12px; }
+  .readings .covers .cover { --scale: .15; }
   .notebooks-in-use .cover { --scale: .2; }
   .notebooks-in-use li { gap: 16px; }
 }

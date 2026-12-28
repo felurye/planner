@@ -1,28 +1,26 @@
 import type { Metadata } from "next";
 import { FileText, Folder, Images } from "lucide-react";
 import Link from "next/link";
-import { Cover } from "@/components/cover";
+import { Cover, ReadingsCover } from "@/components/cover";
 import { Logo } from "@/components/logo";
 import { StartButton } from "@/components/start";
 import { Tile, YearlyCover, PATTERNS, areaColors } from "@/planners/anual/areas";
 import { MONTHS } from "@/planners/anual/plan";
-import { latino, leste } from "@/planners/literario";
 import "./(app)/anual/anual.css";
 import "./home.css";
 
 export const metadata: Metadata = {
-  title: "Planner: vision board, metas e leituras em cadernos ilustrados",
+  title: "Planner: vision board, metas e semana em um planner ilustrado",
   description: "Monte o vision board do ano com as suas fotos, transforme cenas em metas e marque os passos da semana. Tudo fica em uma pasta do seu computador.",
   openGraph: {
     type: "website",
     locale: "pt_BR",
     siteName: "Planner",
-    images: [{ url: "/share.png", width: 1200, height: 630, alt: "As capas do planner anual e dos cadernos de leitura do Planner" }],
+    images: [{ url: "/share.png", width: 1200, height: 630, alt: "As capas do planner anual e dos cadernos literários, com o texto: Monte o seu ano, azulejo por azulejo" }],
   },
   twitter: { card: "summary_large_image" },
 };
 
-const countBooks = (groups: { books: unknown[] }[]) => groups.reduce((t, g) => t + g.books.length, 0);
 // Exemplo ilustrativo da seção de acompanhamento, com quanto cada mês está cheio.
 const SAMPLE_MONTHS = [80, 100, 60, 90, 45, 100, 75, 30];
 
@@ -37,8 +35,8 @@ export default function Home() {
         <section className="hero">
           <div>
             <p className="category">Planner pessoal ilustrado</p>
-            <h1>Do vision board à lista de segunda-feira</h1>
-            <p>Monte o board do ano com as suas fotos, transforme cada cena em meta e marque os passos da semana. Suas leituras têm cadernos próprios.</p>
+            <h1>Monte o seu ano, azulejo por azulejo</h1>
+            <p>Escolha as áreas da sua vida e vista cada uma com uma estampa e as suas fotos. As cenas viram metas, e os passos que você marca na semana enchem o azulejo do mês.</p>
             <StartButton className="button solid" />
             <p className="requirement">Sem cadastro. Funciona no Chrome e no Edge, no computador.</p>
           </div>
@@ -99,18 +97,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="band readings">
-          <div>
-            <h2>Dois cadernos para quem lê</h2>
-            <p>O latino-americano traz {countBooks(latino.themes)} livros indicados em {latino.themes.length} temas. O do Leste Asiático, {countBooks(leste.themes)} em {leste.themes.length} temas.</p>
-            <p>Você marca o que já leu e escreve suas notas ao lado. Os dois foram baseados nos planners literários da TAG.</p>
-          </div>
-          <div className="covers" aria-hidden="true">
-            <Cover notebook="latino" />
-            <Cover notebook="leste" />
-          </div>
-        </section>
-
         <section className="band reversed">
           <div>
             <h2>O que você sonha para o ano é assunto seu</h2>
@@ -122,8 +108,21 @@ export default function Home() {
             <strong><Folder size={26} aria-hidden="true" /> Meu planner</strong>
             <ul>
               <li><FileText size={22} aria-hidden="true" /> planner.json <span>metas, notas e semanas</span></li>
-              <li><Images size={22} aria-hidden="true" /> fotos <span>as imagens do board</span></li>
+              <li><Images size={22} aria-hidden="true" /> fotos <span>as imagens do board e as capas</span></li>
             </ul>
+          </div>
+        </section>
+
+        <section className="band readings">
+          <div>
+            <h2>Para quem lê, um planner literário</h2>
+            <p>Em “Minhas leituras” você monta a sua estante: os livros que quer ler e os que já leu, com a capa e as notas de cada um.</p>
+            <p>Se quiser indicações, há cadernos prontos com livros separados por tema, baseados nos planners literários da TAG. O que você marca como lido neles também vai para a estante.</p>
+          </div>
+          <div className="covers" aria-hidden="true">
+            <Cover notebook="latino" />
+            <ReadingsCover />
+            <Cover notebook="leste" />
           </div>
         </section>
 
