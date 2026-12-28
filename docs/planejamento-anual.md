@@ -7,7 +7,7 @@ Terceiro caderno do sistema: sonhar o ano, transformar em metas e acompanhar.
 1. **Abertura** (`/anual/2027`): palavra do ano, como quero me sentir, o que deixo para trás.
 2. **Vision board**: cada área reúne várias cenas (foto, frase ou as duas). "Virar meta" cria a meta já ligada à cena.
    - `/visao`: o board inteiro, montado em colagem com todas as áreas.
-   - `/visao/area?id=<área>`: uma área aberta, para pôr fotos (várias de uma vez), escrever e virar meta. No board e na área, cada cena tem lápis (trocar a foto, escolher o ponto que o corte preserva, frase, área) e lixeira.
+   - `/visao/area?id=<área>`: uma área aberta, para pôr fotos (várias de uma vez, ou por link), escrever e virar meta. No board e na área, cada cena tem lápis (trocar a foto, escolher o ponto que o corte preserva, frase, área) e lixeira.
    - `/visao/areas`: escolher as áreas do ano, renomear, trocar estampa e criar novas. Área desmarcada sai do board e guarda as cenas.
 3. **Metas** (`/metas`): lista do ano. Cada meta (`/metas/meta?id=<id>`) tem o porquê e o **plano de ação**: passos com ritmo diário, semanal, mensal, trimestral ou único.
 4. **Semana** (`/semana`): onde se marca o que foi feito.
@@ -32,7 +32,7 @@ Só as ideias foram aproveitadas; nenhum código foi copiado.
 - Progresso da meta = média dos passos. "Meta cumprida" vale 100%.
 - No panorama, cada período entra no mês em que termina.
 - Cada ritmo guarda as próprias marcações: trocar o ritmo de um passo avisa, oferece desfazer e não apaga nada.
-- Remover cena, meta, passo ou área dá 10 segundos para desfazer; a foto só é apagada depois.
+- Remover cena, meta, passo ou área apaga na hora os textos do `planner.json` e a foto de `fotos/`. Por 10 segundos dá para desfazer, e a foto volta para a pasta.
 
 ## Dados
 
@@ -44,7 +44,7 @@ Estilos em `src/app/(app)/anual/anual.css`; áreas e estampas em `src/planners/a
 
 - **Herdado dos cadernos literários:** spread de duas páginas, capa 620×860 em grade de azulejos 3×4, página de estampa com placa de título, papel quadriculado, linhas e caixas de marcar.
 - **Próprio:** tinta ameixa `#5A2A55`, abas de índice coloridas e azulejos que se preenchem conforme o mês avança.
-- **Tipos:** Josefin Slab (títulos), Source Serif 4 (texto), Outfit (rótulos e números).
+- **Tipos:** Source Serif 4 (títulos e texto), Outfit (rótulos e números).
 - **Tokens:** `--ink`, `--paper`, `--rule`, `--brand`, `--accent` (cor forte da área, com texto branco) e `--accent-soft` (fundo da estampa).
 
 | Área | `--accent` | `--accent-soft` | Motivo |

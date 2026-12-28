@@ -11,15 +11,16 @@ Rode `npm run lint`, `npm test` e `npm run build`. O workflow roda os três a ca
 Estes nomes estão gravados na pasta e no navegador das pessoas. Mudar um deles faz o app não achar o que foi salvo:
 
 - O formato do `planner.json` (`planner`, `campos`, `cifra`, `dados`) e a pasta `fotos/`.
-- Os nomes dos planners (`anual`, `literario`), todas as chaves de campo (`2027.meta.<id>.titulo`, `latino.<tema>.lido.<livro>`) e os ids de áreas, estampas, ritmos, temas e livros.
+- Os nomes dos planners (`anual`, `literario`), todas as chaves de campo (`2027.meta.<id>.titulo`, `latino.<tema>.lido.<livro>`, `leituras.<id>.notas`) e os ids de áreas, estampas, ritmos, temas e livros.
 - O banco `planner` do IndexedDB, onde fica a pasta escolhida.
+- As chaves `planner.apagar.<id>` do localStorage: fotos removidas que ainda faltam sair da pasta.
 
 Por isso eles continuam em português, mesmo com o código em inglês. Não os traduza.
 
 ## Convenções
 
 - Identificadores, arquivos, classes, ids e variáveis de CSS em inglês. Textos da tela, comentários e endereços das páginas em português.
-- Nada de chamadas a serviços de fora: as fontes ficam em `src/app/fonts/`.
+- Nada de chamadas a serviços de fora: as fontes ficam em `src/app/fonts/`. As únicas exceções são a busca de capas (`src/lib/covers.ts`) e as fotos por link (`src/lib/photo-link.ts`), que só rodam quando a pessoa clica e avisam o que enviam.
 - Toda rota precisa existir no build. O que a pessoa cria vai na query: `/anual/2027/metas/meta?id=…`.
 - O site é publicado em `/planner`. Use `<Link>`, que já põe esse prefixo; fora dele, use `process.env.BASE_PATH`.
 - Para mostrar dados, use `useField`, `useSelection` ou `useYearData`, com o menor recorte possível. `useStore().get` não atualiza a tela: é para eventos.

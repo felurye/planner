@@ -12,24 +12,29 @@ Planner pessoal ilustrado, em português: vision board, metas e leituras em cade
 ## Os cadernos
 
 **Planner anual**
-- Vision board com várias fotos por área. Você escolhe as áreas, os nomes e as estampas.
+- Vision board com várias fotos por área, do computador ou por link, inclusive do Pinterest. Você escolhe as áreas, os nomes e as estampas.
 - Metas com plano de ação: passos diários, semanais, mensais, trimestrais ou únicos.
 - Semana para marcar o que foi feito e panorama do ano.
 - Na virada, as áreas e as metas que continuam vão para o ano seguinte.
 
 **Planner literário**
+- *Minhas leituras*: os livros que você quer ler e os que já leu, com notas e capa de cada um. Reúne também o que foi marcado como lido nos outros cadernos.
 - *Latino-Americana*: 8 temas e 62 livros indicados.
 - *Leste Asiático*: 7 temas e 59 livros indicados, com o glossário da capa.
-- Nos dois, você marca o que leu e escreve suas notas.
+- Nos dois cadernos de indicações, você marca o que leu e escreve notas por tema.
 
-Os cadernos literários são baseados nos planners literários da TAG.
+Os dois cadernos de indicações são baseados nos planners literários da TAG.
 
 ## Seus dados
 
 O navegador lê e grava direto na pasta que você escolher:
 
 - `planner.json` guarda os textos e as marcações.
-- `fotos/` guarda as fotos do vision board, reduzidas a 1000 px.
+- `fotos/` guarda as fotos do vision board e as capas dos livros, reduzidas a 1000 px. Remover ou trocar uma foto ou capa apaga o arquivo daqui.
+
+**Capas dos livros:** o botão "Buscar capa" envia o título e a autoria do livro para a Apple e a Open Library, e só quando você clica.
+
+**Fotos por link:** em "Usar link", no vision board, o link vai para o site da imagem (ou para o Pinterest, se for um pin). Se o site bloquear, vai também para o [wsrv.nl](https://wsrv.nl), que busca a imagem. A foto fica salva na sua pasta. Fora isso e a busca de capas, o app não manda nada para fora.
 
 **Em mais de um computador:** ponha a pasta no Dropbox, Google Drive ou OneDrive. O app junta as mudanças campo a campo, inclusive as cópias de conflito que a nuvem criar.
 
@@ -56,7 +61,7 @@ Abra http://localhost:3000 e escolha uma pasta.
 | `npm run dev` | Servidor de desenvolvimento |
 | `npm run build` | Gera o site estático em `out/` |
 | `npm run lint` | ESLint |
-| `npm test` | Testes do plano de ação, da fila de gravação e da pasta com senha |
+| `npm test` | Testes do plano de ação, das leituras, da busca de capas, das fotos por link, da fila de gravação e da pasta com senha |
 | `npm run export -- <pasta>` | Leva os dados da versão antiga (`data/planner.db`) para uma pasta, sem alterar o banco |
 
 ## Código
@@ -68,8 +73,11 @@ Next.js com exportação estática, React e TypeScript, sem servidor.
 | `src/lib/vault.ts` | Arquivo, senha e junção das mudanças |
 | `src/components/vault.tsx` | Abertura da pasta e aviso de gravação |
 | `src/components/store.tsx` | Leitura e gravação dos campos nas telas |
+| `src/lib/covers.ts` | Busca de capas na Apple e na Open Library |
+| `src/lib/photo-link.ts` | Fotos por link, inclusive de pins do Pinterest |
 | `src/planners/anual/` | Regras do planner anual |
 | `src/planners/literario/content.json` | Temas, livros e glossário |
+| `src/planners/literario/index.ts` | Cadernos de indicações e regras de "Minhas leituras" |
 | `src/app/(app)/` | Páginas dos planners |
 
 **Para criar outro tipo de planner:**
