@@ -50,7 +50,7 @@ function createMemo<T>() {
     if (last?.values === values && last.select === select) return last.result;
     const next = select(values);
     const json = JSON.stringify(next);
-    last = { values, select, json, result: last?.json === json ? last.result : next };
+    last = { values, select, json, result: last && last.json === json ? last.result : next };
     return last.result;
   };
 }
