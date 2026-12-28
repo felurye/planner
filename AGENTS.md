@@ -11,7 +11,7 @@ Rode `npm run lint`, `npm test` e `npm run build`. O workflow roda os três a ca
 Estes nomes estão gravados na pasta e no navegador das pessoas. Mudar um deles faz o app não achar o que foi salvo:
 
 - O formato do `planner.json` (`planner`, `campos`, `cifra`, `dados`) e a pasta `fotos/`.
-- Os nomes dos planners (`anual`, `literario`), todas as chaves de campo (`2027.meta.<id>.titulo`, `latino.<tema>.lido.<livro>`, `leituras.<id>.notas`) e os ids de áreas, estampas, ritmos, temas e livros.
+- Os nomes dos planners (`anual`, `literario`), todas as chaves de campo (`2027.meta.<id>.titulo`, `latino.<tema>.lido.<livro>`, `curadoria.<tema>.notas`, `leituras.<id>.notas`) e os ids de áreas, estampas, ritmos, temas e livros.
 - O banco `planner` do IndexedDB, onde fica a pasta escolhida.
 - As chaves `planner.apagar.<id>` do localStorage: fotos removidas que ainda faltam sair da pasta.
 

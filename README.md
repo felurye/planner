@@ -21,9 +21,10 @@ Planner pessoal ilustrado, em português: vision board, metas e leituras em cade
 - *Minhas leituras*: os livros que você quer ler e os que já leu, com notas e capa de cada um. Reúne também o que foi marcado como lido nos outros cadernos.
 - *Latino-Americana*: 8 temas e 62 livros indicados.
 - *Leste Asiático*: 7 temas e 59 livros indicados, com o glossário da capa.
-- Nos dois cadernos de indicações, você marca o que leu e escreve notas por tema.
+- *Curadoria de Cabeceira*: 17 temas e 158 livros, com um autor para cada estado do Brasil.
+- Nos cadernos de indicações, você marca o que leu e escreve notas por tema.
 
-Os dois cadernos de indicações são baseados nos planners literários da TAG.
+Latino-Americana e Leste Asiático são baseados nos planners literários da TAG.
 
 ## Seus dados
 
