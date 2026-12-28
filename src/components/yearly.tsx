@@ -45,7 +45,7 @@ export function ProgressBar({ done, expected, label }: { done: number; expected:
 const MAX_SIDE = 1000;
 
 /** Reduz no navegador: fotos de celular deixariam a pasta pesada. */
-async function shrink(file: File) {
+export async function shrink(file: Blob) {
   const bitmap = await createImageBitmap(file);
   const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");

@@ -140,6 +140,9 @@
 .plate::placeholder { color: #fff; opacity: 1; font-style: italic; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 10px; }
 .actions .error { flex-basis: 100%; }
+/* Abre embaixo dos botões, sem separá-los. */
+.photo-link { order: 1; flex: 1 0 100%; }
+.photo-link p { flex-basis: 100%; font-size: 15px; }
 
 /* Metas */
 .goal-list { margin: 0; padding: 0; list-style: none; }

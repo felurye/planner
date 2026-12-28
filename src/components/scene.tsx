@@ -6,6 +6,7 @@ import { parseFocalPoint } from "@/planners/anual/year";
 import { Pattern, areaColors } from "@/planners/anual/areas";
 import { useYear, useYearData } from "@/planners/anual/use-year";
 import { PhotoUpload } from "./yearly";
+import { PhotoLink } from "./photo-link";
 import { Area, Select } from "./fields";
 import { Photo } from "./photo";
 import { useField } from "./store";
@@ -57,6 +58,7 @@ export function SceneEditor({ id, onClose }: { id: string; onClose: () => void }
           </label>
           <div className="actions">
             <PhotoUpload label={image ? "Trocar foto" : "Pôr foto"} onPhoto={(newPhoto) => replacePhoto(id, newPhoto)} />
+            <PhotoLink onPhoto={(newPhoto) => replacePhoto(id, newPhoto)} />
             <button type="button" className="button" onClick={() => { removeScene(id); onClose(); }}><Trash2 size={18} aria-hidden="true" /> Remover</button>
             <button type="button" className="button solid" onClick={() => dialog.current?.close()}>Pronto</button>
           </div>

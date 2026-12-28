@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { memo, useState } from "react";
 import { PhotoUpload } from "@/components/yearly";
+import { PhotoLink } from "@/components/photo-link";
 import { SceneEditor, SceneTools } from "@/components/scene";
 import { Photo } from "@/components/photo";
 import { Area } from "@/components/fields";
@@ -32,6 +33,7 @@ export default function BoardArea() {
         </div>
         <div className="actions">
           <PhotoUpload label="Adicionar fotos" multiple onPhoto={(image) => addItem("visao.ids", "visao", { area: id, imagem: image })} />
+          <PhotoLink onPhoto={(image) => addItem("visao.ids", "visao", { area: id, imagem: image })} />
           <button type="button" className="button" onClick={() => addItem("visao.ids", "visao", { area: id })}><Type size={18} aria-hidden="true" /> Adicionar frase</button>
         </div>
       </header>
