@@ -117,7 +117,7 @@ export default function Home() {
           <div>
             <h2>Para quem lê, um planner literário</h2>
             <p>Em “Minhas leituras” você monta a sua estante: os livros que quer ler e os que já leu, com a capa e as notas de cada um.</p>
-            <p>Se quiser indicações, há cadernos prontos com livros separados por tema, baseados nos planners literários da TAG. O que você marca como lido neles também vai para a estante.</p>
+            <p>Se quiser indicações, há cadernos prontos com livros separados por tema, dois deles baseados nos planners literários da TAG. O que você marca como lido neles também vai para a estante.</p>
           </div>
           <div className="covers" aria-hidden="true">
             <Cover notebook="latino" />

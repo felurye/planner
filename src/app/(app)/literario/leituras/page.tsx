@@ -20,7 +20,7 @@ export default function Readings() {
   return (
     <section className="page grid-paper">
       <h1>{READINGS_NAME}</h1>
-      <p>Tudo o que você marca como lido na Latino-Americana e no Leste Asiático aparece aqui. Acrescente os outros livros, e abra cada um para escrever suas notas.</p>
+      <p>Tudo o que você marca como lido nos cadernos de indicações aparece aqui. Acrescente os outros livros, e abra cada um para escrever suas notas.</p>
       <form className="new-item" action={create}>
         <label>Livro <input className="line" name="title" required maxLength={300} list="indicated" placeholder="Título do livro" /></label>
         <label>Autoria <input className="line" name="author" maxLength={300} placeholder="Opcional" /></label>

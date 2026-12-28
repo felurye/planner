@@ -2,7 +2,7 @@
 
 import { focusNeighbor, notify } from "@/components/notice";
 import { useStore } from "@/components/store";
-import { findReading, readKey, readingKey, sameBook, type Reading } from ".";
+import { findReading, properName, readKey, readingKey, sameBook, type Reading } from ".";
 
 /** As formas de mudar a estante. Não assina mudanças: para mostrar dados, use useSelection com readings(). */
 export function useReadings() {
@@ -30,7 +30,7 @@ export function useReadings() {
       const id = existing?.id ?? Date.now().toString(36);
       if (!existing) {
         set(readingKey(id, "titulo"), title, true);
-        set(readingKey(id, "autor"), author, true);
+        set(readingKey(id, "autor"), properName(author), true);
       }
       setRead(id, read);
       notify(`${nameOf(existing ?? { title })} foi para ${read ? "Já li" : "Quero ler"}.`);

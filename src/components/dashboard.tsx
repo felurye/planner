@@ -6,7 +6,7 @@ import { readYear } from "@/planners/anual/year";
 import { YearlyCover, areaColors } from "@/planners/anual/areas";
 import { isoLocal, yearlyName } from "@/planners/anual/plan";
 import { isYearInUse, plannerYears } from "@/planners/anual/year-turn";
-import { latino, leste, readings, READINGS_NAME } from "@/planners/literario";
+import { notebooks as readingNotebooks, readings, readKeys, READINGS_NAME, type NotebookId } from "@/planners/literario";
 import { ProgressBar } from "./yearly";
 import { Cover, ReadingsCover } from "./cover";
 import { useValues } from "./vault";
@@ -38,13 +38,15 @@ export function Dashboard() {
     };
   });
 
-  const readCount = (notebook: string) => Object.keys(reading).filter((k) => new RegExp(`^${notebook}\\.[^.]+\\.lido\\.`).test(k)).length;
-  const readingNotebook = (id: "latino" | "leste", name: string, total: number, description: string, pattern: string): Notebook => {
+  const readingNotebook = (id: NotebookId, pattern: string): Notebook => {
+    const { name, themes } = readingNotebooks[id];
+    const keys = themes.flatMap((t) => readKeys(id, t));
+    const done = keys.filter((k) => reading[k]).length;
     const inUse = Object.keys(reading).some((k) => k.startsWith(`${id}.`));
     return {
       href: `/literario/${id}`, name, cover: <Cover notebook={id} />, pattern, inUse, shortcuts: [],
-      summary: inUse ? `${readCount(id)} de ${total} livros lidos.` : description,
-      done: inUse ? readCount(id) / total : undefined,
+      summary: inUse ? `${done} de ${keys.length} livros lidos.` : "Livros indicados por tema, com espaço para notas.",
+      done: inUse ? done / keys.length : undefined,
     };
   };
   const shelf = readings(reading);
@@ -53,13 +55,13 @@ export function Dashboard() {
     href: "/literario/leituras", name: READINGS_NAME, cover: <ReadingsCover />, pattern: "estudos", inUse: shelf.length > 0, shortcuts: [],
     summary: shelf.length ? `${plural(shelfRead, "livro lido", "livros lidos")}, ${shelf.length - shelfRead} para ler.` : "Os livros que você leu e os que quer ler, com notas de cada um.",
   };
-  const countBooks = (groups: { books: unknown[] }[]) => groups.reduce((t, g) => t + g.books.length, 0);
 
   const notebooks = [
     ...yearlyNotebooks,
     shelfNotebook,
-    readingNotebook("latino", "Latino-Americana", countBooks(latino.themes), "Livros indicados por tema, com espaço para notas.", "trabalho"),
-    readingNotebook("leste", "Leste Asiático", countBooks(leste.themes), "Livros indicados por tema, com espaço para notas.", "saude"),
+    readingNotebook("latino", "trabalho"),
+    readingNotebook("leste", "saude"),
+    readingNotebook("curadoria", "afetos"),
   ];
   const inUse = notebooks.filter((c) => c.inUse);
   const unused = notebooks.filter((c) => !c.inUse);

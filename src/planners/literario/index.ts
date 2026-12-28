@@ -5,9 +5,9 @@ type Theme = {
   id: string;
   title: string;
   intro: string;
-  books: { title: string; author?: string; country?: string; note?: string }[];
+  books: { title: string; author?: string; country?: string; note?: string; /** O id do mesmo livro em outro caderno: a marcação é uma só. */ sameAs?: string }[];
   quote?: Quote | null;
-  // A capa do tema: estampa com placa no latino, cor com ícone no leste.
+  // A capa do tema: estampa com placa no latino, cor com ícone nos outros.
   patternSvg?: string;
   titleBg?: string;
   panel?: string;
@@ -18,23 +18,30 @@ type Planner = {
   name: string;
   intro: string;
   themes: Theme[];
-  places: string[];
-  quote: Quote;
+  places?: string[];
+  quote?: Quote;
+  credit?: string;
   glossary?: { lang: string; chars: string; romanization: string; meaning: string }[];
 };
 
 /** Os cadernos têm a mesma estrutura; só as capas, as cores e os tipos mudam. */
 export const latino: Planner = content.latino;
 export const leste: Planner = content.leste;
-export const notebooks = { latino, leste };
-type Id = keyof typeof notebooks;
-export const isNotebook = (id: string): id is Id => Object.hasOwn(notebooks, id);
+const curadoria: Planner = content.curadoria;
+export const notebooks = { latino, leste, curadoria };
+export type NotebookId = keyof typeof notebooks;
+export const isNotebook = (id: string): id is NotebookId => Object.hasOwn(notebooks, id);
 
 // Marcação estática vinda do canvas de design (não é entrada de usuário).
-export const covers = { latino: content.latinoCover, leste: content.lesteCover };
+export const covers = { latino: content.latinoCover, leste: content.lesteCover, curadoria: content.curadoriaCover };
 
 export const slug = (s: string) =>
   s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+
+/** Cada parte do nome com inicial maiúscula; "de", "da", "e" ficam minúsculos, e "(org.)" como está. */
+export const properName = (s: string) =>
+  (s === s.toUpperCase() ? s.toLowerCase() : s).replace(/\([^)]*\)|(?<=\s)(d[aeo]s?|del|di|e|la|van|von|y)(?=\s)|[\p{L}\p{M}.'’]+/giu,
+    (w, particle?: string) => particle?.toLowerCase() ?? w[0].toUpperCase() + w.slice(1));
 
 // ===== Minhas leituras: o que está nos cadernos e o que a pessoa acrescentou =====
 
@@ -43,9 +50,13 @@ type Book = { id: string; title: string; author: string; origin?: { name: string
 export type Reading = Book & { read: boolean; cover: string; hasNotes: boolean };
 type Values = Record<string, string>;
 
-/** Os livros indicados. O id tem pontos ("latino.<tema>.<livro>"); o dos livros da pessoa, não. */
-export const indicated: Book[] = Object.entries(notebooks).flatMap(([notebook, c]) => c.themes.flatMap((t) => t.books.map((b) => ({
-  id: `${notebook}.${t.id}.${slug(b.title)}`, title: b.title, author: b.author ?? "",
+const bookId = (notebook: string, theme: Theme, b: Theme["books"][number]) => b.sameAs ?? `${notebook}.${theme.id}.${slug(b.title)}`;
+/** A chave de "lido" de cada livro de um tema, na ordem dos livros. */
+export const readKeys = (notebook: string, theme: Theme) => theme.books.map((b) => readKey(bookId(notebook, theme, b)));
+
+/** Os livros indicados, sem repetir o que está em dois cadernos. O id tem pontos ("latino.<tema>.<livro>"); o dos livros da pessoa, não. */
+export const indicated: Book[] = Object.entries(notebooks).flatMap(([notebook, c]) => c.themes.flatMap((t) => t.books.filter((b) => !b.sameAs).map((b) => ({
+  id: bookId(notebook, t, b), title: b.title, author: b.author ?? "",
   origin: { name: `${c.name}: ${t.title}`, href: `/literario/${notebook}/${t.id}` },
 }))));
 

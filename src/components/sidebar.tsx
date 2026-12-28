@@ -14,6 +14,7 @@ const READING = [
   { href: "/literario/leituras", name: READINGS_NAME, spine: "#E9B9C4" },
   { href: "/literario/latino", name: "Latino-Americana", spine: "#EE4A23" },
   { href: "/literario/leste", name: "Leste Asiático", spine: "#2E9A92" },
+  { href: "/literario/curadoria", name: "Curadoria de Cabeceira", spine: "#E4566E" },
 ];
 
 /**

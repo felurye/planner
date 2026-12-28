@@ -1,11 +1,9 @@
-import { covers } from "@/planners/literario";
-
-const NAMES = { latino: "Latino-Americana", leste: "Leste Asiático" };
+import { covers, notebooks, type NotebookId } from "@/planners/literario";
 
 /** Capa desenhada no canvas (620×860), escalada para caber na largura disponível. */
-export function Cover({ notebook }: { notebook: keyof typeof covers }) {
+export function Cover({ notebook }: { notebook: NotebookId }) {
   return (
-    <div className="cover" role="img" aria-label={`Capa: ${NAMES[notebook]}`}>
+    <div className="cover" role="img" aria-label={`Capa: ${notebooks[notebook].name}`}>
       <div className="cover-inner" dangerouslySetInnerHTML={{ __html: covers[notebook] }} />
     </div>
   );

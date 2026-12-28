@@ -43,7 +43,7 @@ button { font: inherit; cursor: pointer; }
 .auth-error:empty { display: none; }
 
 /* Estrutura de páginas: um spread = duas páginas lado a lado, como no canvas */
-main.latino, main.leste, main.notebooks { padding: 32px 16px 64px; }
+main.latino, main.leste, main.curadoria, main.notebooks { padding: 32px 16px 64px; }
 .spread { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); max-width: 1240px; margin: 0 auto 32px; box-shadow: 0 2px 16px rgb(0 0 0 / .12); }
 main > .page { max-width: 1240px; margin: 0 auto; box-shadow: 0 2px 16px rgb(0 0 0 / .12); }
 .page { position: relative; min-height: 860px; padding: 56px; display: flex; flex-direction: column; gap: 18px; }
@@ -144,6 +144,20 @@ figcaption { margin-top: 6px; font-weight: 700; font-size: 12px; }
 .leste .theme-title, .leste .theme-title h1 { color: #fff; }
 .leste .intro { max-width: 440px; }
 .leste .theme-books { background-image: linear-gradient(#E3D9C3 1px, transparent 1px), linear-gradient(90deg, #E3D9C3 1px, transparent 1px); background-size: 20px 20px; }
+
+/* Curadoria de Cabeceira: papel pautado e um azulejo por tema */
+.curadoria { --rule: #DCCFC0; --brand: #B5304C; color: #3E2440; }
+.curadoria .page { background-color: #FBF6EC; }
+.curadoria p { margin: 0; line-height: 1.6; font-weight: 500; }
+.curadoria h1, .curadoria h2 { margin: 0; font-family: "Source Serif 4", Georgia, serif; font-weight: 700; color: #B5304C; }
+.curadoria .contents h1 { font-size: 40px; }
+.curadoria h2 { font-size: 24px; }
+.curadoria .num, .curadoria .detail { color: #B5304C; }
+.curadoria .icon { width: min(260px, 100%); }
+.curadoria .theme-title, .curadoria .theme-title h1 { color: #fff; }
+.curadoria .theme-title h1 { text-transform: none; text-wrap: balance; overflow-wrap: anywhere; }
+.curadoria .intro { max-width: 440px; }
+.curadoria .notes .area { background: repeating-linear-gradient(#FFFDF8 0 27px, #E3D9C3 27px 28px) 0 10px local; line-height: 28px; }
 
 /* Glossário da capa: só o leste tem caracteres para explicar */
 .leste .glossary { min-height: 0; }

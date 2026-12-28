@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Svg } from "@/components/cover";
 import { Area, Check } from "@/components/fields";
 import { Page, TurnLink } from "@/components/page-turn";
-import { notebooks, isNotebook, slug } from "@/planners/literario";
+import { notebooks, isNotebook, readKeys } from "@/planners/literario";
 
 export function generateStaticParams() {
   return Object.entries(notebooks).flatMap(([notebook, c]) => c.themes.map((t) => ({ notebook, theme: t.id })));
@@ -21,6 +21,7 @@ export default async function Theme({ params }: PageProps<"/literario/[notebook]
   const i = themes.findIndex((t) => t.id === theme);
   if (i < 0) notFound();
   const t = themes[i];
+  const keys = readKeys(notebook, t);
   const prev = themes[i - 1];
   const next = themes[i + 1];
 
@@ -45,9 +46,9 @@ export default async function Theme({ params }: PageProps<"/literario/[notebook]
               <div className="books" style={{ background: t.panel }}>
                 <h2>Livros indicados</h2>
                 <ul>
-                  {t.books.map((b) => (
+                  {t.books.map((b, n) => (
                     <li key={b.title}>
-                      <Check k={`${notebook}.${t.id}.lido.${slug(b.title)}`} label={`Li ${b.title}`} />
+                      <Check k={keys[n]} label={`Li ${b.title}`} />
                       <div>
                         <p><em>{b.title}</em>{b.author && `, ${b.author}`}</p>
                         {(b.country || b.note) && <p className="detail">{b.country ?? b.note}</p>}

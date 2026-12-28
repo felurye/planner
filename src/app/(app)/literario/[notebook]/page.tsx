@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cover } from "@/components/cover";
 import { ReadCount } from "@/components/read-count";
-import { notebooks, isNotebook } from "@/planners/literario";
+import { notebooks, isNotebook, readKeys } from "@/planners/literario";
 
 export function generateStaticParams() {
   return Object.keys(notebooks).map((notebook) => ({ notebook }));
@@ -33,19 +33,25 @@ export default async function Contents({ params }: PageProps<"/literario/[notebo
               <li key={t.id}>
                 <span className="num">{i + 1}</span>
                 <Link href={`/literario/${notebook}/${t.id}`}>{t.title}</Link>
-                <ReadCount prefix={`${notebook}.${t.id}`} total={t.books.length} />
+                <ReadCount keys={readKeys(notebook, t)} />
               </li>
             ))}
           </ol>
-          <h2>De onde vêm os livros</h2>
-          <ul className="chips">
-            {c.places.map((l) => <li key={l}>{l}</li>)}
-          </ul>
-          <figure>
-            <blockquote>“{c.quote.text}”</blockquote>
-            <figcaption>{c.quote.author}</figcaption>
-          </figure>
-          <p className="credit">Baseado no planner literário da TAG.</p>
+          {c.places && (
+            <>
+              <h2>De onde vêm os livros</h2>
+              <ul className="chips">
+                {c.places.map((l) => <li key={l}>{l}</li>)}
+              </ul>
+            </>
+          )}
+          {c.quote && (
+            <figure>
+              <blockquote>“{c.quote.text}”</blockquote>
+              <figcaption>{c.quote.author}</figcaption>
+            </figure>
+          )}
+          {c.credit && <p className="credit">{c.credit}</p>}
         </section>
       </div>
       {c.glossary && (

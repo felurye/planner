@@ -1,8 +1,20 @@
 // Autoteste de Minhas leituras: node scripts/readings.test.mjs
 import assert from "node:assert/strict";
-const { findReading, indicated, readings, readKey, sameBook } = await import("../src/planners/literario/index.ts");
+const { findReading, indicated, notebooks, properName, readings, readKey, readKeys, sameBook } = await import("../src/planners/literario/index.ts");
 
 assert.equal(new Set(indicated.map((b) => b.id)).size, indicated.length, "cada livro indicado tem um id só dele");
+
+// O livro que está em dois cadernos tem uma marcação só, e ela existe.
+for (const [id, c] of Object.entries(notebooks)) for (const t of c.themes) {
+  assert.equal(new Set(readKeys(id, t)).size, t.books.length, `livro repetido em ${t.title}`);
+  for (const b of t.books) if (b.sameAs) assert.ok(indicated.some((i) => i.id === b.sameAs), b.title);
+}
+const pachinko = notebooks.curadoria.themes.flatMap((t) => readKeys("curadoria", t)).find((k) => k.endsWith(".pachinko"));
+assert.deepEqual(readings({ [pachinko]: "1" }).map((b) => b.id), ["leste.modernismos.pachinko"], "não duplica na estante");
+
+for (const [from, to] of [["bell hooks", "Bell Hooks"], ["CLARICE LISPECTOR", "Clarice Lispector"], ["rachel De queiroz", "Rachel de Queiroz"],
+  ["kim do-yeon", "Kim Do-Yeon"], ["R. F. Kuang", "R. F. Kuang"], ["édouard glissant (org.)", "Édouard Glissant (org.)"], ["", ""]]) assert.equal(properName(from), to);
+for (const b of indicated) assert.equal(b.author, properName(b.author), b.title);
 
 const [first, second] = indicated;
 assert.match(readKey(first.id), /^latino\.[^.]+\.lido\.[^.]+$/, "a chave é a que os cadernos já gravam");

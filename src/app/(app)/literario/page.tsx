@@ -16,6 +16,9 @@ export default function ReadingPlanner() {
         <Link href="/literario/leste" aria-label="Leste Asiático">
           <Cover notebook="leste" />
         </Link>
+        <Link href="/literario/curadoria" aria-label="Curadoria de Cabeceira">
+          <Cover notebook="curadoria" />
+        </Link>
       </div>
     </main>
   );
