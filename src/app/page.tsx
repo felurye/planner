@@ -11,7 +11,7 @@ import "./home.css";
 
 export const metadata: Metadata = {
   title: "Planner: vision board, metas e semana em um planner ilustrado",
-  description: "Monte o vision board do ano com as suas fotos, transforme cenas em metas e marque os passos da semana. Tudo fica em uma pasta do seu computador.",
+  description: "Monte o vision board do ano com as suas fotos, transforme cenas em metas e marque os passos da semana. Tudo fica em uma pasta sua.",
   openGraph: {
     type: "website",
     locale: "pt_BR",
@@ -38,7 +38,7 @@ export default function Home() {
             <h1>Monte o seu ano, azulejo por azulejo</h1>
             <p>Escolha as áreas da sua vida e vista cada uma com uma estampa e as suas fotos. As cenas viram metas, e os passos que você marca na semana enchem o azulejo do mês.</p>
             <StartButton className="button solid" />
-            <p className="requirement">Sem cadastro. Funciona no Chrome e no Edge, no computador.</p>
+            <p className="requirement">Sem cadastro. Funciona no Chrome e no Edge do computador e no Chrome do Android.</p>
           </div>
           <div className="covers" aria-hidden="true">
             <Cover notebook="latino" />
@@ -54,7 +54,7 @@ export default function Home() {
           <div>
             <h2>Um board com as áreas que você escolher</h2>
             <p>Saúde, casa, dinheiro, ou uma área que só existe na sua vida. Dê o nome, escolha a estampa e encha de fotos.</p>
-            <p>Abra uma área por vez para cuidar dela, ou veja o board inteiro montado. As fotos ficam na pasta que você escolher, no seu computador.</p>
+            <p>Abra uma área por vez para cuidar dela, ou veja o board inteiro montado. As fotos ficam na pasta que você escolher.</p>
           </div>
           <div className="demo-board" aria-hidden="true">
             <Piece pattern="lazer" name="Viagens" />
@@ -131,7 +131,7 @@ export default function Home() {
           <ol>
             <li>
               <h3>Escolha uma pasta</h3>
-              <p>Abra o Planner no Chrome ou no Edge e aponte uma pasta do computador. Na próxima visita ele já sabe qual é, e o navegador pode pedir sua permissão de novo.</p>
+              <p>No computador, abra o Planner no Chrome ou no Edge; no Android, no Chrome. Depois aponte uma pasta. Na próxima visita ele já sabe qual é, e o navegador pode pedir sua permissão de novo.</p>
             </li>
             <li>
               <h3>Escreva e ponha suas fotos</h3>
@@ -142,8 +142,8 @@ export default function Home() {
               <p>Em “Meus dados”, uma senha cifra o texto e as fotos. Anote em lugar seguro: se você esquecer, ninguém consegue recuperar, nem nós.</p>
             </li>
             <li>
-              <h3>Abra em outro computador</h3>
-              <p>Deixe a pasta dentro do Dropbox, do Google Drive ou do OneDrive instalado no computador. No outro, abra o Planner e escolha a mesma pasta. No celular ainda não funciona.</p>
+              <h3>Abra em outro aparelho</h3>
+              <p>Deixe a pasta dentro do Dropbox, do Google Drive ou do OneDrive e instale o app da nuvem em cada aparelho. No outro computador ou no Android, abra o Planner e escolha a mesma pasta. No iPhone e no iPad ainda não funciona.</p>
             </li>
           </ol>
         </section>

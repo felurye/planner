@@ -1,6 +1,6 @@
 # Planner
 
-Site estático (Next.js, `output: "export"`) que lê e grava em uma pasta do computador da pessoa. Não há servidor, conta nem banco. O que o app faz e como rodar está no [README](README.md); as regras do planner anual, em [docs/planejamento-anual.md](docs/planejamento-anual.md).
+Site estático (Next.js, `output: "export"`) que lê e grava em uma pasta da pessoa, no computador ou no Android. Não há servidor, conta nem banco. O que o app faz e como rodar está no [README](README.md); as regras do planner anual, em [docs/planejamento-anual.md](docs/planejamento-anual.md).
 
 ## Antes de terminar
 

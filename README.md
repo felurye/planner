@@ -3,16 +3,16 @@
   <img src="docs/logo/horizontal-color.svg" alt="Planner" height="72">
 </picture>
 
-Planner pessoal ilustrado, em português: vision board, metas e leituras em cadernos. Tudo o que você escreve fica em uma pasta do seu computador.
+Planner pessoal ilustrado, em português: vision board, metas e leituras em cadernos. Tudo o que você escreve fica em uma pasta sua.
 
-**[Abrir o Planner](https://felurye.github.io/planner/)** · sem cadastro, no Chrome ou no Edge, no computador
+**[Abrir o Planner](https://felurye.github.io/planner/)** · sem cadastro, no Chrome ou no Edge do computador e no Chrome do Android
 
 ![Capas dos cadernos: Latino-Americana, Planner 2027 e Leste Asiático](public/share.png)
 
 ## Os cadernos
 
 **Planner anual**
-- Vision board com várias fotos por área, do computador ou por link, inclusive do Pinterest. Você escolhe as áreas, os nomes e as estampas.
+- Vision board com várias fotos por área, do aparelho ou por link, inclusive do Pinterest. Você escolhe as áreas, os nomes e as estampas.
 - Metas com plano de ação: passos diários, semanais, mensais, trimestrais ou únicos.
 - Semana para marcar o que foi feito e panorama do ano.
 - Na virada, as áreas e as metas que continuam vão para o ano seguinte.
@@ -37,11 +37,11 @@ O navegador lê e grava direto na pasta que você escolher:
 
 **Fotos por link:** em "Usar link", no vision board, o link vai para o site da imagem (ou para o Pinterest, se for um pin). Se o site bloquear, vai também para o [wsrv.nl](https://wsrv.nl), que busca a imagem. A foto fica salva na sua pasta. Fora isso e a busca de capas, o app não manda nada para fora.
 
-**Em mais de um computador:** ponha a pasta no Dropbox, Google Drive ou OneDrive. O app junta as mudanças campo a campo, inclusive as cópias de conflito que a nuvem criar.
+**Em mais de um aparelho:** ponha a pasta no Dropbox, Google Drive ou OneDrive, com o app da nuvem instalado em cada um. O app junta as mudanças campo a campo, inclusive as cópias de conflito que a nuvem criar.
 
 **Com senha:** ela é opcional e fica em "Meus dados". Textos e fotos passam a ser cifrados. Se você esquecer a senha, não há como recuperar.
 
-**No celular:** ainda não funciona. O app depende da [File System Access API](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API), que só o Chrome e o Edge de computador oferecem por completo.
+**No celular:** funciona no Chrome do Android. No iPhone e no iPad, ainda não: o app depende da [File System Access API](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API), e o Safari não deixa um site abrir uma pasta.
 
 ## Rodar no seu computador
 

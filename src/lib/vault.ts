@@ -102,7 +102,7 @@ const encodeFields = async (fields: Fields, vaultKey?: VaultKey) =>
 
 // ===== Pasta =====
 
-// O TypeScript ainda não traz estas partes da API, que só existe no Chrome e no Edge.
+// O TypeScript ainda não traz estas partes da API, que só existe no Chrome, no Edge e em outros navegadores baseados no Chromium.
 export type Folder = FileSystemDirectoryHandle & {
   values(): AsyncIterable<FileSystemHandle>;
   queryPermission(o: { mode: "readwrite" }): Promise<PermissionState>;

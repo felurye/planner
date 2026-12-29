@@ -6,13 +6,13 @@ import { useState, useSyncExternalStore } from "react";
 
 const noop = () => () => {};
 
-/** O botão principal da página inicial. Onde o app não funciona, ajuda a levar o endereço ao computador. */
+/** O botão principal da página inicial. Onde o app não funciona, ajuda a levar o endereço a outro aparelho. */
 export function StartButton({ className }: { className: string }) {
   const supported = useSyncExternalStore(noop, () => "showDirectoryPicker" in window, () => true);
   if (supported) return <Link className={className} href="/painel">Criar meu planner</Link>;
   return (
     <>
-      <p>Este navegador não consegue gravar em uma pasta. Leve o endereço para um computador com Chrome ou Edge.</p>
+      <p>Este navegador não consegue gravar em uma pasta. Abra o endereço no Chrome ou no Edge do computador, ou no Chrome do Android.</p>
       <ShareLink className={className} />
     </>
   );

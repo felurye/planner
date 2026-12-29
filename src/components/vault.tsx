@@ -140,8 +140,8 @@ export function OpenPlanner({ children }: { children: ReactNode }) {
 
   if (phase.kind === "unsupported") {
     return (
-      <Gate title="Abra em um computador">
-        <p>Seu planner fica em uma pasta do seu computador, e só o Chrome e o Edge deixam um site gravar em uma pasta. Abra este endereço em um deles.</p>
+      <Gate title="Abra em outro navegador">
+        <p>Seu planner fica em uma pasta sua, e este navegador não deixa um site gravar em uma pasta. Abra este endereço no Chrome ou no Edge do computador, ou no Chrome do Android.</p>
         <ShareLink className="button solid" />
         <Link href="/">Voltar ao início</Link>
       </Gate>
@@ -150,9 +150,9 @@ export function OpenPlanner({ children }: { children: ReactNode }) {
   if (phase.kind === "choose") {
     return (
       <Gate title="Onde seu planner vai ficar?">
-        <p>Escolha uma pasta do seu computador, ou a que já tem um planner.</p>
+        <p>Escolha uma pasta deste aparelho, ou a que já tem um planner.</p>
         <ul className="gate-steps">
-          <li><FolderPlus size={24} aria-hidden="true" /> <span>Se for começar agora, <strong>crie uma pasta nova</strong>, como “Planner”. Para usar em mais de um computador, crie dentro do Dropbox, Google Drive ou OneDrive.</span></li>
+          <li><FolderPlus size={24} aria-hidden="true" /> <span>Se for começar agora, <strong>crie uma pasta nova</strong>, como “Planner”. Para usar em mais de um aparelho, crie dentro do Dropbox, Google Drive ou OneDrive.</span></li>
           <li><MousePointerClick size={24} aria-hidden="true" /> <span>O navegador vai perguntar se o site pode ver e editar os arquivos dela. <strong>Escolha permitir.</strong></span></li>
           <li><Lock size={24} aria-hidden="true" /> <span><strong>Nada é enviado para nós.</strong> O que você escreve fica só nessa pasta.</span></li>
         </ul>
@@ -180,7 +180,7 @@ export function OpenPlanner({ children }: { children: ReactNode }) {
     return (
       <Gate title="Criar um planner aqui?">
         <p>A pasta <strong>{phase.folder.name}</strong> ainda não tem um planner. Vou criar nela o arquivo <code>planner.json</code> e uma pasta para as fotos.</p>
-        <p>Se você já usa em outro computador, espere a nuvem terminar de sincronizar antes de criar.</p>
+        <p>Se você já usa em outro aparelho, espere a nuvem terminar de sincronizar antes de criar.</p>
         {notice}
         <button type="button" className="button solid" disabled={busy} onClick={() => attempt(() => enter(phase.folder))}>Criar planner aqui</button>
         {otherFolder}
@@ -223,7 +223,7 @@ function SaveStatus() {
     return (
       <section className="locked" aria-labelledby="locked-title">
         <h2 id="locked-title">Este planner ganhou uma senha</h2>
-        <p>Ela foi posta em outra aba ou computador. Digite a senha para continuar: o que você escreveu aqui está guardado e será salvo.</p>
+        <p>Ela foi posta em outra aba ou aparelho. Digite a senha para continuar: o que você escreveu aqui está guardado e será salvo.</p>
         <PasswordForm error={error} busy={busy} onOpen={async (password) => {
           setError("");
           setBusy(true);
