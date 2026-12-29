@@ -1,11 +1,22 @@
 import content from "./content.json" with { type: "json" };
 
 type Quote = { text: string; author: string };
+/** O que identifica um livro em qualquer lista. */
+type BookInfo = {
+  title: string;
+  author: string;
+  /** De onde vem quem escreveu. */
+  country?: string;
+  /** O estado, quando o tema é por estado do Brasil. */
+  state?: string;
+  /** A primeira publicação; texto, porque há "c. 170-180" e "séc. XVII". */
+  year?: string;
+};
 type Theme = {
   id: string;
   title: string;
   intro: string;
-  books: { title: string; author?: string; country?: string; note?: string; /** O id do mesmo livro em outro caderno: a marcação é uma só. */ sameAs?: string }[];
+  books: (BookInfo & { country: string; note?: string; /** O id do mesmo livro em outro caderno: a marcação é uma só. */ sameAs?: string })[];
   quote?: Quote | null;
   // A capa do tema: estampa com placa no latino, cor com ícone nos outros.
   patternSvg?: string;
@@ -18,7 +29,6 @@ type Planner = {
   name: string;
   intro: string;
   themes: Theme[];
-  places?: string[];
   quote?: Quote;
   credit?: string;
   glossary?: { lang: string; chars: string; romanization: string; meaning: string }[];
@@ -43,10 +53,13 @@ export const properName = (s: string) =>
   (s === s.toUpperCase() ? s.toLowerCase() : s).replace(/\([^)]*\)|(?<=\s)(d[aeo]s?|del|di|e|la|van|von|y)(?=\s)|[\p{L}\p{M}.'’]+/giu,
     (w, particle?: string) => particle?.toLowerCase() ?? w[0].toUpperCase() + w.slice(1));
 
+/** "Acre, Brasil · 1976". Vazio nos livros que a pessoa acrescentou, que não têm esses dados. */
+export const placeAndYear = (b: BookInfo) => [[b.state, b.country].filter(Boolean).join(", "), b.year].filter(Boolean).join(" · ");
+
 // ===== Minhas leituras: o que está nos cadernos e o que a pessoa acrescentou =====
 
 export const READINGS_NAME = "Minhas leituras";
-type Book = { id: string; title: string; author: string; origin?: { name: string; href: string } };
+type Book = BookInfo & { id: string; origin?: { name: string; href: string } };
 export type Reading = Book & { read: boolean; cover: string; hasNotes: boolean };
 type Values = Record<string, string>;
 
@@ -56,7 +69,7 @@ export const readKeys = (notebook: string, theme: Theme) => theme.books.map((b) 
 
 /** Os livros indicados, sem repetir o que está em dois cadernos. O id tem pontos ("latino.<tema>.<livro>"); o dos livros da pessoa, não. */
 export const indicated: Book[] = Object.entries(notebooks).flatMap(([notebook, c]) => c.themes.flatMap((t) => t.books.filter((b) => !b.sameAs).map((b) => ({
-  id: bookId(notebook, t, b), title: b.title, author: b.author ?? "",
+  id: bookId(notebook, t, b), title: b.title, author: b.author, country: b.country, state: b.state, year: b.year,
   origin: { name: `${c.name}: ${t.title}`, href: `/literario/${notebook}/${t.id}` },
 }))));
 

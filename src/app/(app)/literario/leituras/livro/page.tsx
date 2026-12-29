@@ -8,7 +8,7 @@ import { CoverSearch } from "@/components/cover-search";
 import { Area, Check, Line } from "@/components/fields";
 import { useSelection } from "@/components/store";
 import { PhotoUpload } from "@/components/yearly";
-import { findReading, readKey, readingKey } from "@/planners/literario";
+import { findReading, placeAndYear, readKey, readingKey } from "@/planners/literario";
 import { useReadings } from "@/planners/literario/use-readings";
 
 export default function BookPage() {
@@ -32,7 +32,7 @@ export default function BookPage() {
         <section className="page grid-paper">
           <h1>{book.title || "Livro sem título"}</h1>
           {book.origin ? (
-            <p>{book.author && <>{book.author}. </>}Indicado em <Link href={book.origin.href}>{book.origin.name}</Link>.</p>
+            <p>{book.author}. {placeAndYear(book)}. Indicado em <Link href={book.origin.href}>{book.origin.name}</Link>.</p>
           ) : (
             <>
               <label className="field">Título <Line k={readingKey(id, "titulo")} label="Título do livro" maxLength={300} /></label>

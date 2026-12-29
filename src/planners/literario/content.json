@@ -11,37 +11,44 @@
      {
       "title": "O jogo da amarelinha",
       "author": "Julio Cortázar",
-      "country": "Argentina"
+      "country": "Argentina",
+      "year": "1963"
      },
      {
       "title": "A invenção de Morel",
       "author": "Adolfo Bioy Casares",
-      "country": "Argentina"
+      "country": "Argentina",
+      "year": "1940"
      },
      {
       "title": "A fúria — e outros contos",
       "author": "Silvina Ocampo",
-      "country": "Argentina"
+      "country": "Argentina",
+      "year": "1959"
      },
      {
       "title": "Pássaros na boca",
       "author": "Samanta Schweblin",
-      "country": "Argentina"
+      "country": "Argentina",
+      "year": "2009"
      },
      {
       "title": "Com armas sonolentas",
       "author": "Carola Saavedra",
-      "country": "Chile"
+      "country": "Chile",
+      "year": "2018"
      },
      {
       "title": "O reino deste mundo",
       "author": "Alejo Carpentier",
-      "country": "Cuba"
+      "country": "Cuba",
+      "year": "1949"
      },
      {
       "title": "País sem chapéu",
       "author": "Dany Laferrière",
-      "country": "Haiti"
+      "country": "Haiti",
+      "year": "1996"
      }
     ],
     "quote": {
@@ -60,42 +67,50 @@
      {
       "title": "A cidade ausente",
       "author": "Ricardo Piglia",
-      "country": "Argentina"
+      "country": "Argentina",
+      "year": "1992"
      },
      {
       "title": "Elena sabe",
       "author": "Claudia Piñeiro",
-      "country": "Argentina"
+      "country": "Argentina",
+      "year": "2007"
      },
      {
       "title": "O parque das irmãs magníficas",
       "author": "Camila Sosa Villada",
-      "country": "Argentina"
+      "country": "Argentina",
+      "year": "2019"
      },
      {
       "title": "As noites de flores",
       "author": "César Aira",
-      "country": "Argentina"
+      "country": "Argentina",
+      "year": "2004"
      },
      {
       "title": "Um, dois e já",
       "author": "Inés Bortagaray",
-      "country": "Uruguai"
+      "country": "Uruguai",
+      "year": "2006"
      },
      {
       "title": "A vida breve",
       "author": "Juan Carlos Onetti",
-      "country": "Uruguai"
+      "country": "Uruguai",
+      "year": "1950"
      },
      {
       "title": "As veias abertas da América Latina",
       "author": "Eduardo Galeano",
-      "country": "Uruguai"
+      "country": "Uruguai",
+      "year": "1971"
      },
      {
       "title": "Eu o supremo",
       "author": "Augusto Roa Bastos",
-      "country": "Paraguai"
+      "country": "Paraguai",
+      "year": "1974"
      }
     ],
     "quote": {
@@ -114,42 +129,50 @@
      {
       "title": "Nós: uma antologia de literatura indígena",
       "author": "Vários Autores",
-      "country": "Brasil"
+      "country": "Brasil",
+      "year": "2019"
      },
      {
       "title": "Popol Vuh — o esplendor da palavra antiga dos Maias-Quiché de Quauhtlemallan: aurora sangrenta, história e mito",
-      "author": "",
-      "country": "Guatemala"
+      "author": "Anônimo",
+      "country": "Guatemala",
+      "year": "c. 1554"
      },
      {
       "title": "Manchay Puytu: El amor que quiso ocultar Dios",
       "author": "Néstor Taboada Terán",
-      "country": "Bolívia"
+      "country": "Bolívia",
+      "year": "1977"
      },
      {
       "title": "Walinto",
       "author": "Graciela Huinao",
-      "country": "Chile"
+      "country": "Chile",
+      "year": "2001"
      },
      {
       "title": "Contos indígenas brasileiros",
       "author": "Daniel Munduruku",
-      "country": "Brasil"
+      "country": "Brasil",
+      "year": "2005"
      },
      {
       "title": "Coração na aldeia, pés no mundo",
       "author": "Auritha Tabajara",
-      "country": "Brasil"
+      "country": "Brasil",
+      "year": "2018"
      },
      {
       "title": "Tenochtitlan",
       "author": "José León Sánchez",
-      "country": "Costa Rica"
+      "country": "Costa Rica",
+      "year": "1986"
      },
      {
       "title": "Teya, un corazón de mujer",
       "author": "Marisol Ceh Moo",
-      "country": "México"
+      "country": "México",
+      "year": "2008"
      }
     ],
     "quote": {
@@ -168,42 +191,50 @@
      {
       "title": "Terra fresca da sua tumba",
       "author": "Giovanna Rivero",
-      "country": "Bolívia"
+      "country": "Bolívia",
+      "year": "2020"
      },
      {
       "title": "Poeta chileno",
       "author": "Alejandro Zambra",
-      "country": "Chile"
+      "country": "Chile",
+      "year": "2020"
      },
      {
       "title": "A noiva escura",
       "author": "Laura Restrepo",
-      "country": "Colômbia"
+      "country": "Colômbia",
+      "year": "1999"
      },
      {
       "title": "Os rios profundos",
       "author": "José María Arguedas",
-      "country": "Peru"
+      "country": "Peru",
+      "year": "1958"
      },
      {
       "title": "Huasipungo",
       "author": "Jorge Icaza",
-      "country": "Equador"
+      "country": "Equador",
+      "year": "1934"
      },
      {
       "title": "Mandíbula",
       "author": "Mónica Ojeda",
-      "country": "Equador"
+      "country": "Equador",
+      "year": "2018"
      },
      {
       "title": "Noite em Caracas",
       "author": "Karina Sainz Borgo",
-      "country": "Venezuela"
+      "country": "Venezuela",
+      "year": "2019"
      },
      {
       "title": "A doença",
       "author": "Alberto Barrera Tyszka",
-      "country": "Venezuela"
+      "country": "Venezuela",
+      "year": "2006"
      }
     ],
     "quote": {
@@ -222,7 +253,8 @@
      {
       "title": "Poesia completa",
       "author": "Alejandra Pizarnik",
-      "country": "Argentina"
+      "country": "Argentina",
+      "year": "2000"
      },
      {
       "title": "Poemas escolhidos",
@@ -232,7 +264,8 @@
      {
       "title": "A universidade desconhecida",
       "author": "Roberto Bolaño",
-      "country": "Chile"
+      "country": "Chile",
+      "year": "2007"
      },
      {
       "title": "Antologia",
@@ -242,17 +275,20 @@
      {
       "title": "O labirinto da solidão",
       "author": "Octavio Paz",
-      "country": "México"
+      "country": "México",
+      "year": "1950"
      },
      {
       "title": "As núpcias silenciosas",
       "author": "Lourdes Espínola",
-      "country": "Paraguai"
+      "country": "Paraguai",
+      "year": "2006"
      },
      {
       "title": "Poemas humanos",
       "author": "César Vallejo",
-      "country": "Peru"
+      "country": "Peru",
+      "year": "1939"
      }
     ],
     "quote": {
@@ -271,32 +307,38 @@
      {
       "title": "Poemas clandestinos",
       "author": "Roque Dalton",
-      "country": "El Salvador"
+      "country": "El Salvador",
+      "year": "1977"
      },
      {
       "title": "O senhor presidente",
       "author": "Miguel Ángel Asturias",
-      "country": "Guatemala"
+      "country": "Guatemala",
+      "year": "1946"
      },
      {
       "title": "O boxeador polaco",
       "author": "Eduardo Halfon",
-      "country": "Guatemala"
+      "country": "Guatemala",
+      "year": "2008"
      },
      {
       "title": "Obras completas (e outros contos)",
       "author": "Augusto Monterroso",
-      "country": "Honduras/Guatemala"
+      "country": "Honduras/Guatemala",
+      "year": "1959"
      },
      {
       "title": "Prisión verde",
       "author": "Ramón Amaya Amador",
-      "country": "Honduras"
+      "country": "Honduras",
+      "year": "1950"
      },
      {
       "title": "A mulher habitada",
       "author": "Gioconda Belli",
-      "country": "Nicarágua"
+      "country": "Nicarágua",
+      "year": "1988"
      },
      {
       "title": "Poemas",
@@ -305,8 +347,9 @@
      },
      {
       "title": "Universos breves: antologia do microconto de língua espanhola",
-      "author": "",
-      "country": "vários autores e países"
+      "author": "Vários Autores",
+      "country": "Vários países",
+      "year": "2022"
      }
     ],
     "quote": {
@@ -325,42 +368,50 @@
      {
       "title": "Garotas mortas",
       "author": "Selva Almada",
-      "country": "Argentina"
+      "country": "Argentina",
+      "year": "2014"
      },
      {
       "title": "Contra os filhos",
       "author": "Lina Meruane",
-      "country": "Chile"
+      "country": "Chile",
+      "year": "2014"
      },
      {
       "title": "A cachorra",
       "author": "Pilar Quintana",
-      "country": "Colômbia"
+      "country": "Colômbia",
+      "year": "2017"
      },
      {
       "title": "Cartas para a minha mãe",
       "author": "Teresa Cárdenas",
-      "country": "Cuba"
+      "country": "Cuba",
+      "year": "1998"
      },
      {
       "title": "O corpo em que nasci",
       "author": "Guadalupe Nettel",
-      "country": "México"
+      "country": "México",
+      "year": "2011"
      },
      {
       "title": "Antes da liberdade",
       "author": "Julia Alvarez",
-      "country": "República Dominicana"
+      "country": "República Dominicana",
+      "year": "2002"
      },
      {
       "title": "Espaços íntimos",
       "author": "Cristina Peri Rossi",
-      "country": "Uruguai"
+      "country": "Uruguai",
+      "year": "2012"
      },
      {
       "title": "Ifigênia",
       "author": "Teresa de la Parra",
-      "country": "Venezuela"
+      "country": "Venezuela",
+      "year": "1924"
      }
     ],
     "quote": {
@@ -379,42 +430,50 @@
      {
       "title": "Festa no covil",
       "author": "Juan Pablo Villalobos",
-      "country": "México"
+      "country": "México",
+      "year": "2010"
      },
      {
       "title": "Como água para chocolate",
       "author": "Laura Esquivel",
-      "country": "México"
+      "country": "México",
+      "year": "1989"
      },
      {
       "title": "As lembranças do porvir",
       "author": "Elena Garro",
-      "country": "México"
+      "country": "México",
+      "year": "1963"
      },
      {
       "title": "Nunca fui primeira-dama",
       "author": "Wendy Guerra",
-      "country": "Cuba"
+      "country": "Cuba",
+      "year": "2008"
      },
      {
       "title": "Clara da luz do mar",
       "author": "Edwidge Danticat",
-      "country": "Haiti"
+      "country": "Haiti",
+      "year": "2013"
      },
      {
       "title": "A fantástica vida breve de Oscar Wao",
       "author": "Junot Díaz",
-      "country": "Rep. Dominicana"
+      "country": "República Dominicana",
+      "year": "2007"
      },
      {
       "title": "O escravo do governador",
       "author": "Serge Patient",
-      "country": "Guiana Francesa"
+      "country": "Guiana Francesa",
+      "year": "1972"
      },
      {
       "title": "Omeros",
       "author": "Derek Walcott",
-      "country": "Santa Lúcia"
+      "country": "Santa Lúcia",
+      "year": "1990"
      }
     ],
     "quote": {
@@ -425,29 +484,6 @@
     "panel": "#CF3D14",
     "titleBg": "#CF3D14"
    }
-  ],
-  "places": [
-   "Argentina",
-   "Bolívia",
-   "Brasil",
-   "Chile",
-   "Colômbia",
-   "Costa Rica",
-   "Cuba",
-   "El Salvador",
-   "Equador",
-   "Guatemala",
-   "Guiana Francesa",
-   "Haiti",
-   "Honduras",
-   "México",
-   "Nicarágua",
-   "Paraguai",
-   "Peru",
-   "República Dominicana",
-   "Santa Lúcia",
-   "Uruguai",
-   "Venezuela"
   ],
   "quote": {
    "text": "Sempre imaginei o paraíso como uma espécie de biblioteca.",
@@ -468,40 +504,58 @@
     "books": [
      {
       "title": "Irmãos",
-      "author": "Yu Hua"
+      "author": "Yu Hua",
+      "country": "China",
+      "year": "2005"
      },
      {
       "title": "A mulher que chora",
-      "author": "Su Tong"
+      "author": "Su Tong",
+      "country": "China",
+      "year": "2006"
      },
      {
       "title": "Impostora",
-      "author": "R. F. Kuang"
+      "author": "R. F. Kuang",
+      "country": "China",
+      "year": "2023"
      },
      {
       "title": "Kokoro",
-      "author": "Natsume Soseki"
+      "author": "Natsume Soseki",
+      "country": "Japão",
+      "year": "1914"
      },
      {
       "title": "Sul da fronteira, oeste do sol",
       "author": "Haruki Murakami",
+      "country": "Japão",
+      "year": "1992",
       "note": "Enviado na TAG Curadoria"
      },
      {
       "title": "Beleza e tristeza",
-      "author": "Yasunari Kawabata"
+      "author": "Yasunari Kawabata",
+      "country": "Japão",
+      "year": "1965"
      },
      {
       "title": "Atos humanos",
-      "author": "Han Kang"
+      "author": "Han Kang",
+      "country": "Coreia do Sul",
+      "year": "2014"
      },
      {
       "title": "A história de Hong Gildong",
-      "author": "Heo Gyun"
+      "author": "Heo Gyun",
+      "country": "Coreia",
+      "year": "séc. XVII"
      },
      {
       "title": "Um rio na escuridão",
       "author": "Masaji Ishikawa",
+      "country": "Japão",
+      "year": "2000",
       "note": "Enviado na TAG Inéditos"
      }
     ],
@@ -519,44 +573,64 @@
     "books": [
      {
       "title": "A vegetariana",
-      "author": "Han Kang"
+      "author": "Han Kang",
+      "country": "Coreia do Sul",
+      "year": "2007"
      },
      {
       "title": "Coelho maldito",
-      "author": "Bora Chung"
+      "author": "Bora Chung",
+      "country": "Coreia do Sul",
+      "year": "2017"
      },
      {
       "title": "O pavilhão dourado",
-      "author": "Yukio Mishima"
+      "author": "Yukio Mishima",
+      "country": "Japão",
+      "year": "1956"
      },
      {
       "title": "Morte em pleno verão",
-      "author": "Yukio Mishima"
+      "author": "Yukio Mishima",
+      "country": "Japão",
+      "year": "1953"
      },
      {
       "title": "Voragem",
       "author": "Junichiro Tanizaki",
+      "country": "Japão",
+      "year": "1931",
       "note": "Enviado na TAG Curadoria"
      },
      {
       "title": "A casa das belas adormecidas",
-      "author": "Yasunari Kawabata"
+      "author": "Yasunari Kawabata",
+      "country": "Japão",
+      "year": "1961"
      },
      {
       "title": "As rãs",
-      "author": "Mo Yan"
+      "author": "Mo Yan",
+      "country": "China",
+      "year": "2009"
      },
      {
       "title": "O sonho da aldeia Ding",
-      "author": "Yan Lianke"
+      "author": "Yan Lianke",
+      "country": "China",
+      "year": "2006"
      },
      {
       "title": "Crônica de um vendedor de sangue",
-      "author": "Yu Hua"
+      "author": "Yu Hua",
+      "country": "China",
+      "year": "1995"
      },
      {
       "title": "Histórias de amor no novo milênio",
-      "author": "Can Xue"
+      "author": "Can Xue",
+      "country": "China",
+      "year": "2013"
      }
     ],
     "quote": {
@@ -573,40 +647,58 @@
     "books": [
      {
       "title": "As filhas sem nome",
-      "author": "Xinran"
+      "author": "Xinran",
+      "country": "China",
+      "year": "2007"
      },
      {
       "title": "Viver",
-      "author": "Yu Hua"
+      "author": "Yu Hua",
+      "country": "China",
+      "year": "1993"
      },
      {
       "title": "Cisnes selvagens",
-      "author": "Jung Chang"
+      "author": "Jung Chang",
+      "country": "China",
+      "year": "1991"
      },
      {
       "title": "As irmãs Makioka",
-      "author": "Junichiro Tanizaki"
+      "author": "Junichiro Tanizaki",
+      "country": "Japão",
+      "year": "1943-1948"
      },
      {
       "title": "Uma questão pessoal",
-      "author": "Kenzaburo Oe"
+      "author": "Kenzaburo Oe",
+      "country": "Japão",
+      "year": "1964"
      },
      {
       "title": "Há quem prefira urtigas",
-      "author": "Junichiro Tanizaki"
+      "author": "Junichiro Tanizaki",
+      "country": "Japão",
+      "year": "1929"
      },
      {
       "title": "Contos contemporâneos coreanos",
-      "author": "Vários Autores"
+      "author": "Vários Autores",
+      "country": "Coreia do Sul",
+      "year": "2009"
      },
      {
       "title": "O bom filho",
       "author": "Jeong You-Jeong",
+      "country": "Coreia do Sul",
+      "year": "2016",
       "note": "Enviado na TAG Inéditos"
      },
      {
       "title": "Amor e dedinhos de pé",
-      "author": "Henrique de Senna Fernandes"
+      "author": "Henrique de Senna Fernandes",
+      "country": "Macau",
+      "year": "1986"
      }
     ],
     "quote": {
@@ -623,35 +715,51 @@
     "books": [
      {
       "title": "Kafka à beira-mar",
-      "author": "Haruki Murakami"
+      "author": "Haruki Murakami",
+      "country": "Japão",
+      "year": "2002"
      },
      {
       "title": "Caçando carneiros",
-      "author": "Haruki Murakami"
+      "author": "Haruki Murakami",
+      "country": "Japão",
+      "year": "1982"
      },
      {
       "title": "Um grito de amor do centro do mundo",
-      "author": "Kyoichi Katayama"
+      "author": "Kyoichi Katayama",
+      "country": "Japão",
+      "year": "2001"
      },
      {
       "title": "O livro branco",
-      "author": "Han Kang"
+      "author": "Han Kang",
+      "country": "Coreia do Sul",
+      "year": "2016"
      },
      {
       "title": "A inconveniente loja de conveniência",
-      "author": "Kim Ho-Yeon"
+      "author": "Kim Ho-Yeon",
+      "country": "Coreia do Sul",
+      "year": "2021"
      },
      {
       "title": "Enterro celestial",
-      "author": "Xinran"
+      "author": "Xinran",
+      "country": "China",
+      "year": "2004"
      },
      {
       "title": "A festa de um homem só",
-      "author": "Lao Ma"
+      "author": "Lao Ma",
+      "country": "China",
+      "year": "2020"
      },
      {
       "title": "Esforços olímpicos",
-      "author": "Anelise Chen"
+      "author": "Anelise Chen",
+      "country": "Estados Unidos",
+      "year": "2017"
      }
     ],
     "quote": {
@@ -668,31 +776,45 @@
     "books": [
      {
       "title": "Morte na água",
-      "author": "Kenzaburo Oe"
+      "author": "Kenzaburo Oe",
+      "country": "Japão",
+      "year": "2009"
      },
      {
       "title": "Neve de primavera",
-      "author": "Yukio Mishima"
+      "author": "Yukio Mishima",
+      "country": "Japão",
+      "year": "1969"
      },
      {
       "title": "Como tigres na neve",
-      "author": "Juhea Kim"
+      "author": "Juhea Kim",
+      "country": "Coreia do Sul",
+      "year": "2021"
      },
      {
       "title": "A trança feiticeira",
-      "author": "Henrique de Senna Fernandes"
+      "author": "Henrique de Senna Fernandes",
+      "country": "Macau",
+      "year": "1993"
      },
      {
       "title": "Nam Van: contos de Macau",
-      "author": "Henrique de Senna Fernandes"
+      "author": "Henrique de Senna Fernandes",
+      "country": "Macau",
+      "year": "1978"
      },
      {
       "title": "Na terra do cervo branco",
-      "author": "Chen Zhongshi"
+      "author": "Chen Zhongshi",
+      "country": "China",
+      "year": "1993"
      },
      {
       "title": "A Guerra da Papoula",
-      "author": "R. F. Kuang"
+      "author": "R. F. Kuang",
+      "country": "China",
+      "year": "2018"
      }
     ],
     "quote": {
@@ -709,40 +831,58 @@
     "books": [
      {
       "title": "O garoto do riquixá",
-      "author": "Lao She"
+      "author": "Lao She",
+      "country": "China",
+      "year": "1937"
      },
      {
       "title": "O diário de um louco: contos completos de Lu Xun",
       "author": "Lu Xun",
+      "country": "China",
+      "year": "1918",
       "note": "Enviado na TAG Curadoria"
      },
      {
       "title": "Balzac e a costureirinha chinesa",
-      "author": "Dai Sijie"
+      "author": "Dai Sijie",
+      "country": "China",
+      "year": "2000"
      },
      {
       "title": "A cozinha da revolução",
-      "author": "Ma Jian"
+      "author": "Ma Jian",
+      "country": "China",
+      "year": "1991"
      },
      {
       "title": "Olho-de-corvo: e outras obras de Yi Sang",
-      "author": "Yi Sang"
+      "author": "Yi Sang",
+      "country": "Coreia",
+      "year": "1934"
      },
      {
       "title": "Pachinko",
-      "author": "Min Jin Lee"
+      "author": "Min Jin Lee",
+      "country": "Coreia do Sul",
+      "year": "2017"
      },
      {
       "title": "Adeus, meu livro!",
-      "author": "Kenzaburo Oe"
+      "author": "Kenzaburo Oe",
+      "country": "Japão",
+      "year": "2005"
      },
      {
       "title": "A fábrica",
-      "author": "Hiroko Oyamada"
+      "author": "Hiroko Oyamada",
+      "country": "Japão",
+      "year": "2013"
      },
      {
       "title": "A gangue escarlate de Asakusa",
-      "author": "Yasunari Kawabata"
+      "author": "Yasunari Kawabata",
+      "country": "Japão",
+      "year": "1930"
      }
     ],
     "quote": {
@@ -759,31 +899,45 @@
     "books": [
      {
       "title": "A montanha da alma",
-      "author": "Gao Xingjian"
+      "author": "Gao Xingjian",
+      "country": "China",
+      "year": "1990"
      },
      {
       "title": "O fim da morte (Livro 3 da saga O problema dos três corpos)",
-      "author": "Cixin Liu"
+      "author": "Cixin Liu",
+      "country": "China",
+      "year": "2010"
      },
      {
       "title": "O país das neves",
-      "author": "Yasunari Kawabata"
+      "author": "Yasunari Kawabata",
+      "country": "Japão",
+      "year": "1937"
      },
      {
       "title": "A mulher das dunas",
-      "author": "Kobo Abe"
+      "author": "Kobo Abe",
+      "country": "Japão",
+      "year": "1962"
      },
      {
       "title": "Em louvor da sombra",
-      "author": "Junichiro Tanizaki"
+      "author": "Junichiro Tanizaki",
+      "country": "Japão",
+      "year": "1933"
      },
      {
       "title": "Odisseia estelar",
-      "author": "Kim Bo-Young"
+      "author": "Kim Bo-Young",
+      "country": "Coreia do Sul",
+      "year": "2020"
      },
      {
       "title": "Sem despedidas",
-      "author": "Han Kang"
+      "author": "Han Kang",
+      "country": "Coreia do Sul",
+      "year": "2021"
      }
     ],
     "quote": {
@@ -791,16 +945,6 @@
      "author": "Kyoichi Katayama, Um grito de amor do centro do mundo"
     }
    }
-  ],
-  "places": [
-   "China",
-   "Japão",
-   "Mongólia",
-   "Coreia do Norte",
-   "Coreia do Sul",
-   "Hong Kong",
-   "Macau",
-   "Taiwan"
   ],
   "quote": {
    "text": "Quanto mais lemos, mais empáticos nós ficamos.",
@@ -856,137 +1000,191 @@
      {
       "title": "Galvez, Imperador do Acre",
       "author": "Márcio Souza",
-      "country": "Acre"
+      "country": "Brasil",
+      "state": "Acre",
+      "year": "1976"
      },
      {
       "title": "São Bernardo",
       "author": "Graciliano Ramos",
-      "country": "Alagoas"
+      "country": "Brasil",
+      "state": "Alagoas",
+      "year": "1934"
      },
      {
       "title": "Poemas do Homem do Cais",
       "author": "Alcy Araújo",
-      "country": "Amapá"
+      "country": "Brasil",
+      "state": "Amapá",
+      "year": "1983"
      },
      {
       "title": "Relato de um Certo Oriente",
       "author": "Milton Hatoum",
-      "country": "Amazonas"
+      "country": "Brasil",
+      "state": "Amazonas",
+      "year": "1989"
      },
      {
       "title": "Torto Arado",
       "author": "Itamar Vieira Junior",
-      "country": "Bahia"
+      "country": "Brasil",
+      "state": "Bahia",
+      "year": "2019"
      },
      {
       "title": "O Quinze",
       "author": "Rachel de Queiroz",
-      "country": "Ceará"
+      "country": "Brasil",
+      "state": "Ceará",
+      "year": "1930"
      },
      {
       "title": "Água de Maré",
       "author": "Tatiana Nascimento",
-      "country": "Distrito Federal"
+      "country": "Brasil",
+      "state": "Distrito Federal",
+      "year": "2025"
      },
      {
       "title": "Toda Caixa-Preta É Laranja",
       "author": "Jeovanna Vieira",
-      "country": "Espírito Santo"
+      "country": "Brasil",
+      "state": "Espírito Santo",
+      "year": "2026"
      },
      {
       "title": "Farejador de Águas",
       "author": "Maria José Silveira",
-      "country": "Goiás"
+      "country": "Brasil",
+      "state": "Goiás",
+      "year": "2023"
      },
      {
       "title": "Os Tambores de São Luís",
       "author": "Josué Montello",
-      "country": "Maranhão"
+      "country": "Brasil",
+      "state": "Maranhão",
+      "year": "1975"
      },
      {
       "title": "Madona dos Páramos",
       "author": "Ricardo Guilherme Dicke",
-      "country": "Mato Grosso"
+      "country": "Brasil",
+      "state": "Mato Grosso",
+      "year": "1982"
      },
      {
       "title": "Livro Sobre Nada",
       "author": "Manoel de Barros",
-      "country": "Mato Grosso do Sul"
+      "country": "Brasil",
+      "state": "Mato Grosso do Sul",
+      "year": "1996"
      },
      {
       "title": "Ponciá Vicêncio",
       "author": "Conceição Evaristo",
-      "country": "Minas Gerais"
+      "country": "Brasil",
+      "state": "Minas Gerais",
+      "year": "2003"
      },
      {
       "title": "Coração Subterrâneo",
       "author": "Olga Savary",
-      "country": "Pará"
+      "country": "Brasil",
+      "state": "Pará",
+      "year": "2021"
      },
      {
       "title": "Menino de Engenho",
       "author": "José Lins do Rego",
-      "country": "Paraíba"
+      "country": "Brasil",
+      "state": "Paraíba",
+      "year": "1932"
      },
      {
       "title": "Suíte Tóquio",
       "author": "Giovana Madalosso",
-      "country": "Paraná"
+      "country": "Brasil",
+      "state": "Paraná",
+      "year": "2020"
      },
      {
       "title": "O Som do Rugido da Onça",
       "author": "Micheliny Verunschk",
-      "country": "Pernambuco"
+      "country": "Brasil",
+      "state": "Pernambuco",
+      "year": "2021"
      },
      {
       "title": "Beira-Rio Beira-Vida",
       "author": "Assis Brasil",
-      "country": "Piauí"
+      "country": "Brasil",
+      "state": "Piauí",
+      "year": "1965"
      },
      {
       "title": "Via Ápia",
       "author": "Geovani Martins",
-      "country": "Rio de Janeiro"
+      "country": "Brasil",
+      "state": "Rio de Janeiro",
+      "year": "2022"
      },
      {
       "title": "Cabra das Rocas",
       "author": "Homero Homem",
-      "country": "Rio Grande do Norte"
+      "country": "Brasil",
+      "state": "Rio Grande do Norte",
+      "year": "1966"
      },
      {
       "title": "Vera",
       "author": "José Falero",
-      "country": "Rio Grande do Sul"
+      "country": "Brasil",
+      "state": "Rio Grande do Sul",
+      "year": "2024"
      },
      {
       "title": "Tempo de Retomada",
       "author": "Trudruá Dorrico",
-      "country": "Rondônia"
+      "country": "Brasil",
+      "state": "Rondônia",
+      "year": "2025"
      },
      {
       "title": "O Surgimento da Noite",
       "author": "Pajés Parahiteri",
-      "country": "Roraima"
+      "country": "Brasil",
+      "state": "Roraima",
+      "year": "2017"
      },
      {
       "title": "Últimos Sonetos",
       "author": "Cruz e Sousa",
-      "country": "Santa Catarina"
+      "country": "Brasil",
+      "state": "Santa Catarina",
+      "year": "1905"
      },
      {
       "title": "Perifobia",
       "author": "Lilia Guerra",
-      "country": "São Paulo"
+      "country": "Brasil",
+      "state": "São Paulo",
+      "year": "2018"
      },
      {
       "title": "As Conchas Não Falam",
       "author": "Taylane Cruz",
-      "country": "Sergipe"
+      "country": "Brasil",
+      "state": "Sergipe",
+      "year": "2024"
      },
      {
       "title": "Histórias de Vó",
       "author": "Alice Agnes",
-      "country": "Tocantins"
+      "country": "Brasil",
+      "state": "Tocantins",
+      "year": "2024"
      }
     ]
    },
@@ -1000,42 +1198,50 @@
      {
       "title": "Meditações",
       "author": "Marco Aurélio",
-      "note": "c. 170-180"
+      "country": "Roma Antiga",
+      "year": "c. 170-180"
      },
      {
       "title": "Sobre a Brevidade da Vida",
       "author": "Sêneca",
-      "note": "c. 49"
+      "country": "Roma Antiga",
+      "year": "c. 49"
      },
      {
       "title": "A Consolação da Filosofia",
       "author": "Boécio",
-      "note": "524"
+      "country": "Itália",
+      "year": "524"
      },
      {
       "title": "Elogio da Loucura",
       "author": "Erasmo de Roterdã",
-      "note": "1511"
+      "country": "Países Baixos",
+      "year": "1511"
      },
      {
       "title": "Assim Falou Zaratustra",
       "author": "Friedrich Nietzsche",
-      "note": "1883"
+      "country": "Alemanha",
+      "year": "1883"
      },
      {
       "title": "O Mito de Sísifo",
       "author": "Albert Camus",
-      "note": "1942"
+      "country": "França",
+      "year": "1942"
      },
      {
       "title": "Sociedade do Cansaço",
       "author": "Byung-Chul Han",
-      "note": "2010"
+      "country": "Coreia do Sul",
+      "year": "2010"
      },
      {
       "title": "A Utilidade do Inútil",
       "author": "Nuccio Ordine",
-      "note": "2013"
+      "country": "Itália",
+      "year": "2013"
      }
     ]
    },
@@ -1049,17 +1255,20 @@
      {
       "title": "A Queda do Céu",
       "author": "Davi Kopenawa e Bruce Albert",
-      "note": "2010"
+      "country": "Brasil/França",
+      "year": "2010"
      },
      {
       "title": "A Vida Não É Útil",
       "author": "Ailton Krenak",
-      "note": "2020"
+      "country": "Brasil",
+      "year": "2020"
      },
      {
       "title": "A Terra Dá, a Terra Quer",
       "author": "Antônio Bispo dos Santos",
-      "note": "2023"
+      "country": "Brasil",
+      "year": "2023"
      }
     ]
    },
@@ -1073,57 +1282,68 @@
      {
       "title": "A Revolução Sexual e o Socialismo",
       "author": "Alexandra Kollontai",
-      "note": "1918-1923 (textos)"
+      "country": "Rússia",
+      "year": "1918-1923"
      },
      {
       "title": "Discurso Sobre o Colonialismo",
       "author": "Aimé Césaire",
-      "note": "1950"
+      "country": "Martinica",
+      "year": "1950"
      },
      {
       "title": "Pele Negra, Máscaras Brancas",
       "author": "Frantz Fanon",
-      "note": "1952"
+      "country": "Martinica",
+      "year": "1952"
      },
      {
       "title": "Os Condenados da Terra",
       "author": "Frantz Fanon",
-      "note": "1961"
+      "country": "Martinica",
+      "year": "1961"
      },
      {
       "title": "Mulheres, Raça e Classe",
       "author": "Angela Davis",
-      "note": "1981"
+      "country": "Estados Unidos",
+      "year": "1981"
      },
      {
       "title": "Mulheres, Cultura e Política",
       "author": "Angela Davis",
-      "note": "1989"
+      "country": "Estados Unidos",
+      "year": "1989"
      },
      {
       "title": "Nossos Passos Vêm de Longe",
       "author": "Jurema Werneck (org.)",
-      "note": "2000"
+      "country": "Brasil",
+      "year": "2000"
      },
      {
       "title": "Calibã e a Bruxa",
       "author": "Silvia Federici",
-      "note": "2004"
+      "country": "Itália",
+      "year": "2004"
      },
      {
       "title": "A Ciranda das Mulheres Sábias",
       "author": "Clarissa Pinkola Estés",
-      "note": "2007"
+      "country": "Estados Unidos",
+      "year": "2007"
      },
      {
       "title": "A Liberdade É uma Luta Constante",
       "author": "Angela Davis",
-      "note": "2015"
+      "country": "Estados Unidos",
+      "year": "2015"
      },
      {
       "title": "Quem Tem Medo de Gênero?",
       "author": "Judith Butler",
-      "note": "2024"
+      "country": "Estados Unidos",
+      "year": "2024"
      }
     ]
    },
@@ -1137,12 +1357,14 @@
      {
       "title": "Educação e Emancipação",
       "author": "Theodor W. Adorno",
-      "note": "1971"
+      "country": "Alemanha",
+      "year": "1971"
      },
      {
       "title": "Ensinando a Transgredir",
       "author": "Bell Hooks",
-      "note": "1994"
+      "country": "Estados Unidos",
+      "year": "1994"
      }
     ]
    },
@@ -1156,67 +1378,80 @@
      {
       "title": "A Situação da Classe Trabalhadora na Inglaterra",
       "author": "Friedrich Engels",
-      "note": "1845"
+      "country": "Alemanha",
+      "year": "1845"
      },
      {
       "title": "Manifesto do Partido Comunista",
       "author": "Karl Marx e Friedrich Engels",
-      "note": "1848"
+      "country": "Alemanha",
+      "year": "1848"
      },
      {
       "title": "A Desobediência Civil",
       "author": "Henry David Thoreau",
-      "note": "1849"
+      "country": "Estados Unidos",
+      "year": "1849"
      },
      {
       "title": "A Questão da Palestina",
       "author": "Edward W. Said",
-      "note": "1979"
+      "country": "Palestina",
+      "year": "1979"
      },
      {
       "title": "Utopia e Paixão",
       "author": "Roberto Freire e Fausto Brito",
-      "note": "1984"
+      "country": "Brasil",
+      "year": "1984"
      },
      {
       "title": "A Economia da Desigualdade",
       "author": "Thomas Piketty",
-      "note": "1997"
+      "country": "França",
+      "year": "1997"
      },
      {
       "title": "A Invenção dos Direitos Humanos",
       "author": "Lynn Hunt",
-      "note": "2007"
+      "country": "Estados Unidos",
+      "year": "2007"
      },
      {
       "title": "Povos Expostos, Povos Figurantes",
       "author": "Georges Didi-Huberman",
-      "note": "2012"
+      "country": "França",
+      "year": "2012"
      },
      {
       "title": "A Elite do Atraso",
       "author": "Jessé Souza",
-      "note": "2017"
+      "country": "Brasil",
+      "year": "2017"
      },
      {
       "title": "Como as Democracias Morrem",
       "author": "Steven Levitsky e Daniel Ziblatt",
-      "note": "2018"
+      "country": "Estados Unidos",
+      "year": "2018"
      },
      {
       "title": "Política É Para Todos",
       "author": "Gabriela Prioli",
-      "note": "2019"
+      "country": "Brasil",
+      "year": "2019"
      },
      {
       "title": "A Tirania do Mérito",
       "author": "Michael Sandel",
-      "note": "2020"
+      "country": "Estados Unidos",
+      "year": "2020"
      },
      {
       "title": "Ideologias",
       "author": "Gabriela Prioli",
-      "note": "2023"
+      "country": "Brasil",
+      "year": "2023"
      }
     ]
    },
@@ -1230,18 +1465,21 @@
      {
       "title": "A Conquista da América Latina Vista Pelos Índios",
       "author": "Miguel León-Portilla",
-      "note": "1959"
+      "country": "México",
+      "year": "1959"
      },
      {
       "title": "As Veias Abertas da América Latina",
       "author": "Eduardo Galeano",
-      "note": "1971",
+      "country": "Uruguai",
+      "year": "1971",
       "sameAs": "latino.america-platina.as-veias-abertas-da-america-latina"
      },
      {
       "title": "Dar a Alma",
       "author": "Adriano Prosperi",
-      "note": "2005"
+      "country": "Itália",
+      "year": "2005"
      }
     ]
    },
@@ -1255,117 +1493,140 @@
      {
       "title": "Os Sertões",
       "author": "Euclides da Cunha",
-      "note": "1902"
+      "country": "Brasil",
+      "year": "1902"
      },
      {
       "title": "Casa-Grande & Senzala",
       "author": "Gilberto Freyre",
-      "note": "1933"
+      "country": "Brasil",
+      "year": "1933"
      },
      {
       "title": "Raízes do Brasil",
       "author": "Sérgio Buarque de Holanda",
-      "note": "1936"
+      "country": "Brasil",
+      "year": "1936"
      },
      {
       "title": "Formação do Brasil Contemporâneo",
       "author": "Caio Prado Júnior",
-      "note": "1942"
+      "country": "Brasil",
+      "year": "1942"
      },
      {
       "title": "História Econômica do Brasil",
       "author": "Caio Prado Júnior",
-      "note": "1945"
+      "country": "Brasil",
+      "year": "1945"
      },
      {
       "title": "Coronelismo, Enxada e Voto",
       "author": "Victor Nunes Leal",
-      "note": "1949"
+      "country": "Brasil",
+      "year": "1949"
      },
      {
       "title": "Os Donos do Poder",
       "author": "Raymundo Faoro",
-      "note": "1958"
+      "country": "Brasil",
+      "year": "1958"
      },
      {
       "title": "Formação Econômica do Brasil",
       "author": "Celso Furtado",
-      "note": "1959"
+      "country": "Brasil",
+      "year": "1959"
      },
      {
       "title": "Formação da Literatura Brasileira",
       "author": "Antonio Candido",
-      "note": "1959"
+      "country": "Brasil",
+      "year": "1959"
      },
      {
       "title": "A Integração do Negro na Sociedade de Classes",
       "author": "Florestan Fernandes",
-      "note": "1964"
+      "country": "Brasil",
+      "year": "1964"
      },
      {
       "title": "Brasil: Nunca Mais",
       "author": "Arquidiocese de São Paulo (vários organizadores)",
-      "note": "1985"
+      "country": "Brasil",
+      "year": "1985"
      },
      {
       "title": "Trabalho, Lar e Botequim",
       "author": "Sidney Chalhoub",
-      "note": "1986"
+      "country": "Brasil",
+      "year": "1986"
      },
      {
       "title": "Os Bestializados",
       "author": "José Murilo de Carvalho",
-      "note": "1987"
+      "country": "Brasil",
+      "year": "1987"
      },
      {
       "title": "A Formação das Almas",
       "author": "José Murilo de Carvalho",
-      "note": "1990"
+      "country": "Brasil",
+      "year": "1990"
      },
      {
       "title": "Das Cores do Silêncio",
       "author": "Hebe Mattos",
-      "note": "1995"
+      "country": "Brasil",
+      "year": "1995"
      },
      {
       "title": "O Povo Brasileiro",
       "author": "Darcy Ribeiro",
-      "note": "1995"
+      "country": "Brasil",
+      "year": "1995"
      },
      {
       "title": "As Barbas do Imperador",
       "author": "Lilia Moritz Schwarcz",
-      "note": "1998"
+      "country": "Brasil",
+      "year": "1998"
      },
      {
       "title": "Caetana Diz Não",
       "author": "Sandra Lauderdale Graham",
-      "note": "2002"
+      "country": "Estados Unidos",
+      "year": "2002"
      },
      {
       "title": "1822",
       "author": "Laurentino Gomes",
-      "note": "2010"
+      "country": "Brasil",
+      "year": "2010"
      },
      {
       "title": "1889",
       "author": "Laurentino Gomes",
-      "note": "2013"
+      "country": "Brasil",
+      "year": "2013"
      },
      {
       "title": "Brasil: Uma Biografia",
       "author": "Lilia Moritz Schwarcz e Heloisa Murgel Starling",
-      "note": "2015"
+      "country": "Brasil",
+      "year": "2015"
      },
      {
       "title": "Escritos de Liberdade",
       "author": "Ana Flávia Magalhães Pinto",
-      "note": "2018"
+      "country": "Brasil",
+      "year": "2018"
      },
      {
       "title": "Lima Barreto Socialista",
       "author": "Worney Almeida de Souza (org.)",
-      "note": "2021"
+      "country": "Brasil",
+      "year": "2021"
      }
     ]
    },
@@ -1379,32 +1640,38 @@
      {
       "title": "Walden",
       "author": "Henry David Thoreau",
-      "note": "1854"
+      "country": "Estados Unidos",
+      "year": "1854"
      },
      {
       "title": "Quarto de Despejo: Diário de uma Favelada",
       "author": "Carolina Maria de Jesus",
-      "note": "1960"
+      "country": "Brasil",
+      "year": "1960"
      },
      {
       "title": "O Custo de Vida",
       "author": "Deborah Levy",
-      "note": "2018"
+      "country": "Reino Unido",
+      "year": "2018"
      },
      {
       "title": "Do Que É Feita uma Maçã",
       "author": "Amós Oz e Shira Hadad",
-      "note": "2018"
+      "country": "Israel",
+      "year": "2018"
      },
      {
       "title": "Aos Prantos no Mercado",
       "author": "Michelle Zauner",
-      "note": "2021"
+      "country": "Estados Unidos",
+      "year": "2021"
      },
      {
       "title": "Vamos Falar de Amor",
       "author": "Natasha Lunn",
-      "note": "2022"
+      "country": "Reino Unido",
+      "year": "2022"
      }
     ]
    },
@@ -1418,22 +1685,26 @@
      {
       "title": "Como Superar Seus Limites Internos (A Guerra da Arte)",
       "author": "Steven Pressfield",
-      "note": "2002"
+      "country": "Estados Unidos",
+      "year": "2002"
      },
      {
       "title": "Maestria",
       "author": "Robert Greene",
-      "note": "2012"
+      "country": "Estados Unidos",
+      "year": "2012"
      },
      {
       "title": "Trabalho Focado",
       "author": "Cal Newport",
-      "note": "2016"
+      "country": "Estados Unidos",
+      "year": "2016"
      },
      {
       "title": "Disciplina e Destino",
       "author": "Ryan Holiday",
-      "note": "2022"
+      "country": "Estados Unidos",
+      "year": "2022"
      }
     ]
    },
@@ -1447,32 +1718,38 @@
      {
       "title": "Úrsula",
       "author": "Maria Firmina dos Reis",
-      "note": "1859"
+      "country": "Brasil",
+      "year": "1859"
      },
      {
       "title": "Memórias Póstumas de Brás Cubas",
       "author": "Machado de Assis",
-      "note": "1881"
+      "country": "Brasil",
+      "year": "1881"
      },
      {
       "title": "Triste Fim de Policarpo Quaresma",
       "author": "Lima Barreto",
-      "note": "1915"
+      "country": "Brasil",
+      "year": "1915"
      },
      {
       "title": "Macunaíma",
       "author": "Mário de Andrade",
-      "note": "1928"
+      "country": "Brasil",
+      "year": "1928"
      },
      {
       "title": "Vidas Secas",
       "author": "Graciliano Ramos",
-      "note": "1938"
+      "country": "Brasil",
+      "year": "1938"
      },
      {
       "title": "Grande Sertão: Veredas",
       "author": "João Guimarães Rosa",
-      "note": "1956"
+      "country": "Brasil",
+      "year": "1956"
      }
     ]
    },
@@ -1486,95 +1763,116 @@
      {
       "title": "Um Rio Sem Fim",
       "author": "Verenilde Pereira",
-      "note": "1998"
+      "country": "Brasil",
+      "year": "1998"
      },
      {
       "title": "Um Defeito de Cor",
       "author": "Ana Maria Gonçalves",
-      "note": "2006"
+      "country": "Brasil",
+      "year": "2006"
      },
      {
       "title": "A Cabeça do Santo",
       "author": "Socorro Acioli",
-      "note": "2014"
+      "country": "Brasil",
+      "year": "2014"
      },
      {
       "title": "A Boca da Noite",
       "author": "Cristino Wapichana",
-      "note": "2016"
+      "country": "Brasil",
+      "year": "2016"
      },
      {
       "title": "Assim na Terra Como Embaixo da Terra",
       "author": "Ana Paula Maia",
-      "note": "2017"
+      "country": "Brasil",
+      "year": "2017"
      },
      {
       "title": "O Pior Dia de Todos",
       "author": "Daniela Kopsch",
-      "note": "2019"
+      "country": "Brasil",
+      "year": "2019"
      },
      {
       "title": "Há uma Lápide com o Seu Nome",
       "author": "Camilla Canuto",
-      "note": "2021"
+      "country": "Brasil",
+      "year": "2021"
      },
      {
       "title": "Não Fossem as Sílabas do Sábado",
       "author": "Mariana Salomão Carrara",
-      "note": "2022"
+      "country": "Brasil",
+      "year": "2022"
      },
      {
       "title": "Solitária",
       "author": "Eliana Alves Cruz",
-      "note": "2022"
+      "country": "Brasil",
+      "year": "2022"
      },
      {
       "title": "Como Se Fosse um Monstro",
       "author": "Fabiane Guimarães",
-      "note": "2023"
+      "country": "Brasil",
+      "year": "2023"
      },
      {
       "title": "O Cozer das Pedras, o Roer dos Ossos",
       "author": "Patrick Torres",
-      "note": "2023"
+      "country": "Brasil",
+      "year": "2023"
      },
      {
       "title": "A Natureza da Mordida",
       "author": "Carla Madeira",
-      "note": "2024"
+      "country": "Brasil",
+      "year": "2024"
      },
      {
       "title": "Virgínia Mordida",
       "author": "Jeovanna Vieira",
-      "note": "2024"
+      "country": "Brasil",
+      "year": "2024"
      },
      {
       "title": "Para Não Acabar Tão Cedo",
       "author": "Clarice Freire",
-      "note": "2024"
+      "country": "Brasil",
+      "year": "2024"
      },
      {
       "title": "Horas Azuis",
       "author": "Bruna Dantas Lobato",
-      "note": "2025"
+      "country": "Brasil",
+      "year": "2025"
      },
      {
       "title": "Degola",
       "author": "Monique Malcher",
-      "note": "2025"
+      "country": "Brasil",
+      "year": "2025"
      },
      {
       "title": "Batida Só",
       "author": "Giovana Madalosso",
-      "note": "2025"
+      "country": "Brasil",
+      "year": "2025"
      },
      {
       "title": "Barquinho de Papel",
-      "author": "Jadna Alana"
+      "author": "Jadna Alana",
+      "country": "Brasil",
+      "year": "2025"
      },
      {
       "title": "Vantagens Que Encontrei na Morte do Meu Pai",
-      "author": "Paula Febbe"
+      "author": "Paula Febbe",
+      "country": "Brasil",
+      "year": "2019"
      }
     ]
    },
@@ -1588,17 +1886,20 @@
      {
       "title": "Morte e Vida Severina",
       "author": "João Cabral de Melo Neto",
-      "note": "1955"
+      "country": "Brasil",
+      "year": "1955"
      },
      {
       "title": "O Beijo no Asfalto",
       "author": "Nelson Rodrigues",
-      "note": "1961"
+      "country": "Brasil",
+      "year": "1961"
      },
      {
       "title": "Meu Quintal É Maior do Que o Mundo",
       "author": "Manoel de Barros",
-      "note": "2015"
+      "country": "Brasil",
+      "year": "2015"
      }
     ]
    },
@@ -1612,22 +1913,26 @@
      {
       "title": "O Crocodilo",
       "author": "Fiódor Dostoiévski",
-      "note": "1865"
+      "country": "Rússia",
+      "year": "1865"
      },
      {
       "title": "A Revolução dos Bichos",
       "author": "George Orwell",
-      "note": "1945"
+      "country": "Reino Unido",
+      "year": "1945"
      },
      {
       "title": "1984",
       "author": "George Orwell",
-      "note": "1949"
+      "country": "Reino Unido",
+      "year": "1949"
      },
      {
       "title": "A Casa dos Espíritos",
       "author": "Isabel Allende",
-      "note": "1982"
+      "country": "Chile",
+      "year": "1982"
      }
     ]
    },
@@ -1641,60 +1946,71 @@
      {
       "title": "Por Favor, Cuide da Mamãe",
       "author": "Shin Kyung-Sook",
-      "note": "2008"
+      "country": "Coreia do Sul",
+      "year": "2008"
      },
      {
       "title": "Meus Dias na Livraria Morisaki",
       "author": "Satoshi Yagisawa",
-      "note": "2010"
+      "country": "Japão",
+      "year": "2010"
      },
      {
       "title": "Atos Humanos",
       "author": "Han Kang",
-      "note": "2014",
+      "country": "Coreia do Sul",
+      "year": "2014",
       "sameAs": "leste.memoria-e-identidade.atos-humanos"
      },
      {
       "title": "O Bom Filho",
       "author": "Jeong You-Jeong",
-      "note": "2016",
+      "country": "Coreia do Sul",
+      "year": "2016",
       "sameAs": "leste.tradicao-e-familias.o-bom-filho"
      },
      {
       "title": "Kim Jiyoung, Nascida em 1982",
       "author": "Cho Nam-Joo",
-      "note": "2016"
+      "country": "Coreia do Sul",
+      "year": "2016"
      },
      {
       "title": "Amêndoas",
       "author": "Sohn Won-Pyung",
-      "note": "2017"
+      "country": "Coreia do Sul",
+      "year": "2017"
      },
      {
       "title": "Sobre Minha Filha",
       "author": "Kim Hye-Jin",
-      "note": "2017"
+      "country": "Coreia do Sul",
+      "year": "2017"
      },
      {
       "title": "Pachinko",
       "author": "Min Jin Lee",
-      "note": "2017",
+      "country": "Coreia do Sul",
+      "year": "2017",
       "sameAs": "leste.modernismos.pachinko"
      },
      {
       "title": "Grama (HQ)",
       "author": "Keum Suk Gendry-Kim",
-      "note": "2017"
+      "country": "Coreia do Sul",
+      "year": "2017"
      },
      {
       "title": "Herdeiras do Mar",
       "author": "Mary Lynn Bracht",
-      "note": "2018"
+      "country": "Estados Unidos",
+      "year": "2018"
      },
      {
       "title": "Se Você Pudesse Ver o Sol",
       "author": "Ann Liang",
-      "note": "2022"
+      "country": "China",
+      "year": "2022"
      }
     ]
    },
@@ -1708,37 +2024,44 @@
      {
       "title": "Homens, Mulheres & Filhos",
       "author": "Chad Kultgen",
-      "note": "2011"
+      "country": "Estados Unidos",
+      "year": "2011"
      },
      {
       "title": "A Canção de Aquiles",
       "author": "Madeline Miller",
-      "note": "2011"
+      "country": "Estados Unidos",
+      "year": "2011"
      },
      {
       "title": "Os Sete Maridos de Evelyn Hugo",
       "author": "Taylor Jenkins Reid",
-      "note": "2017"
+      "country": "Estados Unidos",
+      "year": "2017"
      },
      {
       "title": "Em Outra Vida, Talvez",
       "author": "Taylor Jenkins Reid",
-      "note": "2018"
+      "country": "Estados Unidos",
+      "year": "2018"
      },
      {
       "title": "Pessoas Normais",
       "author": "Sally Rooney",
-      "note": "2018"
+      "country": "Irlanda",
+      "year": "2018"
      },
      {
       "title": "A Biblioteca da Meia-Noite",
       "author": "Matt Haig",
-      "note": "2020"
+      "country": "Reino Unido",
+      "year": "2020"
      },
      {
       "title": "Cleópatra e Frankenstein",
       "author": "Coco Mellors",
-      "note": "2022"
+      "country": "Reino Unido",
+      "year": "2022"
      }
     ]
    },
@@ -1752,41 +2075,50 @@
      {
       "title": "Eu Sou o Rei do Castelo",
       "author": "Susan Hill",
-      "note": "1970"
+      "country": "Reino Unido",
+      "year": "1970"
      },
      {
       "title": "A Morte É um Negócio Solitário",
       "author": "Ray Bradbury",
-      "note": "1985"
+      "country": "Estados Unidos",
+      "year": "1985"
      },
      {
       "title": "Misery",
       "author": "Stephen King",
-      "note": "1987"
+      "country": "Estados Unidos",
+      "year": "1987"
      },
      {
       "title": "Garota Exemplar",
       "author": "Gillian Flynn",
-      "note": "2012"
+      "country": "Estados Unidos",
+      "year": "2012"
      },
      {
       "title": "Saboroso Cadáver",
       "author": "Agustina Bazterrica",
-      "note": "2017"
+      "country": "Argentina",
+      "year": "2017"
      },
      {
       "title": "Todo Mundo da Minha Família Já Matou Alguém",
       "author": "Benjamin Stevenson",
-      "note": "2022"
+      "country": "Austrália",
+      "year": "2022"
      },
      {
       "title": "Desenhos Ocultos",
       "author": "Jason Rekulak",
-      "note": "2022"
+      "country": "Estados Unidos",
+      "year": "2022"
      },
      {
       "title": "Libélula Negra",
-      "author": "Malu Costacurta"
+      "author": "Malu Costacurta",
+      "country": "Brasil",
+      "year": "2026"
      }
     ]
    }

@@ -1,6 +1,6 @@
 // Autoteste de Minhas leituras: node scripts/readings.test.mjs
 import assert from "node:assert/strict";
-const { findReading, indicated, notebooks, properName, readings, readKey, readKeys, sameBook } = await import("../src/planners/literario/index.ts");
+const { findReading, indicated, notebooks, placeAndYear, properName, readings, readKey, readKeys, sameBook } = await import("../src/planners/literario/index.ts");
 
 assert.equal(new Set(indicated.map((b) => b.id)).size, indicated.length, "cada livro indicado tem um id só dele");
 
@@ -9,6 +9,13 @@ for (const [id, c] of Object.entries(notebooks)) for (const t of c.themes) {
   assert.equal(new Set(readKeys(id, t)).size, t.books.length, `livro repetido em ${t.title}`);
   for (const b of t.books) if (b.sameAs) assert.ok(indicated.some((i) => i.id === b.sameAs), b.title);
 }
+// Todo livro indicado tem nome, autor, país e ano. Destas antologias não achamos a data da edição.
+const allBooks = Object.values(notebooks).flatMap((c) => c.themes.flatMap((t) => t.books));
+for (const b of allBooks) assert.ok(b.title && b.author && b.country, `faltam dados em ${b.title}`);
+assert.deepEqual(allBooks.filter((b) => !b.year).map((b) => b.title), ["Poemas escolhidos", "Antologia", "Poemas"]);
+assert.equal(placeAndYear(notebooks.curadoria.themes[0].books[0]), "Acre, Brasil · 1976");
+assert.equal(placeAndYear({ title: "Meu livro", author: "" }), "", "livro da pessoa não tem país nem ano");
+
 const pachinko = notebooks.curadoria.themes.flatMap((t) => readKeys("curadoria", t)).find((k) => k.endsWith(".pachinko"));
 assert.deepEqual(readings({ [pachinko]: "1" }).map((b) => b.id), ["leste.modernismos.pachinko"], "não duplica na estante");
 

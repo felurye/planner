@@ -24,6 +24,7 @@ Por isso eles continuam em português, mesmo com o código em inglês. Não os t
 - Toda rota precisa existir no build. O que a pessoa cria vai na query: `/anual/2027/metas/meta?id=…`.
 - O site é publicado em `/planner`. Use `<Link>`, que já põe esse prefixo; fora dele, use `process.env.BASE_PATH`.
 - Para mostrar dados, use `useField`, `useSelection` ou `useYearData`, com o menor recorte possível. `useStore().get` não atualiza a tela: é para eventos.
+- Todo livro de `content.json` segue o tipo `BookInfo` (`src/planners/literario/index.ts`): `title`, `author`, `country` (de onde vem quem escreveu) e `year` (primeira publicação); `state` só no tema por estado. As chaves ficam em inglês e os valores em português. Para mostrar país e ano, use `placeAndYear`.
 - `shortcut:` em um comentário marca um limite conhecido e quando resolvê-lo.
 - Ícones: `lucide-react`, importados um a um. A logo vem de `src/components/logo.tsx`; regras de uso em [docs/logo](docs/logo/README.md).
 

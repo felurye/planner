@@ -94,8 +94,6 @@ figcaption { margin-top: 6px; font-weight: 700; font-size: 12px; }
 .contents .credit { margin-top: auto; }
 .num { font-weight: 800; font-size: 14px; }
 .count { flex: none; font-weight: 700; font-size: 13px; }
-.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.chips li { padding: 5px 12px; border: 1.5px solid var(--rule); border-radius: 999px; font-size: 15px; font-weight: 600; }
 .theme-cover { overflow: hidden; justify-content: center; gap: 28px; padding: 70px; }
 .theme-title { position: relative; display: flex; flex-direction: column; gap: 22px; }
 .theme-title h1, .theme-title p { margin: 0; }

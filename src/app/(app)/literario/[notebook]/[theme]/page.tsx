@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Svg } from "@/components/cover";
 import { Area, Check } from "@/components/fields";
 import { Page, TurnLink } from "@/components/page-turn";
-import { notebooks, isNotebook, readKeys } from "@/planners/literario";
+import { notebooks, isNotebook, placeAndYear, readKeys } from "@/planners/literario";
 
 export function generateStaticParams() {
   return Object.entries(notebooks).flatMap(([notebook, c]) => c.themes.map((t) => ({ notebook, theme: t.id })));
@@ -50,8 +50,9 @@ export default async function Theme({ params }: PageProps<"/literario/[notebook]
                     <li key={b.title}>
                       <Check k={keys[n]} label={`Li ${b.title}`} />
                       <div>
-                        <p><em>{b.title}</em>{b.author && `, ${b.author}`}</p>
-                        {(b.country || b.note) && <p className="detail">{b.country ?? b.note}</p>}
+                        <p><em>{b.title}</em>, {b.author}</p>
+                        <p className="detail">{placeAndYear(b)}</p>
+                        {b.note && <p>{b.note}</p>}
                       </div>
                     </li>
                   ))}

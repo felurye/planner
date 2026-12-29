@@ -5,7 +5,7 @@ import { NotebookPen } from "lucide-react";
 import { BookCover } from "@/components/book-cover";
 import { Check } from "@/components/fields";
 import { useSelection } from "@/components/store";
-import { READINGS_NAME, indicated, readKey, readings, type Reading } from "@/planners/literario";
+import { READINGS_NAME, indicated, placeAndYear, readKey, readings, type Reading } from "@/planners/literario";
 import { useReadings } from "@/planners/literario/use-readings";
 
 export default function Readings() {
@@ -50,6 +50,7 @@ function Shelf({ name, books, empty }: { name: string; books: Reading[]; empty: 
                 <span>{b.title || "Livro sem título"}</span>
               </Link>
               {b.author && <small>{b.author}</small>}
+              {placeAndYear(b) && <small>{placeAndYear(b)}</small>}
               {b.origin && <small className="origin">{b.origin.name}</small>}
               {b.hasNotes && <small className="has-notes"><NotebookPen size={16} aria-hidden="true" /> Com notas</small>}
               <Check k={readKey(b.id)} label={`Já li ${b.title}`} onToggle={(read) => moveTo(b, read)}><span>Já li</span></Check>

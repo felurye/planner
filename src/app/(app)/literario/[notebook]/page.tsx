@@ -37,14 +37,6 @@ export default async function Contents({ params }: PageProps<"/literario/[notebo
               </li>
             ))}
           </ol>
-          {c.places && (
-            <>
-              <h2>De onde vêm os livros</h2>
-              <ul className="chips">
-                {c.places.map((l) => <li key={l}>{l}</li>)}
-              </ul>
-            </>
-          )}
           {c.quote && (
             <figure>
               <blockquote>“{c.quote.text}”</blockquote>
