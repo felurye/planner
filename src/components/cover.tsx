@@ -15,8 +15,8 @@ export function Svg({ markup, className }: { markup: string; className?: string 
 }
 
 const SPINES = [
-  [44, 150, "#EE4A23"], [38, 180, "#1F3F86"], [60, 128, "#F3B33D"], [42, 168, "#2E9A92"], [52, 140, "#E9B9C4"], [36, 176, "#C23A13"],
-  [58, 156, "#A8C3DC"], [40, 134, "#F6EFE2"], [48, 172, "#24766F"], [44, 146, "#F6CDA9"],
+  [44, 150, "#B95438"], [38, 180, "#253F67"], [60, 128, "#D49A46"], [42, 168, "#55998B"], [52, 140, "#E8B9BD"], [36, 176, "#A23F29"],
+  [58, 156, "#A9C6E4"], [40, 134, "#FFF9ED"], [48, 172, "#28675E"], [44, 146, "#EDC6A3"],
 ] as const;
 
 /** Uma prateleira de lombadas, começando em outra cor a cada linha. */
@@ -26,9 +26,9 @@ function Shelf({ y, start }: { y: number; start: number }) {
     <>
       {spines.map(([w, h, color], i) => {
         const left = spines.slice(0, i).reduce((x, [width]) => x + width + 4, 60);
-        return <g key={color}><rect x={left} y={y - h} width={w} height={h} fill={color} /><path d={`M${left} ${y - h + 20} h${w} M${left} ${y - 22} h${w}`} stroke="#5A2A55" strokeWidth="5" /></g>;
+        return <g key={color}><rect x={left} y={y - h} width={w} height={h} fill={color} /><path d={`M${left} ${y - h + 20} h${w} M${left} ${y - 22} h${w}`} stroke="#621F32" strokeWidth="5" /></g>;
       })}
-      <rect x="36" y={y} width="548" height="16" fill="#F3B33D" />
+      <rect x="36" y={y} width="548" height="16" fill="#D49A46" />
     </>
   );
 }

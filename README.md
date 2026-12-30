@@ -7,6 +7,8 @@ Planner pessoal ilustrado, em português: vision board, metas e leituras em cade
 
 **[Abrir o Planner](https://felurye.github.io/planner/)** · sem cadastro, no Chrome ou no Edge do computador e no Chrome do Android
 
+[Manual da marca](docs/brand/manual.pdf) · [Logo](docs/logo/README.md) · [Azulejos](docs/brand/tiles) · [Estampas](docs/brand/patterns)
+
 ![Capas dos cadernos: Latino-Americana, Planner 2027 e Leste Asiático](public/share.png)
 
 ## Os cadernos

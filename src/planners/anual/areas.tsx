@@ -1,132 +1,142 @@
 import { memo, type CSSProperties, type ReactNode } from "react";
 import { YEARLY_NAME } from "./plan";
 
-type Area = { name: string; question: string; color: string; background: string; motif: ReactNode };
+type Area = { name: string; question: string; color: string; background: string; soft?: string; motif: ReactNode };
 
 /** Áreas sugeridas. `color` recebe texto branco; `background` é a base da estampa. Motivos desenhados em 92×92. */
 export const AREAS: Record<string, Area> = {
   saude: {
-    name: "Saúde e corpo", question: "Como quero me sentir no meu corpo?", color: "#24766F", background: "#CFE6D8",
+    name: "Saúde e corpo", question: "Como quero me sentir no meu corpo?", color: "#285E54", background: "#A9C6E4",
     motif: (
       <>
-        <path d="M46 84 V16" stroke="#24766F" strokeWidth="4" />
-        <path d="M46 34 Q46 16 66 14 Q66 34 46 34 Z M46 70 Q46 52 66 50 Q66 70 46 70 Z" fill="#EE4A23" />
-        <path d="M46 52 Q46 34 26 32 Q26 52 46 52 Z M46 84 Q46 68 26 66 Q26 84 46 84 Z" fill="#24766F" />
-        <circle cx="46" cy="12" r="6" fill="#F3B33D" />
+        <path d="M45 85Q39 57 47 23Q47 60 51 84Z M42 70Q13 71 8 43Q37 42 42 70Z M49 53Q49 21 83 21Q80 48 49 53Z" fill="#285E54" />
+        <path d="M42 43Q13 39 16 13Q42 17 42 43Z M52 77Q56 53 83 55Q77 78 52 77Z" fill="#FFF9ED" />
+        <circle cx="51" cy="15" r="8" fill="#B95438" />
       </>
     ),
   },
   trabalho: {
-    name: "Trabalho", question: "Que trabalho quero estar fazendo?", color: "#1F3F86", background: "#A8C3DC",
+    name: "Trabalho", question: "Que trabalho quero estar fazendo?", color: "#304D73", background: "#304D73", soft: "#A9C6E4",
     motif: (
       <>
-        <path d="M8 84 V66 H27 V50 H46 V34 H65 V18 H84 V84 Z" fill="#1F3F86" />
-        <path d="M27 84 V72 H46 V56 H65 V40 H84 V84 Z" fill="#EE4A23" />
-        <circle cx="24" cy="24" r="11" fill="#F6EFE2" />
+        <circle cx="24" cy="25" r="14" fill="#E9BE71" />
+        <path d="M8 81L9 62L28 61L27 46L46 45L47 30L65 31L66 13L84 11V81Z" fill="#FFF9ED" />
+        <path d="M29 81L28 68L48 67L47 52L65 51L66 37L84 35V81Z" fill="#B95438" />
+        <path d="M50 81V72L69 71V58L84 56V81Z" fill="#A9C6E4" />
       </>
     ),
   },
   estudos: {
-    name: "Estudos e leitura", question: "O que quero aprender?", color: "#C23A13", background: "#F6CDA9",
+    name: "Estudos e leitura", question: "O que quero aprender?", color: "#993F2B", background: "#FFF9ED",
     motif: (
       <>
-        <path d="M46 74 Q28 60 8 66 V28 Q28 22 46 36 Q64 22 84 28 V66 Q64 60 46 74 Z" fill="#2E5CB0" />
-        <path d="M46 66 Q32 54 16 57 V34 Q32 31 46 44 Q60 31 76 34 V57 Q60 54 46 66 Z" fill="#F6EFE2" />
-        <path d="M46 36 V74" stroke="#2E5CB0" strokeWidth="4" />
-        <circle cx="46" cy="18" r="7" fill="#EE4A23" />
+        <path d="M6 31Q29 27 46 36Q63 28 86 31L85 77Q64 72 46 82Q25 71 7 77Z" fill="#304D73" />
+        <path d="M12 19Q28 18 44 33L44 74Q31 62 13 63Z" fill="#A9C6E4" />
+        <path d="M80 19Q64 18 48 33L48 74Q61 62 79 63Z" fill="#B95438" />
+        <path d="M46 6L50 14L58 17L50 20L46 28L42 20L34 17L42 14Z" fill="#621F32" />
       </>
     ),
   },
   dinheiro: {
-    name: "Dinheiro", question: "Que tranquilidade quero ter?", color: "#2E6B45", background: "#F3B33D",
+    name: "Dinheiro", question: "Que tranquilidade quero ter?", color: "#285E54", background: "#E9BE71",
     motif: (
       <>
-        <circle cx="28" cy="28" r="17" fill="#2E6B45" /><circle cx="28" cy="28" r="7" fill="#F6EFE2" />
-        <circle cx="66" cy="64" r="17" fill="#2E6B45" /><circle cx="66" cy="64" r="7" fill="#F6EFE2" />
-        <path d="M66 14 L78 28 L66 42 L54 28 Z M28 50 L40 64 L28 78 L16 64 Z" fill="#EE4A23" />
+        <path d="M44 84Q9 73 8 31Q44 33 44 84Z M48 60Q47 13 84 8Q83 50 48 60Z" fill="#285E54" />
+        <path d="M39 76Q32 54 16 40Q24 63 39 76Z M53 51Q69 44 76 18Q58 32 53 51Z" fill="#FFF9ED" />
+        <circle cx="27" cy="17" r="9" fill="#B95438" /><circle cx="67" cy="72" r="11" fill="#621F32" />
       </>
     ),
   },
   afetos: {
-    name: "Família e afetos", question: "Com quem quero estar mais?", color: "#B5304C", background: "#D9D2EC",
+    name: "Família e afetos", question: "Com quem quero estar mais?", color: "#8D3046", background: "#E9B9C4",
     motif: (
       <>
-        <path d="M32 52 L10 30 A12 12 0 0 1 32 18 A12 12 0 0 1 54 30 Z" fill="#E4566E" />
-        <path d="M62 82 L42 62 A11 11 0 0 1 62 51 A11 11 0 0 1 82 62 Z" fill="#5A2A55" />
-        <circle cx="72" cy="22" r="6" fill="#F3B33D" /><circle cx="20" cy="72" r="6" fill="#F3B33D" />
+        <path d="M29 50C-12 20 14 -3 29 18C46 -3 69 23 29 50Z" fill="#621F32" />
+        <path d="M63 85C23 55 49 32 63 53C80 32 103 58 63 85Z" fill="#B95438" />
+        <path d="M72 9L76 18L85 22L76 26L72 35L68 26L59 22L68 18Z" fill="#FFF9ED" />
+        <circle cx="20" cy="72" r="8" fill="#FFF9ED" />
       </>
     ),
   },
   casa: {
-    name: "Casa", question: "Como quero que minha casa receba?", color: "#8A4B12", background: "#F6DFA6",
+    name: "Casa", question: "Como quero que minha casa receba?", color: "#993F2B", background: "#F3CFB6",
     motif: (
       <>
-        <path d="M18 44 H74 V82 H18 Z" fill="#F6EFE2" /><path d="M8 46 L46 14 L84 46 Z" fill="#EE4A23" />
-        <path d="M38 82 V64 A8 8 0 0 1 54 64 V82 Z" fill="#24766F" />
-        <circle cx="46" cy="34" r="5" fill="#F6DFA6" />
+        <path d="M17 38H75L74 82L18 81Z" fill="#FFF9ED" />
+        <path d="M6 45Q25 25 45 9Q66 24 86 44Q47 47 6 45Z" fill="#B95438" />
+        <path d="M35 82V64C35 47 57 48 57 64L58 82Z" fill="#304D73" />
+        <circle cx="46" cy="31" r="6" fill="#E9BE71" />
       </>
     ),
   },
   lazer: {
-    name: "Viagens e lazer", question: "Para onde quero ir?", color: "#2E5CB0", background: "#F1E8D6",
+    name: "Viagens e lazer", question: "Para onde quero ir?", color: "#304D73", background: "#A9C6E4",
     motif: (
       <>
-        <path d="M44 12 V56 H14 Z" fill="#EE4A23" /><path d="M50 24 V56 H74 Z" fill="#F3B33D" />
-        <path d="M10 60 H82 L70 76 H22 Z" fill="#2E5CB0" />
-        <path d="M4 84 Q15 76 26 84 T48 84 T70 84 T92 84" stroke="#2E9A92" strokeWidth="4" fill="none" />
+        <path d="M44 7Q28 24 12 49L44 50Z" fill="#B95438" />
+        <path d="M50 20Q64 28 78 50L49 49Z" fill="#FFF9ED" />
+        <path d="M7 55Q43 58 85 55Q79 68 67 72H25Q13 68 7 55Z" fill="#304D73" />
+        <path d="M6 80Q20 71 35 78T62 78Q75 72 86 79Q76 77 68 82Q52 90 34 83Q19 78 6 84Z" fill="#285E54" />
       </>
     ),
   },
   interior: {
-    name: "Vida interior", question: "O que me traz paz?", color: "#5A2A55", background: "#E9B9C4",
+    name: "Vida interior", question: "O que me traz paz?", color: "#621F32", background: "#E9B9C4",
     motif: (
       <>
-        <path d="M54 14 A32 32 0 1 0 78 62 A26 26 0 1 1 54 14 Z" fill="#5A2A55" />
-        <path d="M70 18 L74 28 L84 32 L74 36 L70 46 L66 36 L56 32 L66 28 Z" fill="#F6EFE2" />
-        <circle cx="52" cy="50" r="4" fill="#EE4A23" />
+        <path d="M56 12A35 35 0 1 0 82 64A29 29 0 0 1 56 12Z" fill="#621F32" />
+        <path d="M73 17L77 28L88 32L77 36L73 47L69 36L58 32L69 28Z" fill="#FFF9ED" />
+        <circle cx="54" cy="51" r="4.5" fill="#B95438" />
       </>
     ),
   },
 };
 
 /** Todas as estampas que uma área pode vestir: as das áreas sugeridas e mais quatro. */
-export const PATTERNS: Record<string, Pick<Area, "name" | "color" | "background" | "motif">> = {
+export const PATTERNS: Record<string, Omit<Area, "question">> = {
   ...AREAS,
   sol: {
-    name: "Sol", color: "#94470B", background: "#F9D98A",
+    name: "Sol", color: "#993F2B", background: "#FFF9ED",
     motif: (
       <>
-        <path d="M46 6 L56 28 L80 22 L68 44 L86 60 L62 62 L58 86 L44 68 L22 80 L28 56 L6 46 L28 36 L22 14 L42 26 Z" fill="#EE4A23" />
-        <circle cx="46" cy="46" r="15" fill="#F6EFE2" /><circle cx="46" cy="46" r="6" fill="#5A2A55" />
+        {Array.from({ length: 12 }, (_, i) => (
+          <path key={i} transform={`rotate(${30 * i} 46 46)`} d="M40 26C46 17 39 13 48 4C45 15 53 16 51 26Z" fill="#B95438" />
+        ))}
+        <circle cx="46" cy="46" r="17" fill="#E9BE71" />
+        <circle cx="46" cy="46" r="8" fill="#621F32" />
       </>
     ),
   },
   passaro: {
-    name: "Pássaro", color: "#17697A", background: "#F1E8D6",
+    name: "Pássaro", color: "#304D73", background: "#E9BE71",
     motif: (
       <>
-        <path d="M14 34 A26 26 0 0 1 66 34 L84 30 L68 46 A28 28 0 0 1 40 72 L8 80 L24 60 A26 26 0 0 1 14 34 Z" fill="#17697A" />
-        <path d="M28 40 H58 A18 18 0 0 1 28 58 Z" fill="#F3B33D" /><circle cx="52" cy="26" r="5" fill="#F6EFE2" />
+        <path d="M70 25L87 28L70 37Z" fill="#B95438" />
+        <path d="M6 81L24 56Q38 51 40 31C42 5 73 5 73 31Q72 69 36 69Z" fill="#304D73" />
+        <path d="M54 54Q17 65 8 20Q38 22 54 54Z" fill="#FFF9ED" />
+        <circle cx="60" cy="25" r="4" fill="#FFF9ED" />
       </>
     ),
   },
   flor: {
-    name: "Flor", color: "#A02C6B", background: "#CFE6D8",
+    name: "Flor", color: "#621F32", background: "#621F32", soft: "#E9B9C4",
     motif: (
       <>
-        <circle cx="46" cy="22" r="16" fill="#E4566E" /><circle cx="46" cy="70" r="16" fill="#E4566E" />
-        <circle cx="22" cy="46" r="16" fill="#A02C6B" /><circle cx="70" cy="46" r="16" fill="#A02C6B" />
-        <circle cx="46" cy="46" r="11" fill="#F3B33D" />
+        {Array.from({ length: 6 }, (_, i) => (
+          <path key={i} transform={`rotate(${60 * i} 46 46)`} d="M46 40C25 22 36 4 48 6C62 9 60 23 46 40Z" fill={i % 2 ? "#E9B9C4" : "#A9C6E4"} />
+        ))}
+        <circle cx="46" cy="46" r="9" fill="#E9BE71" />
       </>
     ),
   },
   onda: {
-    name: "Onda", color: "#1E4F4B", background: "#BFDDE0",
+    name: "Onda", color: "#285E54", background: "#B9D4C7",
     motif: (
       <>
-        <path d="M0 30 Q23 6 46 30 T92 30 V46 Q69 22 46 46 T0 46 Z" fill="#2E9A92" />
-        <path d="M0 66 Q23 42 46 66 T92 66 V82 Q69 58 46 82 T0 82 Z" fill="#1E4F4B" />
-        <circle cx="70" cy="14" r="7" fill="#EE4A23" />
+        <circle cx="67" cy="19" r="11" fill="#B95438" />
+        <path d="M7 43C31 42 23 8 51 15C41 21 42 46 63 40Q74 35 86 40C67 60 45 53 34 42Q20 54 7 43Z" fill="#304D73" />
+        <path d="M7 58Q24 46 43 56T85 50Q73 76 46 65T7 67Z" fill="#FFF9ED" />
+        <path d="M7 75Q24 63 43 73T85 67Q73 93 46 82T7 84Z" fill="#285E54" />
       </>
     ),
   },
@@ -135,14 +145,14 @@ export const PATTERNS: Record<string, Pick<Area, "name" | "color" | "background"
 const patternFor = (id: string) => PATTERNS[Object.hasOwn(PATTERNS, id) ? id : "saude"];
 
 export const areaColors = (pattern: string) => {
-  const { color, background } = patternFor(pattern);
-  return { "--accent": color, "--brand": color, "--accent-soft": background } as CSSProperties;
+  const { color, background, soft } = patternFor(pattern);
+  return { "--accent": color, "--brand": color, "--accent-soft": soft ?? background } as CSSProperties;
 };
 
 /** Um azulejo só. */
 export const Tile = memo(function Tile({ pattern }: { pattern: string }) {
   return (
-    <svg className="tile" viewBox="0 0 92 92" aria-hidden="true">
+    <svg className="tile" viewBox="0 0 92 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width="92" height="92" fill={patternFor(pattern).background} />
       {patternFor(pattern).motif}
     </svg>
@@ -163,7 +173,13 @@ export function Pattern({ pattern }: { pattern: string }) {
   );
 }
 
-const COVER = ["interior", "estudos", "saude", "casa", "afetos", "trabalho", "lazer", "dinheiro", "interior", "saude", "casa", "estudos"];
+// A mesma cor de fundo não se repete nas peças vizinhas, nem nas diagonais.
+const COVER = [
+  "interior", "saude", "sol",
+  "trabalho", "dinheiro", "onda",
+  "estudos", "afetos", "casa",
+  "passaro", "flor", "lazer",
+];
 
 /** Capa 620×860 com 12 azulejos, um por mês, na mesma grade dos cadernos literários. */
 export function YearlyCover({ year }: { year: string }) {

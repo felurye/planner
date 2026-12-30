@@ -4,7 +4,8 @@ import Link from "next/link";
 import { Cover, ReadingsCover } from "@/components/cover";
 import { Logo } from "@/components/logo";
 import { StartButton } from "@/components/start";
-import { Tile, YearlyCover, PATTERNS, areaColors } from "@/planners/anual/areas";
+import { ProgressBar } from "@/components/yearly";
+import { Tile, YearlyCover, areaColors } from "@/planners/anual/areas";
 import { MONTHS } from "@/planners/anual/plan";
 import "./(app)/anual/anual.css";
 import "./home.css";
@@ -24,6 +25,12 @@ export const metadata: Metadata = {
 // Exemplo ilustrativo da seção de acompanhamento, com quanto cada mês está cheio.
 const SAMPLE_MONTHS = [80, 100, 60, 90, 45, 100, 75, 30];
 
+// Os fundos se alternam tanto na faixa inteira quanto nas duas linhas do celular.
+const FRIEZE = [
+  "interior", "saude", "sol", "trabalho", "dinheiro", "onda",
+  "flor", "passaro", "casa", "afetos", "estudos", "lazer",
+];
+
 export default function Home() {
   return (
     <div className="home">
@@ -37,8 +44,7 @@ export default function Home() {
             <p className="category">Planner pessoal ilustrado</p>
             <h1>Monte o seu ano, azulejo por azulejo</h1>
             <p>Escolha as áreas da sua vida e vista cada uma com uma estampa e as suas fotos. As cenas viram metas, e os passos que você marca na semana enchem o azulejo do mês.</p>
-            <StartButton className="button solid" />
-            <p className="requirement">Sem cadastro. Funciona no Chrome e no Edge do computador e no Chrome do Android.</p>
+            <StartButton className="button solid" showRequirements />
           </div>
           <div className="covers" aria-hidden="true">
             <Cover notebook="latino" />
@@ -47,14 +53,14 @@ export default function Home() {
           </div>
         </section>
         <div className="frieze" aria-hidden="true">
-          {Object.keys(PATTERNS).map((e) => <Tile key={e} pattern={e} />)}
+          {FRIEZE.map((pattern) => <Tile key={pattern} pattern={pattern} />)}
         </div>
 
         <section className="band">
           <div>
-            <h2>Um board com as áreas que você escolher</h2>
+            <h2>Um painel de fotos com as áreas que você escolher</h2>
             <p>Saúde, casa, dinheiro, ou uma área que só existe na sua vida. Dê o nome, escolha a estampa e encha de fotos.</p>
-            <p>Abra uma área por vez para cuidar dela, ou veja o board inteiro montado. As fotos ficam na pasta que você escolher.</p>
+            <p>No Vision board, você pode abrir uma área por vez ou ver o painel inteiro. As fotos ficam na pasta que você escolher.</p>
           </div>
           <div className="demo-board" aria-hidden="true">
             <Piece pattern="lazer" name="Viagens" />
@@ -85,11 +91,12 @@ export default function Home() {
         <section className="band">
           <div>
             <h2>O ano se preenche mês a mês</h2>
-            <p>O que você marca na semana enche o azulejo do mês. Uma linha mostra o ritmo esperado até hoje, e a semana em curso não conta como atraso.</p>
+            <p>O que você marca na semana enche o azulejo do mês. Na barra, o traço mostra o ritmo esperado até hoje. A semana em curso não conta como atraso.</p>
           </div>
-          <div className="demo-months" style={areaColors("saude")} role="img" aria-label="Exemplo de panorama: doze azulejos, um por mês, preenchidos de janeiro a agosto">
+          <div className="demo-months" style={areaColors("saude")}>
+            <ProgressBar done={0.48} expected={0.60} label="Exemplo em agosto. O traço marca o ritmo esperado de 60% da meta anual." />
             {MONTHS.map((m, i) => (
-              <div key={m}>
+              <div key={m} role="img" aria-label={`${m}: ${SAMPLE_MONTHS[i] ?? 0}%`}>
                 <span className="month"><span style={{ height: `${SAMPLE_MONTHS[i] ?? 0}%` }} /></span>
                 <small>{m.slice(0, 3)}</small>
               </div>
@@ -108,7 +115,7 @@ export default function Home() {
             <strong><Folder size={26} aria-hidden="true" /> Meu planner</strong>
             <ul>
               <li><FileText size={22} aria-hidden="true" /> planner.json <span>metas, notas e semanas</span></li>
-              <li><Images size={22} aria-hidden="true" /> fotos <span>as imagens do board e as capas</span></li>
+              <li><Images size={22} aria-hidden="true" /> fotos <span>as imagens do painel e as capas</span></li>
             </ul>
           </div>
         </section>

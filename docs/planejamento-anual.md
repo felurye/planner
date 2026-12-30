@@ -43,19 +43,19 @@ Em `planner.json`, planner `anual`, uma chave por campo: `<ano>.areas` (vazia = 
 Estilos em `src/app/(app)/anual/anual.css`; áreas e estampas em `src/planners/anual/areas.tsx`. A página inicial e o painel (`src/components/dashboard.tsx`) usam os mesmos tokens, em `src/app/home.css`.
 
 - **Herdado dos cadernos literários:** spread de duas páginas, capa 620×860 em grade de azulejos 3×4, página de estampa com placa de título, papel quadriculado, linhas e caixas de marcar.
-- **Próprio:** tinta ameixa `#5A2A55`, abas de índice coloridas e azulejos que se preenchem conforme o mês avança.
-- **Tipos:** Source Serif 4 (títulos e texto), Outfit (rótulos e números).
-- **Tokens:** `--ink`, `--paper`, `--rule`, `--brand`, `--accent` (cor forte da área, com texto branco) e `--accent-soft` (fundo da estampa).
+- **Próprio:** tinta bordô `#621F32`, abas de índice coloridas e azulejos que se preenchem conforme o mês avança.
+- **Tipos:** Shrikhand (títulos), Outfit (textos, rótulos e números) e Source Serif 4 (citações e trechos literários).
+- **Tokens:** `--ink`, `--paper`, `--rule`, `--brand`, `--accent` (cor forte da área, com texto branco) e `--accent-soft` (fundo claro da interface, que pode diferir da estampa).
 
 | Área | `--accent` | `--accent-soft` | Motivo |
 |---|---|---|---|
-| Saúde e corpo | `#24766F` | `#CFE6D8` | ramo |
-| Trabalho | `#1F3F86` | `#A8C3DC` | degraus |
-| Estudos e leitura | `#C23A13` | `#F6CDA9` | livro |
-| Dinheiro | `#2E6B45` | `#F3B33D` | sementes |
-| Família e afetos | `#B5304C` | `#D9D2EC` | corações |
-| Casa | `#8A4B12` | `#F6DFA6` | casa |
-| Viagens e lazer | `#2E5CB0` | `#F1E8D6` | barco |
-| Vida interior | `#5A2A55` | `#E9B9C4` | lua |
+| Saúde e corpo | `#285E54` | `#A9C6E4` | ramo |
+| Trabalho | `#304D73` | `#A9C6E4` | degraus |
+| Estudos e leitura | `#993F2B` | `#FFF9ED` | livro |
+| Dinheiro | `#285E54` | `#E9BE71` | sementes |
+| Família e afetos | `#8D3046` | `#E9B9C4` | corações |
+| Casa | `#993F2B` | `#F3CFB6` | casa |
+| Viagens e lazer | `#304D73` | `#A9C6E4` | barco |
+| Vida interior | `#621F32` | `#E9B9C4` | lua |
 
 Quatro estampas extras para áreas próprias: sol, pássaro, flor e onda.

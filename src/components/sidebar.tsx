@@ -11,10 +11,10 @@ import { Logo } from "./logo";
 import { useSession, useValues } from "./vault";
 
 const READING = [
-  { href: "/literario/leituras", name: READINGS_NAME, spine: "#E9B9C4" },
-  { href: "/literario/latino", name: "Latino-Americana", spine: "#EE4A23" },
-  { href: "/literario/leste", name: "Leste Asiático", spine: "#2E9A92" },
-  { href: "/literario/curadoria", name: "Curadoria de Cabeceira", spine: "#E4566E" },
+  { href: "/literario/leituras", name: READINGS_NAME, spine: "#E8B9BD" },
+  { href: "/literario/latino", name: "Latino-Americana", spine: "#B95438" },
+  { href: "/literario/leste", name: "Leste Asiático", spine: "#55998B" },
+  { href: "/literario/curadoria", name: "Curadoria de Cabeceira", spine: "#CA6476" },
 ];
 
 /**
@@ -47,7 +47,7 @@ export function Sidebar() {
         <Link className="brand" href="/painel" onClick={() => menu.current?.hidePopover()}><Logo onDark /></Link>
         <ul>{item("/painel", "Meus planners")}</ul>
         <h2>Planner anual</h2>
-        <ul>{years.map((year) => item(`/anual/${year}`, yearlyName(year), "#F3B33D"))}</ul>
+        <ul>{years.map((year) => item(`/anual/${year}`, yearlyName(year), "#D49A46"))}</ul>
         <h2>Planner literário</h2>
         <ul>{READING.map((l) => item(l.href, l.name, l.spine))}</ul>
         <h2 className="footer"><Folder size={18} role="img" aria-label="Pasta:" /> {vault.folder.name}</h2>

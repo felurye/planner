@@ -7,10 +7,10 @@ import { useState } from "react";
 import { useStore } from "./store";
 
 const TABS = [
-  { path: "", name: "Abertura", color: "#5A2A55" },
-  { path: "/visao", name: "Vision board", color: "#C23A13" },
-  { path: "/metas", name: "Metas", color: "#24766F" },
-  { path: "/semana", name: "Semana", color: "#2E5CB0" },
+  { path: "", name: "Abertura", color: "#621F32" },
+  { path: "/visao", name: "Vision board", color: "#A23F29" },
+  { path: "/metas", name: "Metas", color: "#28675E" },
+  { path: "/semana", name: "Semana", color: "#304D73" },
   { path: "/panorama", name: "Panorama", color: "#8A4B12" },
 ];
 
@@ -52,7 +52,7 @@ export async function shrink(file: Blob) {
   canvas.width = Math.max(1, Math.round(bitmap.width * scale));
   canvas.height = Math.max(1, Math.round(bitmap.height * scale));
   const ctx = canvas.getContext("2d")!;
-  ctx.fillStyle = "#FBF6EC"; // JPEG não tem transparência
+  ctx.fillStyle = "#FFF9ED"; // JPEG não tem transparência
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   return new Promise<Blob>((ok, error) => canvas.toBlob((b) => (b ? ok(b) : error(new Error())), "image/jpeg", 0.8));

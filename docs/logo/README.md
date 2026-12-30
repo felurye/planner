@@ -1,6 +1,6 @@
 # Logo do Planner
 
-Um P de azulejos, com um lugar ainda vago na parede: o ano que você ainda vai montar.
+Cinco azulejos formam o P. O sexto lugar fica vazio para o ano que você ainda vai montar. A curva que atravessa quatro peças dá origem à abertura da letra. Preserve as juntas e o espaço livre no canto inferior direito.
 
 ![Prancha da logo](prancha.png)
 
@@ -16,31 +16,33 @@ Um P de azulejos, com um lugar ainda vago na parede: o ano que você ainda vai m
 | Uma cor só (carimbo, bordado, impressão) | `*-black.svg`, `*-plum.svg`, `*-white.svg` |
 | Ícone de aplicativo | `app-icon*.svg` |
 
-Os SVG são os originais; `png/` tem versões prontas para onde SVG não entra. O nome já está em curvas: não precisa da fonte.
+Os SVG são os originais. A pasta `png/` tem versões prontas para onde SVG não entra. A versão monocromática bordô mantém o sufixo histórico `-plum` para preservar os caminhos existentes.
+
+Use `app-icon.svg` quando a peça precisar de cantos arredondados. Escolha `app-icon-square.svg` para plataformas que já recortam o ícone e `app-icon-maskable.svg` para máscaras adaptativas.
 
 No site, a logo é o componente `src/components/logo.tsx`, com os mesmos desenhos. Os ícones ficam em `src/app/` (`icon.svg`, `favicon.ico`, `apple-icon.png`).
 
 ## Espaço e tamanho
 
 - Deixe em volta da logo um espaço livre do tamanho de um azulejo dela.
-- Mínimo na tela: horizontal com 28 px de altura, símbolo com 33 px. Abaixo disso, use `small-*`, que vai até 16 px.
+- Mínimo na tela de 28 px de altura para a assinatura horizontal e de 33 px para o símbolo. De 16 a 32 px, use `small-*`, que alarga as juntas e a abertura do P para a grade de pixels.
 - Mínimo impresso: horizontal com 25 mm de largura, símbolo com 8 mm de altura.
 
 ## Cores
 
-| Cor | Fundo claro | Fundo escuro | RGB (claro) | CMYK aproximado |
+| Peça | Cor sobre marfim | RGB | Cor sobre bordô | RGB |
 |---|---|---|---|---|
-| Ameixa / creme | `#5A2A55` | `#F6EFE2` | 90, 42, 85 | 0, 53, 6, 65 |
-| Azul | `#2E5CB0` | `#A8C3DC` | 46, 92, 176 | 74, 48, 0, 31 |
-| Laranja | `#EE4A23` | `#EE4A23` | 238, 74, 35 | 0, 69, 85, 7 |
-| Verde | `#24766F` | `#2E9A92` | 36, 118, 111 | 69, 0, 6, 54 |
-| Amarelo | `#F3B33D` | `#F3B33D` | 243, 179, 61 | 0, 26, 75, 5 |
+| Superior esquerda | Azul tinta `#304D73` | 48, 77, 115 | Porcelana `#A9C6E4` | 169, 198, 228 |
+| Superior direita | Terracota `#B95438` | 185, 84, 56 | Goiaba `#E88F70` | 232, 143, 112 |
+| Central esquerda | Porcelana `#A9C6E4` | 169, 198, 228 | Azul médio `#729BC5` | 114, 155, 197 |
+| Central direita | Ocre `#D49A46` | 212, 154, 70 | Ocre `#D49A46` | 212, 154, 70 |
+| Base e nome | Bordô `#621F32` | 98, 31, 50 | Marfim `#FFF9ED` | 255, 249, 237 |
 
-Fundos aprovados: branco, papel `#FBF6EC`, ameixa escura `#3E2440` e preto. Sobre outras cores, use uma versão de uma cor só. O CMYK foi calculado, sem prova de impressão: confira com a gráfica.
+Use a assinatura colorida sobre marfim ou branco e a versão clara sobre bordô ou preto. Em azul porcelana, use a monocromática bordô. Em azul tinta, aplique a branca. Na capa estampada, reserve uma placa lisa com a margem de proteção. Para impressão, confirme o perfil de cor e faça uma prova no papel escolhido.
 
 ## Tipografia
 
-O nome é Josefin Slab 700. Ele já está em curvas nos arquivos, e o site não carrega essa fonte. Nos textos do site, títulos e corpo em Source Serif 4 e botões em Outfit. Todas têm licença OFL, que permite uso em logo.
+O nome é Josefin Slab 700. Ele já está em curvas nos arquivos, e o site não carrega essa fonte. O site usa Shrikhand nos títulos, Outfit nos textos e controles e Source Serif 4 nas citações e nos trechos literários. Todas têm licença OFL, que permite uso em logo.
 
 ## Evite
 
@@ -48,4 +50,4 @@ O nome é Josefin Slab 700. Ele já está em curvas nos arquivos, e o site não 
 - Preencher o lugar vago.
 - Esticar, girar, pôr sombra, contorno ou degradê.
 - Digitar o nome em vez de usar o arquivo.
-- Usar a versão colorida sobre foto: prefira a branca ou a preta em uma área calma.
+- Usar a versão colorida sobre foto. Prefira a branca ou a preta em uma área calma.
