@@ -1,6 +1,6 @@
 import content from "./content.json" with { type: "json" };
 
-type Quote = { text: string; author: string };
+export type Quote = { text: string; author: string };
 /** O que identifica um livro em qualquer lista. */
 type BookInfo = {
   title: string;
@@ -12,20 +12,16 @@ type BookInfo = {
   /** A primeira publicação; texto, porque há "c. 170-180" e "séc. XVII". */
   year?: string;
 };
-type Theme = {
+type ThemeInfo = {
   id: string;
   title: string;
   intro: string;
   books: (BookInfo & { country: string; note?: string; /** O id do mesmo livro em outro caderno: a marcação é uma só. */ sameAs?: string })[];
   quote?: Quote | null;
-  // A capa do tema: estampa com placa no latino, cor com ícone nos outros.
-  patternSvg?: string;
-  titleBg?: string;
-  panel?: string;
-  iconSvg?: string;
-  color?: string;
 };
-type Planner = {
+/** Todo tema tem um dos dois layouts de capa, em components/notebook.tsx: ícone sobre cor lisa ou estampa com placa. */
+export type Theme = ThemeInfo & ({ iconSvg: string; color: string } | { patternSvg: string; titleBg: string; panel: string });
+export type Planner = {
   name: string;
   intro: string;
   themes: Theme[];
@@ -34,7 +30,7 @@ type Planner = {
   glossary?: { lang: string; chars: string; romanization: string; meaning: string }[];
 };
 
-/** Os cadernos têm a mesma estrutura; só as capas, as cores e os tipos mudam. */
+/** Os cadernos têm a mesma estrutura; só as capas e as cores mudam. */
 export const latino: Planner = content.latino;
 export const leste: Planner = content.leste;
 const curadoria: Planner = content.curadoria;
@@ -45,7 +41,7 @@ export const isNotebook = (id: string): id is NotebookId => Object.hasOwn(notebo
 // Marcação estática vinda do canvas de design (não é entrada de usuário).
 export const covers = { latino: content.latinoCover, leste: content.lesteCover, curadoria: content.curadoriaCover };
 
-export const slug = (s: string) =>
+const slug = (s: string) =>
   s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
 
 /** Cada parte do nome com inicial maiúscula; "de", "da", "e" ficam minúsculos, e "(org.)" como está. */

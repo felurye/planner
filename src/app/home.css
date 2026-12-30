@@ -64,6 +64,8 @@
 .home-footer { padding: 24px; text-align: center; font-size: 16px; }
 
 /* Painel */
+/* O painel fica sobre o mesmo linho das páginas dos planners. */
+.content > .home { background: none; }
 .dashboard { max-width: 1240px; margin: 0 auto; padding: 24px 24px 72px; }
 .dashboard h1 { font-size: 46px; }
 .this-week { display: grid; grid-template-columns: minmax(0, 1fr) minmax(160px, 320px) auto; align-items: center; gap: 16px 32px; padding: 22px 28px; background: #fff; border: 1.5px solid var(--rule); }

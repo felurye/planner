@@ -1,8 +1,7 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cover } from "@/components/cover";
-import { ReadCount } from "@/components/read-count";
-import { notebooks, isNotebook, readKeys } from "@/planners/literario";
+import { Glossary, Quote, ThemeList } from "@/components/notebook";
+import { notebooks, isNotebook } from "@/planners/literario";
 
 export function generateStaticParams() {
   return Object.keys(notebooks).map((notebook) => ({ notebook }));
@@ -19,52 +18,21 @@ export default async function Contents({ params }: PageProps<"/literario/[notebo
   const c = notebooks[notebook];
 
   return (
-    <main className={notebook}>
+    <main className={`reading ${notebook}`}>
       <div className="spread">
         <section className="page page-center">
           <Cover notebook={notebook} />
         </section>
         <section className="page contents">
-          <h1>Sumário</h1>
-          <p>{c.intro}</p>
+          <h1>{c.name}</h1>
+          <p className="description">{c.intro}</p>
           <h2>Temas</h2>
-          <ol className="toc">
-            {c.themes.map((t, i) => (
-              <li key={t.id}>
-                <span className="num">{i + 1}</span>
-                <Link href={`/literario/${notebook}/${t.id}`}>{t.title}</Link>
-                <ReadCount keys={readKeys(notebook, t)} />
-              </li>
-            ))}
-          </ol>
-          {c.quote && (
-            <figure>
-              <blockquote>“{c.quote.text}”</blockquote>
-              <figcaption>{c.quote.author}</figcaption>
-            </figure>
-          )}
+          <ThemeList notebook={notebook} themes={c.themes} />
+          {c.quote && <Quote quote={c.quote} />}
           {c.credit && <p className="credit">{c.credit}</p>}
         </section>
       </div>
-      {c.glossary && (
-        <div className="spread">
-          <section className="page glossary">
-            <h2>Glossário da capa</h2>
-            <p>Os caracteres que aparecem na capa, e o que significam.</p>
-            <ul>
-              {c.glossary.map((g) => (
-                <li key={g.chars}>
-                  <span lang={g.lang} className={`glyph glyph-${g.lang}`}>{g.chars}</span>
-                  <div>
-                    <p className="rom">{g.romanization}</p>
-                    <p>{g.meaning}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </div>
-      )}
+      {c.glossary && <div className="spread"><Glossary items={c.glossary} /></div>}
     </main>
   );
 }

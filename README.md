@@ -81,6 +81,7 @@ Next.js com exportação estática, React e TypeScript, sem servidor.
 | `src/planners/anual/` | Regras do planner anual |
 | `src/planners/literario/content.json` | Temas, livros e glossário |
 | `src/planners/literario/index.ts` | Cadernos de indicações e regras de "Minhas leituras" |
+| `src/components/notebook.tsx` | Partes das páginas dos cadernos de indicações e os dois layouts de tema |
 | `src/app/(app)/` | Páginas dos planners |
 
 **Para criar outro tipo de planner:**
