@@ -13,6 +13,13 @@ for (const [id, c] of Object.entries(notebooks)) for (const t of c.themes) {
 const allBooks = Object.values(notebooks).flatMap((c) => c.themes.flatMap((t) => t.books));
 for (const b of allBooks) assert.ok(b.title && b.author && b.country, `faltam dados em ${b.title}`);
 assert.deepEqual(allBooks.filter((b) => !b.year).map((b) => b.title), ["Poemas escolhidos", "Antologia", "Poemas"]);
+// O ícone precisa se destacar da capa: nem a mesma cor, nem um tom vizinho dela.
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+for (const t of Object.values(notebooks).flatMap((c) => c.themes)) {
+  const background = rgb(/<rect[^>]*fill="(#\w{6})"/.exec(t.iconSvg)[1]);
+  assert.ok(Math.hypot(...rgb(t.color).map((v, i) => v - background[i])) > 80, `${t.id}: o fundo do ícone some na capa`);
+}
+
 assert.equal(placeAndYear(notebooks.curadoria.themes[0].books[0]), "Acre, Brasil · 1976");
 assert.equal(placeAndYear({ title: "Meu livro", author: "" }), "", "livro da pessoa não tem país nem ano");
 

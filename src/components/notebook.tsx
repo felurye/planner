@@ -50,54 +50,22 @@ export function Glossary({ items }: { items: NonNullable<Planner["glossary"]> })
   );
 }
 
-type ThemeProps = { notebook: NotebookId; theme: Theme; position: string };
-
-/** Cor lisa com o ícone acima do título; livros e notas na mesma folha pontilhada. */
-function IconTheme({ notebook, theme, position }: ThemeProps & { theme: Extract<Theme, { iconSvg: string }> }) {
+/** O caderno aberto em um tema: a capa em cor lisa com o ícone, e os livros e as notas na folha pontilhada. */
+export function ThemeSpread({ notebook, theme, position }: { notebook: NotebookId; theme: Theme; position: string }) {
   return (
-    <div className="spread theme-icon" style={{ "--cover": theme.color } as React.CSSProperties}>
+    <div className="spread">
       <Page side="left">
-        <section className="page theme-cover">
+        <section className="page theme-cover" style={{ backgroundColor: theme.color }}>
           <div className="theme-heading">
             <Svg markup={theme.iconSvg} className="icon" />
-            <ThemeHeading theme={theme} position={position} />
+            <p className="kicker">{position}</p>
+            <h1>{theme.title}</h1>
+            <p className="description">{theme.intro}</p>
           </div>
         </section>
       </Page>
       <ThemeBooks notebook={notebook} theme={theme} />
     </div>
-  );
-}
-
-/** Estampa com o título em uma placa; livros em um painel de cor e notas na folha pontilhada. */
-function PatternTheme({ notebook, theme, position }: ThemeProps & { theme: Extract<Theme, { patternSvg: string }> }) {
-  return (
-    <div className="spread theme-pattern" style={{ "--cover": theme.titleBg, "--panel": theme.panel } as React.CSSProperties}>
-      <Page side="left">
-        <section className="page theme-cover">
-          <Svg markup={theme.patternSvg} className="pattern" />
-          <div className="theme-heading">
-            <ThemeHeading theme={theme} position={position} />
-          </div>
-        </section>
-      </Page>
-      <ThemeBooks notebook={notebook} theme={theme} />
-    </div>
-  );
-}
-
-/** O caderno aberto em um tema, no layout da capa que ele tem. */
-export function ThemeSpread({ theme, ...props }: ThemeProps) {
-  return "patternSvg" in theme ? <PatternTheme theme={theme} {...props} /> : <IconTheme theme={theme} {...props} />;
-}
-
-function ThemeHeading({ theme, position }: { theme: Theme; position: string }) {
-  return (
-    <>
-      <p className="kicker">{position}</p>
-      <h1>{theme.title}</h1>
-      <p className="description">{theme.intro}</p>
-    </>
   );
 }
 

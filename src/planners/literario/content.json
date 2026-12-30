@@ -7,6 +7,8 @@
     "id": "realismo-maravilhoso",
     "title": "Realismo Maravilhoso",
     "intro": "Quando o extraordinário entra pela porta da cozinha e ninguém se espanta. Autoras e autores que fizeram do insólito uma forma de contar a história do continente.",
+    "color": "#A2402B",
+    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#F0BE9D\"/><path fill=\"#B95438\" d=\"M7 48C13 32 31 19 56 32L67 41Q76 31 91 25L87 46L92 66Q77 64 67 52Q39 84 7 48Z\"/><path fill=\"#304D73\" d=\"M29 28Q44 9 56 20L52 31ZM33 66Q48 85 56 63Z\"/><circle fill=\"#FFF9ED\" cx=\"24\" cy=\"44\" r=\"6\"/><circle fill=\"#304D73\" cx=\"25\" cy=\"44\" r=\"3\"/><circle fill=\"#304D73\" cx=\"12\" cy=\"23\" r=\"4\"/><circle fill=\"#3A6696\" cx=\"21\" cy=\"13\" r=\"2.5\"/></svg>",
     "books": [
      {
       "title": "O jogo da amarelinha",
@@ -54,15 +56,14 @@
     "quote": {
      "text": "A realidade é que é mágica. Não invento nada.",
      "author": "Gabriel García Márquez"
-    },
-    "patternSvg": "<svg aria-hidden=\"true\" preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 620 860\" style=\"position: absolute; inset: 0\"><defs><pattern id=\"p-realismo\" width=\"100\" height=\"100\" patternUnits=\"userSpaceOnUse\"><path fill=\"#B95438\" d=\"M7 48C13 32 31 19 56 32L67 41Q76 31 91 25L87 46L92 66Q77 64 67 52Q39 84 7 48Z\"/><path fill=\"#304D73\" d=\"M29 28Q44 9 56 20L52 31ZM33 66Q48 85 56 63Z\"/><circle fill=\"#FFF9ED\" cx=\"24\" cy=\"44\" r=\"6\"/><circle fill=\"#304D73\" cx=\"25\" cy=\"44\" r=\"3\"/><circle fill=\"#304D73\" cx=\"12\" cy=\"23\" r=\"4\"/><circle fill=\"#3A6696\" cx=\"21\" cy=\"13\" r=\"2.5\"/></pattern></defs><rect width=\"620\" height=\"860\" fill=\"#F0BE9D\"/><rect width=\"620\" height=\"860\" fill=\"url(#p-realismo)\"/></svg>",
-    "panel": "#A2402B",
-    "titleBg": "#304D73"
+    }
    },
    {
     "id": "america-platina",
     "title": "América Platina",
     "intro": "Argentina, Uruguai e Paraguai: do Rio da Prata ao Chaco, bibliotecas imaginárias, memória das ditaduras, humor ácido e muita invenção formal.",
+    "color": "#304D73",
+    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#A2402B\"/><path fill=\"#FFF9ED\" d=\"M48 65Q12 61 9 21Q42 28 48 65M53 65Q57 28 91 20Q84 57 53 65\"/><path fill=\"#E8AF52\" d=\"M50 63Q24 32 49 8Q75 31 50 63\"/><circle fill=\"#F0BE9D\" cx=\"50\" cy=\"75\" r=\"8\"/></svg>",
     "books": [
      {
       "title": "A cidade ausente",
@@ -116,15 +117,14 @@
     "quote": {
      "text": "Sempre imaginei o paraíso como uma espécie de biblioteca.",
      "author": "Jorge Luis Borges"
-    },
-    "patternSvg": "<svg aria-hidden=\"true\" preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 620 860\" style=\"position: absolute; inset: 0\"><defs><pattern id=\"p-platina\" width=\"100\" height=\"100\" patternUnits=\"userSpaceOnUse\"><path fill=\"#FFF9ED\" d=\"M48 65Q12 61 9 21Q42 28 48 65M53 65Q57 28 91 20Q84 57 53 65\"/><path fill=\"#E8AF52\" d=\"M50 63Q24 32 49 8Q75 31 50 63\"/><circle fill=\"#F0BE9D\" cx=\"50\" cy=\"75\" r=\"8\"/></pattern></defs><rect width=\"620\" height=\"860\" fill=\"#A2402B\"/><rect width=\"620\" height=\"860\" fill=\"url(#p-platina)\"/></svg>",
-    "panel": "#304D73",
-    "titleBg": "#A2402B"
+    }
    },
    {
     "id": "literatura-dos-povos-originarios",
     "title": "Literatura dos Povos Originários",
     "intro": "Vozes indígenas de norte a sul do continente: mitos de fundação, oralidade transformada em escrita e literatura como gesto de resistência.",
+    "color": "#A2402B",
+    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#304D73\"/><path fill=\"#F0BE9D\" d=\"M39 6H61V17H72V28H83V39H94V61H83V72H72V83H61V94H39V83H28V72H17V61H6V39H17V28H28V17H39Z\"/><path fill=\"#FFF9ED\" d=\"M50 19L81 50L50 81L19 50Z\"/><path fill=\"#B95438\" d=\"M50 29Q54 46 71 50Q54 54 50 71Q46 54 29 50Q46 46 50 29Z\"/><path fill=\"#E8AF52\" d=\"M15 7L23 15L15 23L7 15ZM85 7L93 15L85 23L77 15ZM15 77L23 85L15 93L7 85ZM85 77L93 85L85 93L77 85Z\"/></svg>",
     "books": [
      {
       "title": "Nós: uma antologia de literatura indígena",
@@ -178,15 +178,14 @@
     "quote": {
      "text": "Não tive medo de lutar pela liberdade do meu povo.",
      "author": "Juana Azurduy"
-    },
-    "patternSvg": "<svg aria-hidden=\"true\" preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 620 860\" style=\"position: absolute; inset: 0\"><defs><pattern id=\"p-povos\" width=\"100\" height=\"100\" patternUnits=\"userSpaceOnUse\"><path fill=\"#F0BE9D\" d=\"M39 6H61V17H72V28H83V39H94V61H83V72H72V83H61V94H39V83H28V72H17V61H6V39H17V28H28V17H39Z\"/><path fill=\"#FFF9ED\" d=\"M50 19L81 50L50 81L19 50Z\"/><path fill=\"#B95438\" d=\"M50 29Q54 46 71 50Q54 54 50 71Q46 54 29 50Q46 46 50 29Z\"/><path fill=\"#E8AF52\" d=\"M15 7L23 15L15 23L7 15ZM85 7L93 15L85 23L77 15ZM15 77L23 85L15 93L7 85ZM85 77L93 85L85 93L77 85Z\"/></pattern></defs><rect width=\"620\" height=\"860\" fill=\"#304D73\"/><rect width=\"620\" height=\"860\" fill=\"url(#p-povos)\"/></svg>",
-    "panel": "#A2402B",
-    "titleBg": "#A2402B"
+    }
    },
    {
     "id": "america-andina",
     "title": "América Andina",
     "intro": "A cordilheira como paisagem e personagem: cosmologias andinas, conflitos políticos, clássicos indigenistas e a nova safra do horror latino-americano.",
+    "color": "#304D73",
+    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#A9C6E4\"/><g transform=\"rotate(-14 50 50)\"><path fill=\"#B95438\" d=\"M47 46Q28 11 8 18Q6 48 32 55Q14 70 28 81Q44 82 47 62ZM53 46Q72 10 92 18Q94 48 68 55Q87 70 72 81Q56 82 53 62Z\"/><path fill=\"#304D73\" d=\"M50 75Q40 50 50 29Q60 50 50 75\"/><circle fill=\"#E8AF52\" cx=\"23\" cy=\"32\" r=\"6\"/><circle fill=\"#E8AF52\" cx=\"77\" cy=\"32\" r=\"6\"/></g></svg>",
     "books": [
      {
       "title": "Terra fresca da sua tumba",
@@ -240,15 +239,14 @@
     "quote": {
      "text": "O medo é uma emoção. E é a prova de que o primitivo nos habita.",
      "author": "Mónica Ojeda"
-    },
-    "patternSvg": "<svg aria-hidden=\"true\" preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 620 860\" style=\"position: absolute; inset: 0\"><defs><pattern id=\"p-andina\" width=\"100\" height=\"100\" patternUnits=\"userSpaceOnUse\"><g transform=\"rotate(-14 50 50)\"><path fill=\"#B95438\" d=\"M47 46Q28 11 8 18Q6 48 32 55Q14 70 28 81Q44 82 47 62ZM53 46Q72 10 92 18Q94 48 68 55Q87 70 72 81Q56 82 53 62Z\"/><path fill=\"#304D73\" d=\"M50 75Q40 50 50 29Q60 50 50 75\"/><circle fill=\"#E8AF52\" cx=\"23\" cy=\"32\" r=\"6\"/><circle fill=\"#E8AF52\" cx=\"77\" cy=\"32\" r=\"6\"/></g></pattern></defs><rect width=\"620\" height=\"860\" fill=\"#A9C6E4\"/><rect width=\"620\" height=\"860\" fill=\"url(#p-andina)\"/></svg>",
-    "panel": "#304D73",
-    "titleBg": "#A2402B"
+    }
    },
    {
     "id": "poesia",
     "title": "Poesia",
     "intro": "Versos que dão nome novo ao mundo: de Gabriela Mistral a Alejandra Pizarnik, a poesia que atravessa o continente em sete livros.",
+    "color": "#A2402B",
+    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#3A6696\"/><path fill=\"#A9C6E4\" d=\"M48 91L46 49H52L53 77Q61 51 84 54Q80 75 53 83L52 91ZM45 77Q24 73 16 53Q40 53 45 77\"/><path fill=\"#FFF9ED\" d=\"M50 52C23 55 5 29 20 20Q29 14 38 27Q36 8 52 9Q63 10 62 26Q72 11 83 21Q97 42 50 52\"/><circle fill=\"#E8AF52\" cx=\"50\" cy=\"41\" r=\"8\"/></svg>",
     "books": [
      {
       "title": "Poesia completa",
@@ -294,15 +292,14 @@
     "quote": {
      "text": "O poeta não cumpre sua palavra se não muda o nome das coisas.",
      "author": "Nicanor Parra"
-    },
-    "patternSvg": "<svg aria-hidden=\"true\" preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 620 860\" style=\"position: absolute; inset: 0\"><defs><pattern id=\"p-poesia\" width=\"100\" height=\"100\" patternUnits=\"userSpaceOnUse\"><path fill=\"#A9C6E4\" d=\"M48 91L46 49H52L53 77Q61 51 84 54Q80 75 53 83L52 91ZM45 77Q24 73 16 53Q40 53 45 77\"/><path fill=\"#FFF9ED\" d=\"M50 52C23 55 5 29 20 20Q29 14 38 27Q36 8 52 9Q63 10 62 26Q72 11 83 21Q97 42 50 52\"/><circle fill=\"#E8AF52\" cx=\"50\" cy=\"41\" r=\"8\"/></pattern></defs><rect width=\"620\" height=\"860\" fill=\"#3A6696\"/><rect width=\"620\" height=\"860\" fill=\"url(#p-poesia)\"/></svg>",
-    "panel": "#A2402B",
-    "titleBg": "#304D73"
+    }
    },
    {
     "id": "america-central",
     "title": "América Central",
     "intro": "Pequena no mapa, imensa na literatura: romances de ditador, vulcões, guerrilhas e o microconto levado à perfeição.",
+    "color": "#A2402B",
+    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#FFF9ED\"/><path fill=\"#304D73\" d=\"M46 36Q44 70 10 78Q15 44 46 36M54 36Q88 42 91 78Q55 68 54 36\"/><circle fill=\"#B95438\" cx=\"50\" cy=\"25\" r=\"11\"/><path fill=\"#B95438\" d=\"M31 88Q50 65 69 88Z\"/></svg>",
     "books": [
      {
       "title": "Poemas clandestinos",
@@ -355,15 +352,14 @@
     "quote": {
      "text": "Um leitor aborrecido é o fracasso do escritor.",
      "author": "Augusto Monterroso"
-    },
-    "patternSvg": "<svg aria-hidden=\"true\" preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 620 860\" style=\"position: absolute; inset: 0\"><defs><pattern id=\"p-central\" width=\"100\" height=\"100\" patternUnits=\"userSpaceOnUse\"><path fill=\"#304D73\" d=\"M46 36Q44 70 10 78Q15 44 46 36M54 36Q88 42 91 78Q55 68 54 36\"/><circle fill=\"#B95438\" cx=\"50\" cy=\"25\" r=\"11\"/><path fill=\"#B95438\" d=\"M31 88Q50 65 69 88Z\"/></pattern></defs><rect width=\"620\" height=\"860\" fill=\"#FFF9ED\"/><rect width=\"620\" height=\"860\" fill=\"url(#p-central)\"/></svg>",
-    "panel": "#A2402B",
-    "titleBg": "#304D73"
+    }
    },
    {
     "id": "literatura-por-mulheres",
     "title": "Literatura por Mulheres",
     "intro": "Autoras que reescrevem corpo, família, maternidade e memória a partir das próprias vozes — de clássicos venezuelanos à nova ficção chilena e colombiana.",
+    "color": "#304D73",
+    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#A2402B\"/><g transform=\"rotate(0 50 50)\"><path fill=\"#F0BE9D\" d=\"M50 43C5 14 79 -15 50 43Z\"/></g><g transform=\"rotate(90 50 50)\"><path fill=\"#F0BE9D\" d=\"M50 43C5 14 79 -15 50 43Z\"/></g><g transform=\"rotate(180 50 50)\"><path fill=\"#F0BE9D\" d=\"M50 43C5 14 79 -15 50 43Z\"/></g><g transform=\"rotate(270 50 50)\"><path fill=\"#F0BE9D\" d=\"M50 43C5 14 79 -15 50 43Z\"/></g><circle fill=\"#E8AF52\" cx=\"50\" cy=\"50\" r=\"9\"/><g transform=\"rotate(0 50 50)\"><circle fill=\"#FFF9ED\" cx=\"19\" cy=\"19\" r=\"4\"/></g><g transform=\"rotate(90 50 50)\"><circle fill=\"#FFF9ED\" cx=\"19\" cy=\"19\" r=\"4\"/></g><g transform=\"rotate(180 50 50)\"><circle fill=\"#FFF9ED\" cx=\"19\" cy=\"19\" r=\"4\"/></g><g transform=\"rotate(270 50 50)\"><circle fill=\"#FFF9ED\" cx=\"19\" cy=\"19\" r=\"4\"/></g></svg>",
     "books": [
      {
       "title": "Garotas mortas",
@@ -417,15 +413,14 @@
     "quote": {
      "text": "O inevitável não é menos chocante só porque é inevitável.",
      "author": "Jamaica Kincaid"
-    },
-    "patternSvg": "<svg aria-hidden=\"true\" preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 620 860\" style=\"position: absolute; inset: 0\"><defs><pattern id=\"p-mulheres\" width=\"100\" height=\"100\" patternUnits=\"userSpaceOnUse\"><g transform=\"rotate(0 50 50)\"><path fill=\"#F0BE9D\" d=\"M50 43C5 14 79 -15 50 43Z\"/></g><g transform=\"rotate(90 50 50)\"><path fill=\"#F0BE9D\" d=\"M50 43C5 14 79 -15 50 43Z\"/></g><g transform=\"rotate(180 50 50)\"><path fill=\"#F0BE9D\" d=\"M50 43C5 14 79 -15 50 43Z\"/></g><g transform=\"rotate(270 50 50)\"><path fill=\"#F0BE9D\" d=\"M50 43C5 14 79 -15 50 43Z\"/></g><circle fill=\"#E8AF52\" cx=\"50\" cy=\"50\" r=\"9\"/><g transform=\"rotate(0 50 50)\"><circle fill=\"#FFF9ED\" cx=\"19\" cy=\"19\" r=\"4\"/></g><g transform=\"rotate(90 50 50)\"><circle fill=\"#FFF9ED\" cx=\"19\" cy=\"19\" r=\"4\"/></g><g transform=\"rotate(180 50 50)\"><circle fill=\"#FFF9ED\" cx=\"19\" cy=\"19\" r=\"4\"/></g><g transform=\"rotate(270 50 50)\"><circle fill=\"#FFF9ED\" cx=\"19\" cy=\"19\" r=\"4\"/></g></pattern></defs><rect width=\"620\" height=\"860\" fill=\"#304D73\"/><rect width=\"620\" height=\"860\" fill=\"url(#p-mulheres)\"/></svg>",
-    "panel": "#304D73",
-    "titleBg": "#304D73"
+    }
    },
    {
     "id": "mexico-e-caribe",
     "title": "México e Caribe",
     "intro": "Entre o deserto e o mar: cozinhas que guardam segredos, ilhas, diásporas, revoluções e a memória da escravidão no Caribe.",
+    "color": "#A2402B",
+    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#F0BE9D\"/><path fill=\"#3A6696\" d=\"M42 77L41 64Q15 65 15 43Q15 32 22 32Q29 32 29 44Q29 53 41 51L41 33Q41 21 50 21T59 33V44Q72 43 71 35Q71 24 79 24Q86 24 86 36Q87 56 59 58V77Z\"/><circle fill=\"#B95438\" cx=\"50\" cy=\"16\" r=\"7\"/><path fill=\"#A2402B\" d=\"M9 82Q19 76 30 82T51 82T72 82T93 82V88Q82 94 72 88T51 88T30 88T9 88Z\"/></svg>",
     "books": [
      {
       "title": "Festa no covil",
@@ -479,10 +474,7 @@
     "quote": {
      "text": "Quando o homem deixar de sonhar, toda a humanidade será derrotada.",
      "author": "Leonardo Padura"
-    },
-    "patternSvg": "<svg aria-hidden=\"true\" preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 620 860\" style=\"position: absolute; inset: 0\"><defs><pattern id=\"p-mexico\" width=\"100\" height=\"100\" patternUnits=\"userSpaceOnUse\"><path fill=\"#3A6696\" d=\"M42 77L41 64Q15 65 15 43Q15 32 22 32Q29 32 29 44Q29 53 41 51L41 33Q41 21 50 21T59 33V44Q72 43 71 35Q71 24 79 24Q86 24 86 36Q87 56 59 58V77Z\"/><circle fill=\"#B95438\" cx=\"50\" cy=\"16\" r=\"7\"/><path fill=\"#A2402B\" d=\"M9 82Q19 76 30 82T51 82T72 82T93 82V88Q82 94 72 88T51 88T30 88T9 88Z\"/></pattern></defs><rect width=\"620\" height=\"860\" fill=\"#F0BE9D\"/><rect width=\"620\" height=\"860\" fill=\"url(#p-mexico)\"/></svg>",
-    "panel": "#A2402B",
-    "titleBg": "#A2402B"
+    }
    }
   ],
   "quote": {
@@ -569,7 +561,7 @@
     "title": "Corpos",
     "intro": "O corpo raramente é só biológico: é metáfora, disciplina e campo de tensão social — lugar onde se inscrevem desejo, violência, memória e resistência, ora submetido às normas, ora rebelado contra elas.",
     "color": "#245D58",
-    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#387E76\"/><path fill=\"#E8BCC5\" d=\"M50 9Q64 31 91 50Q67 66 50 91Q33 66 9 50Q34 32 50 9\"/><path fill=\"#245D58\" d=\"M50 27L72 50L50 73L28 50Z\"/><circle fill=\"#E8AF52\" cx=\"50\" cy=\"50\" r=\"11\"/></svg>",
+    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#E8AF52\"/><path fill=\"#E8BCC5\" d=\"M50 9Q64 31 91 50Q67 66 50 91Q33 66 9 50Q34 32 50 9\"/><path fill=\"#245D58\" d=\"M50 27L72 50L50 73L28 50Z\"/><circle fill=\"#E8AF52\" cx=\"50\" cy=\"50\" r=\"11\"/></svg>",
     "books": [
      {
       "title": "A vegetariana",
@@ -994,7 +986,7 @@
     "id": "um-autor-por-estado",
     "title": "Um autor por estado",
     "intro": "Uma volta pelo Brasil em 27 livros: um para cada estado e um para o Distrito Federal. Romance, conto e poesia, do Acre ao Tocantins.",
-    "color": "#386549",
+    "color": "#621F32",
     "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#55866B\"/><path d=\"M50 16 L90 50 L50 84 L10 50 Z\" fill=\"#E8AF52\"/><circle cx=\"50\" cy=\"50\" r=\"17\" fill=\"#304D73\"/><path d=\"M34 46 Q50 40 66 54\" stroke=\"#FFF9ED\" stroke-width=\"4\" fill=\"none\"/></svg>",
     "books": [
      {
@@ -1488,7 +1480,7 @@
     "title": "História e formação do Brasil",
     "intro": "Como o Brasil virou o que é. Os intérpretes clássicos e os historiadores que voltaram aos arquivos para contar de novo.",
     "color": "#304D73",
-    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#3A6696\"/><path d=\"M12 88 V46 A16 16 0 0 1 44 46 V88 Z M56 88 V46 A16 16 0 0 1 88 46 V88 Z\" fill=\"#FFF9ED\"/><path d=\"M20 88 V48 A8 8 0 0 1 36 48 V88 Z M64 88 V48 A8 8 0 0 1 80 48 V88 Z\" fill=\"#E8AF52\"/><path d=\"M0 12 H100 V20 H0 Z\" fill=\"#FFF9ED\"/></svg>",
+    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#B95438\"/><path d=\"M12 88 V46 A16 16 0 0 1 44 46 V88 Z M56 88 V46 A16 16 0 0 1 88 46 V88 Z\" fill=\"#FFF9ED\"/><path d=\"M20 88 V48 A8 8 0 0 1 36 48 V88 Z M64 88 V48 A8 8 0 0 1 80 48 V88 Z\" fill=\"#E8AF52\"/><path d=\"M0 12 H100 V20 H0 Z\" fill=\"#FFF9ED\"/></svg>",
     "books": [
      {
       "title": "Os Sertões",
@@ -1881,7 +1873,7 @@
     "title": "Poesia e teatro",
     "intro": "Para ler em voz alta: um auto de Natal, uma tragédia carioca e o quintal de Manoel de Barros.",
     "color": "#621F32",
-    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#621F32\"/><g transform=\"translate(50 56) scale(21)\"><path fill=\"#E8AF52\" d=\"M0 -1L.28 -.28 1 0 .28 .28 0 1 -.28 .28 -1 0 -.28 -.28Z\"/></g><path fill=\"#B34458\" d=\"M0 0H35Q33 53 0 78ZM100 0H65Q67 53 100 78Z\"/><path fill=\"#B95438\" d=\"M0 0H100V8Q75 21 50 8Q25 21 0 8Z\"/></svg>",
+    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#304D73\"/><g transform=\"translate(50 56) scale(21)\"><path fill=\"#E8AF52\" d=\"M0 -1L.28 -.28 1 0 .28 .28 0 1 -.28 .28 -1 0 -.28 -.28Z\"/></g><path fill=\"#B34458\" d=\"M0 0H35Q33 53 0 78ZM100 0H65Q67 53 100 78Z\"/><path fill=\"#B95438\" d=\"M0 0H100V8Q75 21 50 8Q25 21 0 8Z\"/></svg>",
     "books": [
      {
       "title": "Morte e Vida Severina",
@@ -2070,7 +2062,7 @@
     "title": "Suspense, terror, mistério e fantasia sombria",
     "intro": "Para ler com a luz acesa. Gente comum perto demais do perigo, e portas que era melhor não abrir.",
     "color": "#402533",
-    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#402533\"/><circle cx=\"50\" cy=\"40\" r=\"20\" fill=\"#E8AF52\"/><path d=\"M42 50 H58 L66 86 H34 Z\" fill=\"#E8AF52\"/><circle cx=\"82\" cy=\"18\" r=\"5\" fill=\"#E8BCC5\"/><circle cx=\"16\" cy=\"28\" r=\"3\" fill=\"#E8BCC5\"/></svg>",
+    "iconSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#933649\"/><circle cx=\"50\" cy=\"40\" r=\"20\" fill=\"#E8AF52\"/><path d=\"M42 50 H58 L66 86 H34 Z\" fill=\"#E8AF52\"/><circle cx=\"82\" cy=\"18\" r=\"5\" fill=\"#E8BCC5\"/><circle cx=\"16\" cy=\"28\" r=\"3\" fill=\"#E8BCC5\"/></svg>",
     "books": [
      {
       "title": "Eu Sou o Rei do Castelo",

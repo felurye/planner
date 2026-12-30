@@ -91,8 +91,8 @@ main > .page { max-width: 1240px; margin: 0 auto; box-shadow: 0 2px 16px rgb(0 0
 .check { position: relative; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; min-height: 32px; }
 .check input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .check .box { flex: none; width: 18px; height: 18px; border: 2px solid var(--brand, currentColor); border-radius: 3px; }
-.check input:checked + .box { background: var(--brand, currentColor); box-shadow: inset 0 0 0 3px var(--mark-gap, #fff); }
-.check input:focus-visible + .box { outline: 3px solid var(--focus-ring, #304D73); outline-offset: 2px; }
+.check input:checked + .box { background: var(--brand, currentColor); box-shadow: inset 0 0 0 3px #fff; }
+.check input:focus-visible + .box { outline: 3px solid #304D73; outline-offset: 2px; }
 figure { margin: 0; text-align: center; }
 blockquote { font-family: "Source Serif 4", Georgia, serif; }
 blockquote { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 600; }
@@ -130,12 +130,12 @@ figcaption { margin-top: 6px; font-weight: 700; font-size: 12px; }
 .glyph-mn { font-family: "Noto Sans Mongolian", sans-serif; writing-mode: vertical-lr; height: 96px; font-size: 26px; }
 
 /* Tema: a capa à esquerda, os livros e as notas à direita */
-.reading .theme-cover { overflow: hidden; padding: 70px; background-color: var(--cover); }
+.reading .theme-cover { overflow: hidden; padding: 70px; }
 /* A altura é a de uma página: em listas longas o título continua no alto, sem descer com a folha. */
-.theme-heading { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 22px; min-height: 720px; }
+.theme-heading { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 22px; min-height: 720px; color: #fff; }
 .reading .theme-heading h1 { color: #fff; }
 .kicker { font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
-.reading .theme-books { --dots: radial-gradient(#D5C9B2 1.1px, transparent 1.3px) 0 0 / 18px 18px; padding: 0; gap: 0; }
+.reading .theme-books { padding: 0; gap: 0; background: radial-gradient(#D5C9B2 1.1px, transparent 1.3px) 0 0 / 18px 18px #FFF9ED; }
 .books { padding: 44px 52px 34px; }
 .books ul { margin: 22px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px 28px; }
 .books li { display: flex; gap: 10px; align-items: flex-start; }
@@ -145,22 +145,9 @@ figcaption { margin-top: 6px; font-weight: 700; font-size: 12px; }
 .notes { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 26px 52px 30px; }
 .notes .area { flex: 1; }
 
-/* Layout com ícone */
-.theme-icon .theme-heading { color: #fff; }
-.theme-icon .icon { width: 150px; height: 150px; margin-bottom: 6px; border-radius: 16px; overflow: hidden; }
+.icon { width: 150px; height: 150px; margin-bottom: 6px; border-radius: 16px; overflow: hidden; }
 .icon svg { width: 100%; height: 100%; display: block; }
-.theme-icon .description { max-width: 440px; }
-.theme-icon .theme-books { background: var(--dots) #FFF9ED; }
-
-/* Layout com estampa */
-.pattern, .pattern svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.theme-pattern .theme-heading { align-items: center; text-align: center; }
-.theme-pattern .theme-heading h1 { padding: 22px 34px; background: var(--cover); }
-.theme-pattern .kicker { padding: 6px 14px; background: #EFE8D8; }
-.theme-pattern .description { padding: 22px 26px; background: #EFE8D8; }
-.theme-pattern .books { --accent: #fff; --focus-ring: #fff; --mark-gap: var(--panel); --brand: #fff; background: var(--panel); color: #fff; }
-.theme-pattern .notes { background: var(--dots) #EFE8D8; }
-.theme-pattern .notes .area { background: transparent; border-style: dashed; }
+.theme-heading .description { max-width: 440px; }
 @media (max-width: 700px) { .reading .theme-cover { padding: 56px 32px; } .theme-heading { min-height: 0; } .books, .notes { padding-inline: 28px; } }
 
 .week-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 20px; }

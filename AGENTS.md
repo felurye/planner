@@ -25,7 +25,7 @@ Por isso eles continuam em português, mesmo com o código em inglês. Não os t
 - O site é publicado em `/planner`. Use `<Link>`, que já põe esse prefixo; fora dele, use `process.env.BASE_PATH`.
 - Para mostrar dados, use `useField`, `useSelection` ou `useYearData`, com o menor recorte possível. `useStore().get` não atualiza a tela: é para eventos.
 - Todo livro de `content.json` segue o tipo `BookInfo` (`src/planners/literario/index.ts`): `title`, `author`, `country` (de onde vem quem escreveu) e `year` (primeira publicação); `state` só no tema por estado. As chaves ficam em inglês e os valores em português. Para mostrar país e ano, use `placeAndYear`.
-- Páginas dos cadernos de indicações: monte com `src/components/notebook.tsx`. Título, texto e tamanhos são iguais em todos; cada caderno só escolhe `--ink` e `--accent` em `globals.css`. O layout do tema sai dos dados: `iconSvg` + `color`, ou `patternSvg` + `titleBg` + `panel`.
+- Páginas dos cadernos de indicações: monte com `src/components/notebook.tsx`. Título, texto e tamanhos são iguais em todos; cada caderno só escolhe `--ink` e `--accent` em `globals.css`. A capa do tema sai dos dados: `iconSvg` e `color`, com o fundo do ícone em cor bem diferente da capa.
 - `shortcut:` em um comentário marca um limite conhecido e quando resolvê-lo.
 - Ícones: `lucide-react`, importados um a um. A logo vem de `src/components/logo.tsx`; regras de uso em [docs/logo](docs/logo/README.md).
 

@@ -12,15 +12,16 @@ type BookInfo = {
   /** A primeira publicação; texto, porque há "c. 170-180" e "séc. XVII". */
   year?: string;
 };
-type ThemeInfo = {
+export type Theme = {
   id: string;
   title: string;
   intro: string;
   books: (BookInfo & { country: string; note?: string; /** O id do mesmo livro em outro caderno: a marcação é uma só. */ sameAs?: string })[];
   quote?: Quote | null;
+  /** A capa do tema: o ícone sobre a cor lisa. */
+  iconSvg: string;
+  color: string;
 };
-/** Todo tema tem um dos dois layouts de capa, em components/notebook.tsx: ícone sobre cor lisa ou estampa com placa. */
-export type Theme = ThemeInfo & ({ iconSvg: string; color: string } | { patternSvg: string; titleBg: string; panel: string });
 export type Planner = {
   name: string;
   intro: string;
