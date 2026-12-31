@@ -12,14 +12,6 @@ import "./home.css";
 
 export const metadata: Metadata = {
   title: "Planner: vision board, metas e semana em um planner ilustrado",
-  description: "Monte o vision board do ano com as suas fotos, transforme cenas em metas e marque os passos da semana. Tudo fica em uma pasta sua.",
-  openGraph: {
-    type: "website",
-    locale: "pt_BR",
-    siteName: "Planner",
-    images: [{ url: "/share.png", width: 1200, height: 630, alt: "As capas do planner anual e dos cadernos literários, com o texto: Monte o seu ano, azulejo por azulejo" }],
-  },
-  twitter: { card: "summary_large_image" },
 };
 
 // Exemplo ilustrativo da seção de acompanhamento, com quanto cada mês está cheio.

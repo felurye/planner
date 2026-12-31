@@ -9,7 +9,7 @@ Planner pessoal ilustrado, em português: vision board, metas e leituras em cade
 
 [Manual da marca](docs/brand/manual.pdf) · [Logo](docs/logo/README.md) · [Azulejos](docs/brand/tiles) · [Estampas](docs/brand/patterns)
 
-![Capas dos cadernos: Curadoria de Cabeceira, Latino-Americana, Planner 2027, Leste Asiático e Minhas leituras](public/share.png)
+![Capas dos cadernos: Curadoria de Cabeceira, Latino-Americana, Planner 2027, Leste Asiático e Minhas leituras](public/share.jpg)
 
 ## Os cadernos
 
