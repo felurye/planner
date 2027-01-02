@@ -242,6 +242,12 @@
 .day-number { display: flex; align-items: center; justify-content: space-between; height: 24px; padding: 0 4px; font-weight: 700; font-size: 14px; }
 .day-tile { display: block; aspect-ratio: 1; background: #EBE0D0; }
 .closed-day .day-tile { background: none; border: 1.5px dashed var(--rule); }
+/* A foto do dia ocupa a célula, e o humor vira um selo no canto. */
+.day-tile.with-picture { position: relative; display: grid; place-items: center; overflow: hidden; }
+.day-tile > img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.day-tile > .cutout { width: 88%; height: 88%; min-height: 0; }
+.with-picture > .tile { position: absolute; right: 0; bottom: 0; width: 40%; height: 40%; border: 2px solid var(--paper); }
+.day-tile .photo-missing { padding: 2px; font-size: 0; }
 .calendar a:hover { outline: 3px solid var(--ink); }
 .calendar a:focus-visible { outline: 3px solid #304D73; outline-offset: 2px; }
 .calendar a[aria-current] { box-shadow: 0 0 0 3px var(--ink); }
@@ -259,6 +265,38 @@
 .year-moods a:hover { text-decoration: underline; }
 .year-days { display: grid; grid-template-columns: repeat(31, minmax(0, 1fr)); gap: 3px; }
 .year-days > span { aspect-ratio: 1; background: #EBE0D0; }
+
+/* Colagem: lugares e tamanhos em % da folha, para ficar igual em qualquer tela */
+.scrapbook { position: relative; container-type: inline-size; width: 100%; aspect-ratio: 4 / 5; margin: 0; padding: 0; list-style: none; overflow: clip; background: #fff; border: 1.5px solid var(--rule); }
+.scrap { position: absolute; transform: translate(-50%, -50%) rotate(var(--turn)); }
+.scrap > button { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: grab; user-select: none; -webkit-touch-callout: none; }
+.scrap > button:active { cursor: grabbing; }
+/* No celular, a página ainda rola sobre as peças: só a escolhida se arrasta. */
+.scrap.selected > button, .scrap-handle { touch-action: none; }
+.scrap.selected { z-index: 1; outline: 2px solid #304D73; outline-offset: 3px; }
+.scrap > button:focus-visible { outline: 3px solid #304D73; outline-offset: 3px; }
+.scrap img, .scrap svg { display: block; width: 100%; height: auto; pointer-events: none; }
+.scrap .photo-missing { position: static; aspect-ratio: 1; }
+.scrap-handle { position: absolute; right: -22px; bottom: -22px; display: grid; place-items: center; width: 44px; height: 44px; cursor: nwse-resize; }
+.scrap-handle::after { content: ""; width: 20px; height: 20px; border: 3px solid #fff; border-radius: 50%; background: #304D73; box-shadow: 0 0 0 1px #32292A; }
+.frame-papel { display: block; padding: 4% 4% 13%; background: #fff; box-shadow: 0 2px 8px rgb(50 41 42 / .35); }
+.frame-fita, .frame-sem { position: relative; display: block; }
+.frame-fita::before { content: ""; position: absolute; top: -4%; left: 50%; z-index: 1; width: 36%; height: 11%; translate: -50%; rotate: -3deg; background: rgb(233 190 113 / .85); }
+.strip-text { display: block; padding: .35em .7em; background: #E9BE71; font: 700 calc(var(--width) * .062cqw)/1.2 Outfit, sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; }
+.word-text { display: block; color: #A23F29; font: 400 calc(var(--width) * .125cqw)/1.05 var(--display); text-align: center; overflow-wrap: anywhere; }
+.cutout { display: block; filter: drop-shadow(0 2px 3px rgb(50 41 42 / .45)); overflow: visible; }
+.scrap-tools { display: flex; flex-direction: column; gap: 14px; }
+.scrap-tools .actions { padding-top: 0; }
+.stamps { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 8px; max-width: 460px; }
+.stamps button { padding: 0; border: 0; background: none; aspect-ratio: 1; }
+.scrap-edit { display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #fff; border: 1.5px solid var(--rule); }
+.scrap-edit .icon-button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; }
+
+/* Recorte do sticker */
+.cutter { position: relative; width: fit-content; cursor: crosshair; touch-action: none; }
+.cutter img { display: block; max-width: 100%; max-height: 62dvh; user-select: none; pointer-events: none; }
+.cutter svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cutter .photo-missing { position: static; min-height: 220px; padding: 24px; }
 
 /* Panorama */
 .panorama { gap: 36px; }

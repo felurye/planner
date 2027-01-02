@@ -160,6 +160,7 @@ figcaption { margin-top: 6px; font-weight: 700; font-size: 12px; }
 @media (forced-colors: active) {
   .check input:checked + .box, .progress-fill, .month > span { forced-color-adjust: none; background: Highlight; }
   .swatch, .mood-counts .bar > span { forced-color-adjust: none; }
+  .strip-text { border: 1px solid; }
   .progress-expected { forced-color-adjust: none; background: CanvasText; }
   .tabs a[aria-current], .sidebar a[aria-current], .areas a[aria-current], .calendar a[aria-current], .button[aria-current], .button[aria-pressed="true"] { outline: 3px solid Highlight; outline-offset: -3px; }
 }

@@ -17,6 +17,9 @@ Terceiro caderno do sistema: sonhar o ano, transformar em metas e acompanhar.
    - `/semana/acompanhar`: criar, ajustar e remover hábitos e registros.
 5. **Diário** (`/diario`): como foi cada dia, por semana, mês ou ano.
    - `/diario/dia?data=<data>`: até três emoções, a primeira pinta o dia, e um texto livre. "Como foi hoje?" aparece também no painel inicial.
+   - **Colagem** do dia (`src/components/collage.tsx`): fotos, stickers, faixas, palavras e carimbos, que se arrastam, giram e mudam de tamanho. Tudo também se faz por teclado e botões.
+   - Um sticker guarda só o contorno (`src/planners/anual/pieces.ts`); a foto continua inteira e em JPG, o único formato que a senha reconhece.
+   - No mês, a célula mostra a primeira foto do dia, com o humor no canto.
    - São 28 emoções em 7 famílias (`src/planners/anual/emotions.ts`), cada família com cor e forma próprias. O resumo conta em quantos dias cada uma apareceu, sem dar nota ao período.
    - Dia que ainda não chegou não abre.
 6. **Panorama** (`/panorama`): progresso por meta e por mês, comparado com o ritmo esperado até hoje, e as cores do ano. A partir de dezembro, abre com o fechamento do ano.
@@ -44,7 +47,7 @@ Só as ideias foram aproveitadas; nenhum código foi copiado.
 
 ## Dados
 
-Em `planner.json`, planner `anual`, uma chave por campo: `<ano>.areas` (vazia = as oito sugeridas), `<ano>.area.<id>.nome`, `<ano>.visao.<id>.frase`, `<ano>.meta.<id>.titulo`, `<ano>.acao.<id>.ritmo`, `<ano>.acao.<id>.<período>.<n>`. Um hábito é uma `acao` listada em `<ano>.rotina.ids`, com `estampa`. Um registro fica em `<ano>.registro.ids`, com `<ano>.registro.<id>.titulo` e `.estampa`; cada vez é um campo `<ano>.registro.<id>.d<data>.<id>`, com a hora ou `1`. Um dia do diário fica em `<ano>.dia.<data>.humor` (ids das emoções separados por vírgula) e `.texto`. As imagens ficam em `fotos/<id>.jpg`, na mesma pasta.
+Em `planner.json`, planner `anual`, uma chave por campo: `<ano>.areas` (vazia = as oito sugeridas), `<ano>.area.<id>.nome`, `<ano>.visao.<id>.frase`, `<ano>.meta.<id>.titulo`, `<ano>.acao.<id>.ritmo`, `<ano>.acao.<id>.<período>.<n>`. Um hábito é uma `acao` listada em `<ano>.rotina.ids`, com `estampa`. Um registro fica em `<ano>.registro.ids`, com `<ano>.registro.<id>.titulo` e `.estampa`; cada vez é um campo `<ano>.registro.<id>.d<data>.<id>`, com a hora ou `1`. Um dia do diário fica em `<ano>.dia.<data>.humor` (ids das emoções separados por vírgula), `.texto` e `.pecas` (ids da de baixo à de cima). Uma peça fica em `<ano>.peca.<id>`: `.lugar` ("x y largura giro", em % da folha e graus), `.imagem` com `.moldura` ou `.recorte` ("1000,altura x,y x,y…"), `.carimbo`, ou `.estilo` e `.texto`. As imagens ficam em `fotos/<id>.jpg`, na mesma pasta.
 
 ## Design system
 

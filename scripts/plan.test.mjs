@@ -98,4 +98,29 @@ assert.equal(toggleMood("calma,amor", "calma"), "amor"); // a segunda passa a pi
 assert.equal(toggleMood("calma,amor,medo", "raiva"), "calma,amor,medo");
 assert.deepEqual(readDay({ "2026.dia.2026-12-31.humor": "amor", "2026.dia.2026-12-31.texto": " " }, "2026-12-31"), { date: "2026-12-31", moods: ["amor"], hasText: false });
 assert.deepEqual(countByDay([["up", "up"], ["down", "up"], []]), [["up", 2], ["down", 1]]);
+
+// Colagem
+const { fitPlace, placeToText, readOutline, outlineToText, readPieces, dayPicture, SHAPES } = await import("../src/planners/anual/pieces.ts");
+assert.deepEqual(fitPlace({ x: -20, y: 130, width: 2, turn: 190 }), { x: 0, y: 100, width: 8, turn: -170 });
+assert.equal(placeToText({ x: 12.345, y: 50, width: 40, turn: -5 }), "12.3 50 40 -5");
+// Traço longo encolhe sem perder a forma; rabisco pequeno não vira recorte.
+const side = (f) => Array.from({ length: 100 }, (_, i) => f(i * 5));
+const square = [...side((n) => [n, 0]), ...side((n) => [500, n]), ...side((n) => [500 - n, 500]), ...side((n) => [0, 500 - n])];
+const outline = outlineToText(square, 750);
+assert.ok(outline.split(" ").length < 10, outline);
+assert.equal(readOutline(outline).height, 750);
+assert.equal(outlineToText([[0, 0], [5, 5], [9, 2]], 750), "");
+assert.equal(outlineToText([[0, 0], [500, 500], [1000, 1000]], 1000), ""); // uma linha não tem miolo
+for (const s of Object.values(SHAPES)) assert.ok(readOutline(outlineToText(s.points(600), 600)).points.every(([x, y]) => x >= 0 && x <= 1000 && y >= 0 && y <= 600));
+for (const t of ["", "1000,750 1,1 2,2", "1000,750 1,1 2,2 x,3", "1000,0 1,1 2,2 3,3"]) assert.equal(readOutline(t), undefined, t);
+const collage = {
+  "2027.dia.2027-01-05.pecas": "t,s,removida,f,f", "2027.peca.t.texto": "Oi", "2027.peca.t.lugar": "estragado",
+  "2027.peca.s.imagem": "a", "2027.peca.s.recorte": outline, "2027.peca.f.imagem": "b", "2027.peca.f.moldura": "constructor",
+};
+const pieces = readPieces(collage, "2027-01-05");
+assert.deepEqual(pieces.map((p) => p.kind), ["strip", "sticker", "photo"]);
+assert.deepEqual([pieces[0].place.width, pieces[2].frame], [40, "papel"]);
+assert.equal(dayPicture(pieces).image, "b"); // foto inteira antes de sticker
+assert.equal(dayPicture(pieces.slice(0, 2)).image, "a");
+assert.equal(dayPicture([]), undefined);
 console.log("plano ok");

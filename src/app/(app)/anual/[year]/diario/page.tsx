@@ -5,8 +5,11 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { MoodCounts, MoodTile, moodNames, YearMoods } from "@/components/moods";
 import { Page, TurnLink } from "@/components/page-turn";
+import { Cutout } from "@/components/cutout";
+import { Photo } from "@/components/photo";
 import { useSelection, useStore } from "@/components/store";
 import { readDay } from "@/planners/anual/emotions";
+import { dayPicture, readPieces } from "@/planners/anual/pieces";
 import { addDays, datesBetween, isDate, longDate, mondayOf, MONTHS, periodOf, shortDate, WEEKDAYS } from "@/planners/anual/plan";
 import { useYear } from "@/planners/anual/use-year";
 
@@ -26,7 +29,10 @@ export default function Diary() {
   const date = query.get("data") ?? "";
   const day = isDate(date) && date.startsWith(year) ? date : referenceDay;
   const { start, end } = periodOf(VIEWS[view].rhythm, day);
-  const days = useSelection((v) => datesBetween(start, end).map((d) => readDay(v, d)));
+  const days = useSelection((v) => datesBetween(start, end).map((d) => {
+    const pieces = readPieces(v, d);
+    return { ...readDay(v, d), picture: dayPicture(pieces), hasPieces: pieces.length > 0 };
+  }));
   const href = (data: string, ver: View = view) => `/anual/${year}/diario?ver=${ver}&data=${data}`;
   const dayHref = (d: string) => `/anual/${year}/diario/dia?data=${d}`;
   const title = { semana: `de ${shortDate(start)} a ${shortDate(end)}`, mes: MONTHS[Number(day.slice(5, 7)) - 1], ano: year }[view];
@@ -51,7 +57,7 @@ export default function Diary() {
       </div>
       <Page side="single">
         <div className="sheet">
-          {today < `${year}-01-01` ? <p>O diário de {year} começa em 1º de janeiro.</p> : !days.some((d) => d.moods.length || d.hasText) && (
+          {today < `${year}-01-01` ? <p>O diário de {year} começa em 1º de janeiro.</p> : !days.some((d) => d.moods.length || d.hasText || d.hasPieces) && (
             <p>
               Nada anotado {VIEWS[view].period} ainda. {view !== "ano" && start <= today && "Abra um dia para dizer como foi e escrever o que quiser."}
               {!vault.hasPassword() && <> Vai anotar algo pessoal? Em <Link href="/dados">Meus dados</Link> você pode pôr uma senha no planner.</>}
@@ -62,14 +68,17 @@ export default function Diary() {
               <div>
                 <div className="calendar weekdays" aria-hidden="true">{WEEKDAYS.map((d) => <span key={d}>{d}</span>)}</div>
                 <ul className="calendar">
-                  {days.map(({ date: d, moods, hasText }, i) => {
+                  {days.map(({ date: d, moods, hasText, picture, hasPieces }, i) => {
                     const content = (
                       <>
-                        <span className="day-number" aria-hidden="true">{Number(d.slice(8))}{hasText && <PenLine size={14} />}</span>
-                        <span className="day-tile">{moods[0] && <MoodTile id={moods[0]} />}</span>
+                        <span className="day-number" aria-hidden="true">{Number(d.slice(8))}{(hasText || (hasPieces && !picture)) && <PenLine size={14} />}</span>
+                        <span className={picture ? "day-tile with-picture" : "day-tile"}>
+                          {picture && (picture.outline ? <Cutout image={picture.image} outline={picture.outline} alt="" /> : <Photo id={picture.image} alt="" />)}
+                          {moods[0] && <MoodTile id={moods[0]} />}
+                        </span>
                       </>
                     );
-                    const label = `${longDate(d)}: ${moodNames(moods) || "sem emoção"}${hasText ? ", com texto" : ""}`;
+                    const label = `${longDate(d)}: ${moodNames(moods) || "sem emoção"}${hasText ? ", com texto" : ""}${hasPieces ? ", com colagem" : ""}`;
                     return (
                       <li key={d} style={i === 0 ? { gridColumnStart: datesBetween(mondayOf(d), d).length } : undefined}>
                         {d <= today && d.startsWith(year)

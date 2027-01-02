@@ -17,7 +17,7 @@ Planner pessoal ilustrado, em português: vision board, metas e leituras em cade
 - Vision board com várias fotos por área, do aparelho ou por link, inclusive do Pinterest. Você escolhe as áreas, os nomes e as estampas.
 - Metas com plano de ação: passos diários, semanais, mensais, trimestrais ou únicos.
 - Rotina para marcar os passos das metas, hábitos e registros (o que só se conta, como um remédio), e panorama do ano.
-- Diário com o humor de cada dia, em 28 emoções ilustradas, um texto livre e o painel de cores da semana, do mês e do ano.
+- Diário com o humor de cada dia, em 28 emoções ilustradas, um texto livre, uma colagem com fotos, stickers recortados, faixas e carimbos, e o painel de cores da semana, do mês e do ano.
 - Na virada, as áreas e as metas que continuam vão para o ano seguinte, que abre em dezembro.
 
 **Planner literário**
@@ -34,11 +34,11 @@ Latino-Americana e Leste Asiático são baseados nos planners literários da TAG
 O navegador lê e grava direto na pasta que você escolher:
 
 - `planner.json` guarda os textos e as marcações.
-- `fotos/` guarda as fotos do vision board e as capas dos livros, reduzidas a 1000 px. Remover ou trocar uma foto ou capa apaga o arquivo daqui.
+- `fotos/` guarda as fotos do vision board e do diário e as capas dos livros, reduzidas a 1000 px. Remover ou trocar uma foto ou capa apaga o arquivo daqui.
 
 **Capas dos livros:** o botão "Buscar capa" envia o título e a autoria do livro para a Apple e a Open Library, e só quando você clica.
 
-**Fotos por link:** em "Usar link", no vision board, o link vai para o site da imagem (ou para o Pinterest, se for um pin). Se o site bloquear, vai também para o [wsrv.nl](https://wsrv.nl), que busca a imagem. A foto fica salva na sua pasta. Fora isso e a busca de capas, o app não manda nada para fora.
+**Fotos por link:** em "Usar link", no vision board ou no diário, o link vai para o site da imagem (ou para o Pinterest, se for um pin). Se o site bloquear, vai também para o [wsrv.nl](https://wsrv.nl), que busca a imagem. A foto fica salva na sua pasta. Fora isso e a busca de capas, o app não manda nada para fora.
 
 **Em mais de um aparelho:** ponha a pasta no Dropbox, Google Drive ou OneDrive, com o app da nuvem instalado em cada um. O app junta as mudanças campo a campo, inclusive as cópias de conflito que a nuvem criar.
 

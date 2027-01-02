@@ -1,6 +1,6 @@
 "use client";
 
-import { ImagePlus } from "lucide-react";
+import { ImagePlus, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
 import { useState } from "react";
@@ -60,7 +60,7 @@ export async function shrink(file: Blob) {
 }
 
 /** Guarda uma ou várias fotos na pasta; `onPhoto` recebe o id de cada uma assim que ela é salva. */
-export function PhotoUpload({ label, multiple, onPhoto }: { label: string; multiple?: boolean; onPhoto: (id: string) => void }) {
+export function PhotoUpload({ label, icon: Icon = ImagePlus, multiple, onPhoto }: { label: string; icon?: LucideIcon; multiple?: boolean; onPhoto: (id: string) => void }) {
   const { vault } = useStore();
   const [progressText, setProgressText] = useState("");
   const [error, setError] = useState("");
@@ -83,7 +83,7 @@ export function PhotoUpload({ label, multiple, onPhoto }: { label: string; multi
   return (
     <>
       <label className="button">
-        <ImagePlus size={18} aria-hidden="true" /> {progressText || label}
+        <Icon size={18} aria-hidden="true" /> {progressText || label}
         <input type="file" accept="image/*" multiple={multiple} disabled={!!progressText} onChange={(e) => {
           const files = [...(e.target.files ?? [])];
           e.target.value = "";

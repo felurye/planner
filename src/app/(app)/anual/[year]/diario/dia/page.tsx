@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Area } from "@/components/fields";
+import { Collage } from "@/components/collage";
 import { MoodPicker } from "@/components/moods";
 import { Page, TurnLink } from "@/components/page-turn";
 import { dayKey } from "@/planners/anual/emotions";
@@ -38,13 +39,14 @@ export default function DayPage() {
               <h1>{longDate(day, true)}</h1>
               <h2>{day === today ? "Como foi hoje?" : "Como foi este dia?"}</h2>
               <MoodPicker key={day} day={day} />
+              <h2>O que ficou do dia</h2>
+              <p>{PROMPTS[Number(day.slice(8)) % PROMPTS.length]}</p>
+              <Area k={`${dayKey(day)}.texto`} label={`Texto de ${longDate(day)}`} rows={8} />
             </section>
           </Page>
           <Page side="right">
             <section className="page grid-paper">
-              <h2>O que ficou do dia</h2>
-              <p>{PROMPTS[Number(day.slice(8)) % PROMPTS.length]}</p>
-              <Area k={`${dayKey(day)}.texto`} label={`Texto de ${longDate(day)}`} rows={12} />
+              <Collage key={day} day={day} />
             </section>
           </Page>
         </div>
