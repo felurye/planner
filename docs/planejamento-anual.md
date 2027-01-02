@@ -16,7 +16,7 @@ Terceiro caderno do sistema: sonhar o ano, transformar em metas e acompanhar.
    - Registros: sem ritmo nem esperado, só quantas vezes e quando (um remédio, uma dor de cabeça).
    - `/semana/acompanhar`: criar, ajustar e remover hábitos e registros.
 5. **Panorama** (`/panorama`): progresso por meta e por mês, comparado com o ritmo esperado até hoje. A partir de dezembro, abre com o fechamento do ano.
-6. **Virada**: na abertura do ano seguinte, a pessoa traz as áreas, as metas, os hábitos e os registros que continuam. Os passos vêm sem marcações nem prazos.
+6. **Virada**: o ano seguinte só aparece em dezembro (`plannerYears`), ou antes se já tiver algo escrito. Na abertura do ano seguinte, a pessoa traz as áreas, as metas, os hábitos e os registros que continuam. Os passos vêm sem marcações nem prazos.
 
 ## Referências open source
 

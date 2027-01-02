@@ -5,16 +5,17 @@ export const splitIds = (list = "") => list.split(",").filter(Boolean);
 
 /** Itens removidos em versões antigas deixaram campos soltos; só conta o que ainda aparece em alguma tela. */
 export const isYearInUse = (v: Entries, year: string) =>
-  ["palavra", "intencao", "deixar", "visao.ids", "meta.ids", "areas", "areas.minhas", "fechamento", "rotina.ids", "registro.ids"].some((c) => v[`${year}.${c}`]);
+  ["palavra", "intencao", "deixar", "visao.ids", "meta.ids", "areas", "areas.minhas", "fechamento", "rotina.ids", "registro.ids"].some((c) => v[`${year}.${c}`])
+  || Object.keys(v).some((k) => k.startsWith(`${year}.area.`) && v[k]); // só renomear uma área já é usar o ano
 
 /**
- * O ano atual, os próximos e depois os que passaram, do mais recente ao mais antigo.
- * Em dezembro já se planeja o ano seguinte: o atual só aparece se tiver algo.
+ * O ano atual e depois os que passaram, do mais recente ao mais antigo.
+ * O ano seguinte só abre em dezembro, e aí o atual só aparece se tiver algo. Ano com algo escrito nunca some.
  */
 export function plannerYears(v: Entries, today = new Date()) {
   const current = today.getFullYear();
   const used = [...new Set(Object.keys(v).map((k) => k.slice(0, 4)))].filter((a) => isYearInUse(v, a));
-  const years = [...new Set([...used, ...(today.getMonth() === 11 ? [] : [String(current)]), String(current + 1)])].sort();
+  const years = [...new Set([...used, String(today.getMonth() === 11 ? current + 1 : current)])].sort();
   return [...years.filter((a) => Number(a) >= current), ...years.filter((a) => Number(a) < current).reverse()];
 }
 

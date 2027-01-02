@@ -71,5 +71,10 @@ assert.deepEqual(readRecords(tracked, "2026"), [{ id: "r1", title: "Remédio", p
 const leftovers = { "2026.visao.x.imagem": "f", "2025.palavra": "calma" };
 assert.deepEqual(plannerYears(leftovers, new Date(2026, 11, 26)), ["2027", "2025"]);
 assert.deepEqual(plannerYears({ ...leftovers, "2026.meta.ids": "m" }, new Date(2026, 11, 26)), ["2026", "2027", "2025"]);
-assert.deepEqual(plannerYears({}, new Date(2027, 0, 5)), ["2027", "2028"]);
+// O ano seguinte só abre em dezembro, a menos que já tenha algo.
+assert.deepEqual(plannerYears({}, new Date(2027, 0, 5)), ["2027"]);
+assert.deepEqual(plannerYears({}, new Date(2027, 10, 30)), ["2027"]);
+assert.deepEqual(plannerYears({}, new Date(2027, 11, 1)), ["2028"]);
+assert.deepEqual(plannerYears({ "2028.palavra": "calma" }, new Date(2027, 0, 5)), ["2027", "2028"]);
+assert.ok(isYearInUse({ "2028.area.saude.nome": "Corpo" }, "2028"));
 console.log("plano ok");
