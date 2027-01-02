@@ -160,7 +160,7 @@ figcaption { margin-top: 6px; font-weight: 700; font-size: 12px; }
 @media (forced-colors: active) {
   .check input:checked + .box, .progress-fill, .month > span { forced-color-adjust: none; background: Highlight; }
   .progress-expected { forced-color-adjust: none; background: CanvasText; }
-  .tabs a[aria-current], .sidebar a[aria-current], .areas a[aria-current], .button[aria-current] { outline: 3px solid Highlight; outline-offset: -3px; }
+  .tabs a[aria-current], .sidebar a[aria-current], .areas a[aria-current], .button[aria-current], .button[aria-pressed="true"] { outline: 3px solid Highlight; outline-offset: -3px; }
 }
 
 /* ===== Virar a página (components/page-turn.tsx) =====

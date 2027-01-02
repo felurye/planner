@@ -34,7 +34,7 @@ export default function Opening() {
         <ol className="toc">
           <li><span className="num">1</span><Link href={`/anual/${year}/visao`}>Imagine no vision board</Link><span>{plural(sceneCount, "cena", "cenas")}</span></li>
           <li><span className="num">2</span><Link href={`/anual/${year}/metas`}>Transforme em metas e passos</Link><span>{plural(goals, "meta", "metas")}</span></li>
-          <li><span className="num">3</span><Link href={`/anual/${year}/semana`}>Marque a semana</Link></li>
+          <li><span className="num">3</span><Link href={`/anual/${year}/semana`}>Marque a rotina</Link></li>
           <li><span className="num">4</span><Link href={`/anual/${year}/panorama`}>Veja o ano em panorama</Link></li>
         </ol>
       </section>

@@ -19,6 +19,8 @@ const createPlannerStore = (planner: string, vault: Vault, scheduleSave: (delay:
     vault.set(planner, k, typeof value === "function" ? value(vault.values(planner)[k] ?? "") : value);
     scheduleSave(now ? 0 : 700);
   },
+  /** Vários campos de uma vez, com um só aviso às telas. */
+  setAll: (entries: [string, string][]) => { vault.setAll(planner, entries); scheduleSave(0); },
 });
 
 const Ctx = createContext<Store | null>(null);

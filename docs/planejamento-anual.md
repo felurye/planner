@@ -10,9 +10,13 @@ Terceiro caderno do sistema: sonhar o ano, transformar em metas e acompanhar.
    - `/visao/area?id=<área>`: uma área aberta, para pôr fotos (várias de uma vez, ou por link), escrever e virar meta. No board e na área, cada cena tem lápis (trocar a foto, escolher o ponto que o corte preserva, frase, área) e lixeira.
    - `/visao/areas`: escolher as áreas do ano, renomear, trocar estampa e criar novas. Área desmarcada sai do board e guarda as cenas.
 3. **Metas** (`/metas`): lista do ano. Cada meta (`/metas/meta?id=<id>`) tem o porquê e o **plano de ação**: passos com ritmo diário, semanal, mensal, trimestral ou único.
-4. **Semana** (`/semana`): onde se marca o que foi feito.
+4. **Rotina** (`/semana`): onde se marca o que foi feito, com filtro por origem. O endereço continua o antigo para não quebrar links.
+   - Passos do vision board e das metas: a mesma marcação aparece na meta.
+   - Hábitos: têm ritmo, mas não pertencem a uma meta nem contam no progresso dela.
+   - Registros: sem ritmo nem esperado, só quantas vezes e quando (um remédio, uma dor de cabeça).
+   - `/semana/acompanhar`: criar, ajustar e remover hábitos e registros.
 5. **Panorama** (`/panorama`): progresso por meta e por mês, comparado com o ritmo esperado até hoje. A partir de dezembro, abre com o fechamento do ano.
-6. **Virada**: na abertura do ano seguinte, a pessoa traz as áreas e as metas que continuam. Os passos vêm sem marcações nem prazos.
+6. **Virada**: na abertura do ano seguinte, a pessoa traz as áreas, as metas, os hábitos e os registros que continuam. Os passos vêm sem marcações nem prazos.
 
 ## Referências open source
 
@@ -36,7 +40,7 @@ Só as ideias foram aproveitadas; nenhum código foi copiado.
 
 ## Dados
 
-Em `planner.json`, planner `anual`, uma chave por campo: `<ano>.areas` (vazia = as oito sugeridas), `<ano>.area.<id>.nome`, `<ano>.visao.<id>.frase`, `<ano>.meta.<id>.titulo`, `<ano>.acao.<id>.ritmo`, `<ano>.acao.<id>.<período>.<n>`. As imagens ficam em `fotos/<id>.jpg`, na mesma pasta.
+Em `planner.json`, planner `anual`, uma chave por campo: `<ano>.areas` (vazia = as oito sugeridas), `<ano>.area.<id>.nome`, `<ano>.visao.<id>.frase`, `<ano>.meta.<id>.titulo`, `<ano>.acao.<id>.ritmo`, `<ano>.acao.<id>.<período>.<n>`. Um hábito é uma `acao` listada em `<ano>.rotina.ids`, com `estampa`. Um registro fica em `<ano>.registro.ids`, com `<ano>.registro.<id>.titulo` e `.estampa`; cada vez é um campo `<ano>.registro.<id>.d<data>.<id>`, com a hora ou `1`. As imagens ficam em `fotos/<id>.jpg`, na mesma pasta.
 
 ## Design system
 

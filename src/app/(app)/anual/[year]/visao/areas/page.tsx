@@ -3,7 +3,8 @@
 import { Trash2 } from "lucide-react";
 import { memo } from "react";
 import { Line } from "@/components/fields";
-import { Tile, PATTERNS, areaColors } from "@/planners/anual/areas";
+import { PatternPicker } from "@/components/pattern-picker";
+import { Tile, areaColors } from "@/planners/anual/areas";
 import { useYear, useYearData } from "@/planners/anual/use-year";
 
 export default function ChooseAreas() {
@@ -35,7 +36,7 @@ type AreaRowProps = { id: string; name: string; pattern: string; custom: boolean
 
 const AreaRow = memo(function AreaRow(a: AreaRowProps) {
   const { active, last, inUse } = a;
-  const { year, set, toggleArea, removeItem } = useYear();
+  const { year, toggleArea, removeItem } = useYear();
   const k = `${year}.area.${a.id}`;
 
   return (
@@ -46,18 +47,7 @@ const AreaRow = memo(function AreaRow(a: AreaRowProps) {
       </label>
       <Tile pattern={a.pattern} />
       <Line k={`${k}.nome`} label={`Nome da área ${a.name}`} placeholder={a.name} maxLength={40} />
-      <details className="change-pattern" name="patterns">
-        <summary aria-label={`Trocar a estampa de ${a.name}`}>Trocar estampa</summary>
-        <fieldset className="patterns">
-        <legend>Estampa de {a.name}</legend>
-        {Object.entries(PATTERNS).map(([id, e]) => (
-          <label key={id} title={e.name}>
-            <input type="radio" name={`pattern-${a.id}`} checked={a.pattern === id} onChange={() => set(`${k}.estampa`, id, true)} aria-label={e.name} />
-            <Tile pattern={id} />
-          </label>
-        ))}
-        </fieldset>
-      </details>
+      <PatternPicker k={`${k}.estampa`} pattern={a.pattern} name={a.name} />
       {a.custom && !inUse && !last && (
         <button type="button" className="close" title="Remover" aria-label={`Remover a área ${a.name}`} onClick={() => { if (active) toggleArea(a.id, false); removeItem("areas.minhas", "area", a.id, `Área removida: ${a.name}.`, () => { if (active) toggleArea(a.id, true); }); }}><Trash2 size={20} aria-hidden="true" /></button>
       )}

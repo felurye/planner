@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { readYear } from "@/planners/anual/year";
 import { YearlyCover, areaColors } from "@/planners/anual/areas";
 import { isoLocal, yearlyName } from "@/planners/anual/plan";
-import { isYearInUse, plannerYears } from "@/planners/anual/year-turn";
+import { isYearInUse, plannerYears, readRecords } from "@/planners/anual/year-turn";
 import { notebooks as readingNotebooks, readings, readKeys, READINGS_NAME, type NotebookId } from "@/planners/literario";
 import { ProgressBar } from "./yearly";
 import { Cover, ReadingsCover } from "./cover";
@@ -25,16 +25,17 @@ export function Dashboard() {
   const currentYear = today.slice(0, 4);
   const week = readYear(currentYear, today, read).week();
   const yearlyNotebooks = plannerYears(yearly).map((year): Notebook => {
-    const { scenes, goals, summary } = readYear(year, today, read);
+    const { scenes, goals, habits, summary } = readYear(year, today, read);
     const href = `/anual/${year}`;
     const inUse = isYearInUse(yearly, year);
+    const tracked = habits.length + readRecords(yearly, year).length;
     return {
       href, name: yearlyName(year), cover: <YearlyCover year={year} />, pattern: "interior", inUse,
       summary: inUse
-        ? `${plural(scenes.length, "cena no board", "cenas no board")}, ${plural(goals.length, "meta", "metas")}.`
+        ? `${plural(scenes.length, "cena no board", "cenas no board")}, ${plural(goals.length, "meta", "metas")}${tracked ? ` e ${plural(tracked, "hábito ou registro", "hábitos e registros")}` : ""}.`
         : "Vision board, metas e plano de ação para acompanhar o ano.",
       done: goals.length ? goals.reduce((t, m) => t + summary(m).done, 0) / goals.length : undefined,
-      shortcuts: [["Vision board", `${href}/visao`], ["Metas", `${href}/metas`], ["Semana", `${href}/semana`]],
+      shortcuts: [["Vision board", `${href}/visao`], ["Metas", `${href}/metas`], ["Rotina", `${href}/semana`]],
     };
   });
 

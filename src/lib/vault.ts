@@ -222,21 +222,28 @@ export function createVault(folder: Folder, initialKey?: VaultKey) {
     }
   };
 
+  const setAll = (planner: string, entries: [string, string][]) => {
+    const plannerFields = { ...fields[planner] };
+    const plannerValues = { ...values[planner] };
+    for (const [k, value] of entries) {
+      // Sempre depois do que já existe, mesmo que o relógio deste aparelho esteja atrasado.
+      plannerFields[k] = [value, Math.max(Date.now(), (plannerFields[k]?.[1] ?? 0) + 1)];
+      if (value) plannerValues[k] = value;
+      else delete plannerValues[k];
+    }
+    fields = { ...fields, [planner]: plannerFields };
+    values = { ...values, [planner]: plannerValues };
+    notify();
+  };
+
   return {
     folder,
     subscribe: (o: () => void) => { listeners.add(o); return () => { listeners.delete(o); }; },
     values: (planner: string): Record<string, string> => values[planner] ?? EMPTY,
     copies: () => copies,
     hasPassword: () => !!vaultKey,
-    set: (planner: string, k: string, value: string) => {
-      const before = fields[planner]?.[k];
-      // Sempre depois do que já existe, mesmo que o relógio deste aparelho esteja atrasado.
-      fields = { ...fields, [planner]: { ...fields[planner], [k]: [value, Math.max(Date.now(), (before?.[1] ?? 0) + 1)] } };
-      const plannerValues = { ...values[planner], [k]: value };
-      if (!value) delete plannerValues[k];
-      values = { ...values, [planner]: plannerValues };
-      notify();
-    },
+    setAll,
+    set: (planner: string, k: string, value: string) => setAll(planner, [[k, value]]),
     sync: () => withLock(async () => {
       const onDisk = await pull();
       if (!onDisk || JSON.stringify(onDisk) !== JSON.stringify(fields)) await save();

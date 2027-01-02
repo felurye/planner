@@ -37,7 +37,7 @@ assert.deepEqual(inWeek(step({ times: 3 }), "2027", "2027-01-06", () => true), {
 assert.equal(inWeek(step({ rhythm: "mensal" }), "2027", "2027-01-06", noop).total, 0);
 
 // Virada de ano: vêm as áreas e só as metas escolhidas, sem marcações nem prazos, e sem passar por cima do que já existe.
-const { plannerYears, carryEntries } = await import("../src/planners/anual/year-turn.ts");
+const { plannerYears, carryEntries, isYearInUse, readRecords } = await import("../src/planners/anual/year-turn.ts");
 const old = {
   "2026.areas": "saude,x1", "2026.areas.minhas": "x1", "2026.area.x1.nome": "Ateliê", "2026.area.saude.nome": "Corpo",
   "2026.meta.ids": "m1,m2", "2026.meta.m1.titulo": "Correr", "2026.meta.m1.area": "x1", "2026.meta.m1.acoes": "a1", "2026.meta.m2.titulo": "Outra",
@@ -50,6 +50,22 @@ assert.deepEqual(brought, {
   "2027.meta.m1.titulo": "Correr", "2027.meta.m1.area": "x1", "2027.meta.m1.acoes": "a1",
   "2027.acao.a1.titulo": "Treino", "2027.acao.a1.ritmo": "diaria", "2027.acao.a1.inicio": "2027-01-01",
 });
+
+// Hábitos e registros escolhidos também vêm, sem as marcações.
+const tracked = {
+  "2026.rotina.ids": "h1,h2", "2026.acao.h1.titulo": "Ler", "2026.acao.h1.ritmo": "diaria", "2026.acao.h1.estampa": "onda", "2026.acao.h1.d2026-01-02.0": "1",
+  "2026.registro.ids": "r1", "2026.registro.r1.titulo": "Remédio", "2026.registro.r1.d2026-03-05.b": "22:40", "2026.registro.r1.d2026-03-05.a": "1",
+  "2026.registro.r1.d2026-03-01.c": "23:10", "2026.registro.r10.d2026-03-01.c": "1", "2025.registro.r1.d2025-03-01.c": "1",
+};
+assert.deepEqual(Object.fromEntries(carryEntries(tracked, "2026", "2027", [], ["h1"], ["r1"])), {
+  "2027.acao.h1.titulo": "Ler", "2027.acao.h1.ritmo": "diaria", "2027.acao.h1.estampa": "onda", "2027.acao.h1.inicio": "2027-01-01",
+  "2027.rotina.ids": "h1", "2027.registro.r1.titulo": "Remédio", "2027.registro.ids": "r1",
+});
+assert.ok(isYearInUse({ "2026.registro.ids": "r1" }, "2026"));
+// Cada vez entra no registro e no ano certos, em ordem; "1" é uma vez sem hora.
+assert.deepEqual(readRecords(tracked, "2026"), [{ id: "r1", title: "Remédio", pattern: "sol", entries: [
+  { id: "c", date: "2026-03-01", time: "23:10" }, { id: "a", date: "2026-03-05", time: "" }, { id: "b", date: "2026-03-05", time: "22:40" },
+] }]);
 
 // Em dezembro o ano atual só aparece se tiver algo; campos soltos de itens removidos não contam.
 const leftovers = { "2026.visao.x.imagem": "f", "2025.palavra": "calma" };

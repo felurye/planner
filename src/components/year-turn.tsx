@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useYear, useYearData } from "@/planners/anual/use-year";
 import { readYear } from "@/planners/anual/year";
-import { isYearInUse, carryEntries } from "@/planners/anual/year-turn";
+import { isYearInUse, carryEntries, readRecords } from "@/planners/anual/year-turn";
 import { areaColors } from "@/planners/anual/areas";
 import { notify } from "./notice";
 import { Area } from "./fields";
@@ -16,18 +16,25 @@ export function YearTurn() {
   const before = String(Number(year) - 1);
   const data = useSelection((v) => {
     if (year < today.slice(0, 4) || v[`${year}.virada`] || !isYearInUse(v, before)) return null;
-    const { goals } = readYear(before, today, (k) => v[k] ?? "");
-    return { word: v[`${before}.palavra`], total: goals.length, openGoals: goals.filter((m) => !m.done).map((m) => ({ id: m.id, title: m.title, pattern: m.area.pattern, area: m.area.name })) };
+    const { goals, habits } = readYear(before, today, (k) => v[k] ?? "");
+    return { word: v[`${before}.palavra`], total: goals.length, openGoals: goals.filter((m) => !m.done).map((m) => ({ id: m.id, title: m.title, pattern: m.area.pattern, area: m.area.name })),
+      habits: habits.map(({ id, title, pattern }) => ({ id, title, pattern })), records: readRecords(v, before).map(({ id, title, pattern }) => ({ id, title, pattern })) };
   });
   if (!data) return null;
-  const { word, total, openGoals } = data;
+  const { word, total, openGoals, habits, records } = data;
   const doneCount = total - openGoals.length;
+  const options = [
+    ...openGoals.map((m) => ({ ...m, field: "goal", kind: m.area })),
+    ...habits.map((h) => ({ ...h, field: "habit", kind: "Hábito" })),
+    ...records.map((r) => ({ ...r, field: "record", kind: "Registro" })),
+  ];
 
   const carryOver = (form: FormData) => {
-    const chosen = form.getAll("goal").map(String);
-    for (const [k, value] of carryEntries(values(), before, year, chosen)) set(k, value, true);
+    const [chosen, chosenHabits, chosenRecords] = ["goal", "habit", "record"].map((c) => form.getAll(c).map(String));
+    for (const [k, value] of carryEntries(values(), before, year, chosen, chosenHabits, chosenRecords)) set(k, value, true);
     set(`${year}.virada`, "1", true);
-    notify(chosen.length ? `${chosen.length === 1 ? "1 meta veio" : `${chosen.length} metas vieram`} de ${before}, com as áreas e os passos.` : `As áreas de ${before} vieram para ${year}.`);
+    const count = chosen.length + chosenHabits.length + chosenRecords.length;
+    notify(count ? `${count === 1 ? "1 item veio" : `${count} itens vieram`} de ${before}, com as áreas.` : `As áreas de ${before} vieram para ${year}.`);
   };
 
   return (
@@ -36,13 +43,13 @@ export function YearTurn() {
       <p>
         {word && <>Sua palavra foi <strong>{word}</strong>. </>}
         {doneCount > 0 && <>Você cumpriu {doneCount} de {total} {total === 1 ? "meta" : "metas"}. </>}
-        As áreas vêm com os nomes e as estampas. {openGoals.length > 0 && "Escolha as metas que continuam; os passos vêm junto e recomeçam a contar."}
+        As áreas vêm com os nomes e as estampas. {options.length > 0 && "Escolha o que continua: tudo recomeça a contar, e os passos das metas vêm junto."}
       </p>
-      {openGoals.length > 0 && (
+      {options.length > 0 && (
         <ul>
-          {openGoals.map((m) => (
+          {options.map((m) => (
             <li key={m.id} style={areaColors(m.pattern)}>
-              <label className="check"><input type="checkbox" name="goal" value={m.id} /><span className="box" aria-hidden="true" /> <span>{m.title || "Meta sem título"} <small>{m.area}</small></span></label>
+              <label className="check"><input type="checkbox" name={m.field} value={m.id} /><span className="box" aria-hidden="true" /> <span>{m.title || "Sem título"} <small>{m.kind}</small></span></label>
             </li>
           ))}
         </ul>

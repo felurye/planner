@@ -33,16 +33,19 @@ export function readYear(year: string, today: string, get: (k: string) => string
     const field = (c: string) => get(`${year}.visao.${id}.${c}`);
     return { id, phrase: field("frase"), area: area(field("area")), image: field("imagem"), focalPoint: parseFocalPoint(field("foco")).map((n) => `${n}%`).join(" ") };
   });
+  const step = (a: string): Step => {
+    const v = (c: string) => get(`${year}.acao.${a}.${c}`);
+    const rhythm = Object.hasOwn(RHYTHMS, v("ritmo")) ? (v("ritmo") as Rhythm) : "semanal";
+    const times = rhythm === "diaria" || rhythm === "unica" ? 1 : Math.min(10, Math.max(1, parseInt(v("vezes")) || 1));
+    return { id: a, title: v("titulo"), rhythm, times, start: v("inicio"), end: v("fim") };
+  };
   const goals = ids("meta.ids").map((id) => {
     const field = (c: string) => get(`${year}.meta.${id}.${c}`);
-    const steps = ids(`meta.${id}.acoes`).map((a): Step => {
-      const v = (c: string) => get(`${year}.acao.${a}.${c}`);
-      const rhythm = Object.hasOwn(RHYTHMS, v("ritmo")) ? (v("ritmo") as Rhythm) : "semanal";
-      const times = rhythm === "diaria" || rhythm === "unica" ? 1 : Math.min(10, Math.max(1, parseInt(v("vezes")) || 1));
-      return { id: a, title: v("titulo"), rhythm, times, start: v("inicio"), end: v("fim") };
-    });
+    const steps = ids(`meta.${id}.acoes`).map(step);
     return { id, title: field("titulo"), area: area(field("area")), done: field("feito") === "1", steps, scene: scenes.find((x) => x.id === field("visao")) };
   });
+  // Um hábito é um passo sem meta: mesmas marcações e mesmas contas, mas fora do progresso das metas.
+  const habits = ids("rotina.ids").map((a) => ({ ...step(a), pattern: get(`${year}.acao.${a}.estampa`) || "sol" }));
 
   const isChecked = (stepId: string) => (suffix: string) => get(`${year}.acao.${stepId}.${suffix}`) === "1";
 
@@ -54,12 +57,12 @@ export function readYear(year: string, today: string, get: (k: string) => string
   };
 
   /** O que há para marcar todo dia e toda semana, na semana de hoje. */
-  const week = () => goals.filter((m) => !m.done).flatMap((m) => m.steps).map((a) => inWeek(a, year, today, isChecked(a.id)))
+  const week = () => [...goals.filter((m) => !m.done).flatMap((m) => m.steps), ...habits].map((a) => inWeek(a, year, today, isChecked(a.id)))
     .reduce((t, p) => ({ done: t.done + p.done, total: t.total + p.total }), { done: 0, total: 0 });
 
   /** Áreas para um seletor: as do ano e a que já está escolhida, mesmo guardada. */
   const areaOptions = (current?: { id: string; name: string }) =>
     [...areas, ...(current && !areas.some((a) => a.id === current.id) ? [current] : [])].map(({ id, name }) => ({ id, name }));
 
-  return { areas, allAreas, scenes, goals, isChecked, summary, week, areaOptions };
+  return { areas, allAreas, scenes, goals, habits, isChecked, summary, week, areaOptions };
 }
