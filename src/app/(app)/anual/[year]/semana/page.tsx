@@ -10,9 +10,8 @@ import { useSelection } from "@/components/store";
 import { Tile, areaColors } from "@/planners/anual/areas";
 import { useYear, useYearData } from "@/planners/anual/use-year";
 import { readRecords } from "@/planners/anual/year-turn";
-import { RHYTHMS, shortDate, clampToYear, periodOf, periods, mondayOf, addDays, type Rhythm, type Step } from "@/planners/anual/plan";
+import { RHYTHMS, WEEKDAYS, shortDate, clampToYear, periodOf, periods, mondayOf, addDays, type Rhythm, type Step } from "@/planners/anual/plan";
 
-const DAYS = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
 const FILTERS = { all: "Tudo", goals: "Vision board e metas", habits: "Hábitos", records: "Registros" };
 const BLOCKS: { rhythm: Rhythm; title: string }[] = [
   { rhythm: "semanal", title: "Nesta semana" },
@@ -30,7 +29,7 @@ export default function WeekPage() {
   const [chosenDay, setDay] = useState<string>();
   const day = chosenDay ?? referenceDay;
   const start = mondayOf(day);
-  const week = DAYS.map((_, i) => addDays(start, i));
+  const week = WEEKDAYS.map((_, i) => addDays(start, i));
   const toRow = (a: Step, pattern: string, origin: string) => ({ a, pattern, origin, ps: new Map(periods(a, year).map((p) => [p.key, p])) });
   const rowsOf = {
     goals: goals.filter((m) => !m.done).flatMap((m) => m.steps.map((a) => toRow(a, m.area.pattern, `${m.scene ? "Vision board" : "Meta"}: ${m.title || "sem título"}`))),
@@ -85,7 +84,7 @@ export default function WeekPage() {
             <thead>
               <tr>
                 <th scope="col">Todo dia</th>
-                {week.map((d, i) => <th key={d} scope="col" className={d === today ? "today" : undefined}>{DAYS[i]}<small>{shortDate(d)}</small></th>)}
+                {week.map((d, i) => <th key={d} scope="col" className={d === today ? "today" : undefined}>{WEEKDAYS[i]}<small>{shortDate(d)}</small></th>)}
               </tr>
             </thead>
             <tbody>

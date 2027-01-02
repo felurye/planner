@@ -15,7 +15,7 @@ const watchToday = (o: () => void) => {
   return () => { clearInterval(timer); document.removeEventListener("visibilitychange", o); };
 };
 /** O dia de hoje, que muda sozinho se a página ficar aberta até depois da meia-noite. */
-const useToday = () => useSyncExternalStore(watchToday, readToday, readToday);
+export const useToday = () => useSyncExternalStore(watchToday, readToday, readToday);
 
 /** O ano aberto e as formas de gravar nele. Não assina mudanças: para mostrar dados, use useYearData. */
 // shortcut: duas abas abertas adicionando itens ao mesmo tempo, vale a última lista salva; passar a linhas no banco se houver uso simultâneo.

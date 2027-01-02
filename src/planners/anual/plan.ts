@@ -1,5 +1,6 @@
 // Datas são sempre "AAAA-MM-DD": comparam como texto e não sofrem com fuso.
 export const MONTHS = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+export const WEEKDAYS = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
 
 /** O nome do planner anual: capa, menu, painel e abas saem daqui. */
 export const YEARLY_NAME = "Planner";
@@ -23,6 +24,21 @@ const utc = (iso: string) => new Date(`${iso}T00:00:00Z`);
 const fromUtc = (d: Date) => d.toISOString().slice(0, 10);
 export const addDays = (iso: string, days: number) => fromUtc(new Date(utc(iso).getTime() + days * 86_400_000));
 export const mondayOf = (iso: string) => addDays(iso, -((utc(iso).getUTCDay() + 6) % 7));
+/** Confere se um texto de fora, como o da barra de endereço, é uma data que existe. */
+export const isDate = (text: string) => {
+  const d = utc(text);
+  return !isNaN(d.getTime()) && fromUtc(d) === text;
+};
+export const datesBetween = (start: string, end: string) => {
+  const dates: string[] = [];
+  for (let d = start; d <= end; d = addDays(d, 1)) dates.push(d);
+  return dates;
+};
+/** "2 de janeiro"; com `weekday`, "Sábado, 2 de janeiro". */
+export const longDate = (iso: string, weekday = false) => {
+  const text = utc(iso).toLocaleDateString("pt-BR", { timeZone: "UTC", day: "numeric", month: "long", weekday: weekday ? "long" : undefined });
+  return text[0].toUpperCase() + text.slice(1);
+};
 export const shortDate = (iso: string) => `${iso.slice(8)}/${iso.slice(5, 7)}`;
 const latest = (a: string, b: string) => (a > b ? a : b);
 const earliest = (a: string, b: string) => (a < b ? a : b);

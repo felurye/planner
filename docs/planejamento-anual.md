@@ -15,8 +15,12 @@ Terceiro caderno do sistema: sonhar o ano, transformar em metas e acompanhar.
    - Hábitos: têm ritmo, mas não pertencem a uma meta nem contam no progresso dela.
    - Registros: sem ritmo nem esperado, só quantas vezes e quando (um remédio, uma dor de cabeça).
    - `/semana/acompanhar`: criar, ajustar e remover hábitos e registros.
-5. **Panorama** (`/panorama`): progresso por meta e por mês, comparado com o ritmo esperado até hoje. A partir de dezembro, abre com o fechamento do ano.
-6. **Virada**: o ano seguinte só aparece em dezembro (`plannerYears`), ou antes se já tiver algo escrito. Na abertura do ano seguinte, a pessoa traz as áreas, as metas, os hábitos e os registros que continuam. Os passos vêm sem marcações nem prazos.
+5. **Diário** (`/diario`): como foi cada dia, por semana, mês ou ano.
+   - `/diario/dia?data=<data>`: até três emoções, a primeira pinta o dia, e um texto livre. "Como foi hoje?" aparece também no painel inicial.
+   - São 28 emoções em 7 famílias (`src/planners/anual/emotions.ts`), cada família com cor e forma próprias. O resumo conta em quantos dias cada uma apareceu, sem dar nota ao período.
+   - Dia que ainda não chegou não abre.
+6. **Panorama** (`/panorama`): progresso por meta e por mês, comparado com o ritmo esperado até hoje, e as cores do ano. A partir de dezembro, abre com o fechamento do ano.
+7. **Virada**: o ano seguinte só aparece em dezembro (`plannerYears`), ou antes se já tiver algo escrito. Na abertura do ano seguinte, a pessoa traz as áreas, as metas, os hábitos e os registros que continuam. Os passos vêm sem marcações nem prazos.
 
 ## Referências open source
 
@@ -40,7 +44,7 @@ Só as ideias foram aproveitadas; nenhum código foi copiado.
 
 ## Dados
 
-Em `planner.json`, planner `anual`, uma chave por campo: `<ano>.areas` (vazia = as oito sugeridas), `<ano>.area.<id>.nome`, `<ano>.visao.<id>.frase`, `<ano>.meta.<id>.titulo`, `<ano>.acao.<id>.ritmo`, `<ano>.acao.<id>.<período>.<n>`. Um hábito é uma `acao` listada em `<ano>.rotina.ids`, com `estampa`. Um registro fica em `<ano>.registro.ids`, com `<ano>.registro.<id>.titulo` e `.estampa`; cada vez é um campo `<ano>.registro.<id>.d<data>.<id>`, com a hora ou `1`. As imagens ficam em `fotos/<id>.jpg`, na mesma pasta.
+Em `planner.json`, planner `anual`, uma chave por campo: `<ano>.areas` (vazia = as oito sugeridas), `<ano>.area.<id>.nome`, `<ano>.visao.<id>.frase`, `<ano>.meta.<id>.titulo`, `<ano>.acao.<id>.ritmo`, `<ano>.acao.<id>.<período>.<n>`. Um hábito é uma `acao` listada em `<ano>.rotina.ids`, com `estampa`. Um registro fica em `<ano>.registro.ids`, com `<ano>.registro.<id>.titulo` e `.estampa`; cada vez é um campo `<ano>.registro.<id>.d<data>.<id>`, com a hora ou `1`. Um dia do diário fica em `<ano>.dia.<data>.humor` (ids das emoções separados por vírgula) e `.texto`. As imagens ficam em `fotos/<id>.jpg`, na mesma pasta.
 
 ## Design system
 

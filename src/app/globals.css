@@ -159,8 +159,9 @@ figcaption { margin-top: 6px; font-weight: 700; font-size: 12px; }
 /* Alto contraste do Windows: o sistema tira as cores de fundo, então o que está marcado ou cheio usa a cor de seleção. */
 @media (forced-colors: active) {
   .check input:checked + .box, .progress-fill, .month > span { forced-color-adjust: none; background: Highlight; }
+  .swatch, .mood-counts .bar > span { forced-color-adjust: none; }
   .progress-expected { forced-color-adjust: none; background: CanvasText; }
-  .tabs a[aria-current], .sidebar a[aria-current], .areas a[aria-current], .button[aria-current], .button[aria-pressed="true"] { outline: 3px solid Highlight; outline-offset: -3px; }
+  .tabs a[aria-current], .sidebar a[aria-current], .areas a[aria-current], .calendar a[aria-current], .button[aria-current], .button[aria-pressed="true"] { outline: 3px solid Highlight; outline-offset: -3px; }
 }
 
 /* ===== Virar a página (components/page-turn.tsx) =====

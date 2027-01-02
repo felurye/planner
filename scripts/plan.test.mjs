@@ -1,6 +1,6 @@
 // Autoteste do plano de ação: node scripts/plan.test.mjs
 import assert from "node:assert/strict";
-const { inWeek, periodOf, periods, byMonth, progress, mondayOf, addDays } = await import("../src/planners/anual/plan.ts");
+const { inWeek, periodOf, periods, byMonth, progress, mondayOf, addDays, isDate, datesBetween, longDate } = await import("../src/planners/anual/plan.ts");
 const step = (x) => ({ id: "a", title: "", rhythm: "semanal", times: 1, start: "2027-01-01", end: "", ...x });
 const noop = () => false;
 
@@ -37,7 +37,7 @@ assert.deepEqual(inWeek(step({ times: 3 }), "2027", "2027-01-06", () => true), {
 assert.equal(inWeek(step({ rhythm: "mensal" }), "2027", "2027-01-06", noop).total, 0);
 
 // Virada de ano: vêm as áreas e só as metas escolhidas, sem marcações nem prazos, e sem passar por cima do que já existe.
-const { plannerYears, carryEntries, isYearInUse, readRecords } = await import("../src/planners/anual/year-turn.ts");
+const { plannerYears, carryEntries, isYearInUse, readRecords, countDiaryDays } = await import("../src/planners/anual/year-turn.ts");
 const old = {
   "2026.areas": "saude,x1", "2026.areas.minhas": "x1", "2026.area.x1.nome": "Ateliê", "2026.area.saude.nome": "Corpo",
   "2026.meta.ids": "m1,m2", "2026.meta.m1.titulo": "Correr", "2026.meta.m1.area": "x1", "2026.meta.m1.acoes": "a1", "2026.meta.m2.titulo": "Outra",
@@ -76,5 +76,26 @@ assert.deepEqual(plannerYears({}, new Date(2027, 0, 5)), ["2027"]);
 assert.deepEqual(plannerYears({}, new Date(2027, 10, 30)), ["2027"]);
 assert.deepEqual(plannerYears({}, new Date(2027, 11, 1)), ["2028"]);
 assert.deepEqual(plannerYears({ "2028.palavra": "calma" }, new Date(2027, 0, 5)), ["2027", "2028"]);
+
+// Diário: um dia com humor ou texto já põe o ano em uso.
+assert.ok(isYearInUse({ "2027.dia.2027-01-05.humor": "calma" }, "2027"));
+assert.equal(countDiaryDays({ "2027.dia.2027-01-05.humor": "calma", "2027.dia.2027-01-05.texto": "a", "2027.dia.2027-01-06.texto": "b", "2026.dia.2026-01-01.texto": "c" }, "2027"), 2);
+assert.equal(countDiaryDays({ "2027.dia.2027-01-05.texto": " \n" }, "2027"), 0);
 assert.ok(isYearInUse({ "2028.area.saude.nome": "Corpo" }, "2028"));
+assert.ok(isDate("2028-02-29"));
+for (const d of ["2027-02-29", "2027-2-9", "2027-13-01", "", "x"]) assert.ok(!isDate(d), d);
+assert.equal(datesBetween("2027-02-27", "2027-03-01").length, 3);
+assert.equal(longDate("2027-01-02", true), "Sábado, 2 de janeiro");
+
+const { EMOTIONS, FAMILIES, emotionsOf, splitMoods, toggleMood, readDay, countByDay } = await import("../src/planners/anual/emotions.ts");
+// Os ids ficam gravados na pasta das pessoas: mudar um apaga humores já anotados.
+assert.equal(Object.keys(EMOTIONS).join(), "alegria,animacao,orgulho,surpresa,amor,carinho,gratidao,saudade,calma,alivio,satisfacao,esperanca,cansaco,tedio,apatia,confusao,tristeza,solidao,decepcao,culpa,ansiedade,estresse,medo,vergonha,irritacao,raiva,frustracao,inveja");
+for (const f of Object.keys(FAMILIES)) assert.equal(emotionsOf(f).length, 4, f);
+for (const e of Object.values(EMOTIONS)) assert.doesNotMatch(e.art, /undefined|NaN/);
+assert.deepEqual(splitMoods("calma,constructor,,calma,amor"), ["calma", "amor"]);
+assert.equal(toggleMood("", "calma"), "calma");
+assert.equal(toggleMood("calma,amor", "calma"), "amor"); // a segunda passa a pintar o dia
+assert.equal(toggleMood("calma,amor,medo", "raiva"), "calma,amor,medo");
+assert.deepEqual(readDay({ "2026.dia.2026-12-31.humor": "amor", "2026.dia.2026-12-31.texto": " " }, "2026-12-31"), { date: "2026-12-31", moods: ["amor"], hasText: false });
+assert.deepEqual(countByDay([["up", "up"], ["down", "up"], []]), [["up", 2], ["down", 1]]);
 console.log("plano ok");

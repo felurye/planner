@@ -5,15 +5,18 @@ import type { ReactNode } from "react";
 import { readYear } from "@/planners/anual/year";
 import { YearlyCover, areaColors } from "@/planners/anual/areas";
 import { isoLocal, yearlyName } from "@/planners/anual/plan";
-import { isYearInUse, plannerYears, readRecords } from "@/planners/anual/year-turn";
+import { countDiaryDays, isYearInUse, plannerYears, readRecords } from "@/planners/anual/year-turn";
 import { notebooks as readingNotebooks, readings, readKeys, READINGS_NAME, type NotebookId } from "@/planners/literario";
 import { ProgressBar } from "./yearly";
 import { Cover, ReadingsCover } from "./cover";
+import { TodayMood } from "./moods";
+import { PlannerStore } from "./store";
 import { useValues } from "./vault";
 
 type Notebook = { href: string; name: string; cover: ReactNode; summary: string; pattern: string; done?: number; shortcuts: [string, string][]; inUse: boolean };
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+const sentence = (parts: string[]) => `${new Intl.ListFormat("pt-BR").format(parts)}.`;
 
 export function Dashboard() {
   const reading = useValues("literario");
@@ -29,13 +32,18 @@ export function Dashboard() {
     const href = `/anual/${year}`;
     const inUse = isYearInUse(yearly, year);
     const tracked = habits.length + readRecords(yearly, year).length;
+    const diaryDays = countDiaryDays(yearly, year);
     return {
       href, name: yearlyName(year), cover: <YearlyCover year={year} />, pattern: "interior", inUse,
       summary: inUse
-        ? `${plural(scenes.length, "cena no board", "cenas no board")}, ${plural(goals.length, "meta", "metas")}${tracked ? ` e ${plural(tracked, "hábito ou registro", "hábitos e registros")}` : ""}.`
+        ? sentence([
+            plural(scenes.length, "cena no board", "cenas no board"), plural(goals.length, "meta", "metas"),
+            ...(tracked ? [plural(tracked, "hábito ou registro", "hábitos ou registros")] : []),
+            ...(diaryDays ? [plural(diaryDays, "dia no diário", "dias no diário")] : []),
+          ])
         : "Vision board, metas e plano de ação para acompanhar o ano.",
       done: goals.length ? goals.reduce((t, m) => t + summary(m).done, 0) / goals.length : undefined,
-      shortcuts: [["Vision board", `${href}/visao`], ["Metas", `${href}/metas`], ["Rotina", `${href}/semana`]],
+      shortcuts: [["Vision board", `${href}/visao`], ["Metas", `${href}/metas`], ["Rotina", `${href}/semana`], ["Diário", `${href}/diario`]],
     };
   });
 
@@ -81,6 +89,7 @@ export function Dashboard() {
             <Link className="button solid" href={`/anual/${currentYear}/semana`}>Marcar a semana</Link>
           </section>
         )}
+        <PlannerStore planner="anual"><TodayMood /></PlannerStore>
         {inUse.length > 0 && (
           <section>
             <h2>Em uso</h2>

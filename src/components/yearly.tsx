@@ -11,6 +11,7 @@ const TABS = [
   { path: "/visao", name: "Vision board", color: "#A23F29" },
   { path: "/metas", name: "Metas", color: "#28675E" },
   { path: "/semana", name: "Rotina", color: "#304D73" },
+  { path: "/diario", name: "Diário", color: "#8D3046" },
   { path: "/panorama", name: "Panorama", color: "#8A4B12" },
 ];
 

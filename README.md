@@ -17,6 +17,7 @@ Planner pessoal ilustrado, em português: vision board, metas e leituras em cade
 - Vision board com várias fotos por área, do aparelho ou por link, inclusive do Pinterest. Você escolhe as áreas, os nomes e as estampas.
 - Metas com plano de ação: passos diários, semanais, mensais, trimestrais ou únicos.
 - Rotina para marcar os passos das metas, hábitos e registros (o que só se conta, como um remédio), e panorama do ano.
+- Diário com o humor de cada dia, em 28 emoções ilustradas, um texto livre e o painel de cores da semana, do mês e do ano.
 - Na virada, as áreas e as metas que continuam vão para o ano seguinte, que abre em dezembro.
 
 **Planner literário**

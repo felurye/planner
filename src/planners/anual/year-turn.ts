@@ -3,10 +3,15 @@ type Entries = Record<string, string>;
 /** Listas são guardadas como ids separados por vírgula. */
 export const splitIds = (list = "") => list.split(",").filter(Boolean);
 
+/** Quantos dias do ano têm algo no diário. */
+export const countDiaryDays = (v: Entries, year: string) =>
+  new Set(Object.keys(v).filter((k) => k.startsWith(`${year}.dia.`) && v[k].trim()).map((k) => k.split(".")[2])).size;
+
 /** Itens removidos em versões antigas deixaram campos soltos; só conta o que ainda aparece em alguma tela. */
 export const isYearInUse = (v: Entries, year: string) =>
   ["palavra", "intencao", "deixar", "visao.ids", "meta.ids", "areas", "areas.minhas", "fechamento", "rotina.ids", "registro.ids"].some((c) => v[`${year}.${c}`])
-  || Object.keys(v).some((k) => k.startsWith(`${year}.area.`) && v[k]); // só renomear uma área já é usar o ano
+  || Object.keys(v).some((k) => k.startsWith(`${year}.area.`) && v[k]) // só renomear uma área já é usar o ano
+  || countDiaryDays(v, year) > 0;
 
 /**
  * O ano atual e depois os que passaram, do mais recente ao mais antigo.

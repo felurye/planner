@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { MoodCounts, YearMoods } from "@/components/moods";
 import { ProgressBar } from "@/components/yearly";
 import { YearClosing } from "@/components/year-turn";
 import { when } from "@/components/record-row";
 import { useSelection } from "@/components/store";
 import { areaColors } from "@/planners/anual/areas";
+import { readDay } from "@/planners/anual/emotions";
 import { useYear, useYearData } from "@/planners/anual/use-year";
-import { MONTHS, shortDate, byMonth, progress, type Step } from "@/planners/anual/plan";
+import { MONTHS, datesBetween, shortDate, byMonth, progress, type Step } from "@/planners/anual/plan";
 import { readRecords, type TrackedRecord } from "@/planners/anual/year-turn";
 
 export default function Panorama() {
@@ -20,11 +22,14 @@ export default function Panorama() {
     };
   });
   const records = useSelection((v) => readRecords(v, year));
-  if (goals.length + habits.length + records.length === 0) {
+  const days = useSelection((v) => datesBetween(`${year}-01-01`, `${year}-12-31`).map((d) => readDay(v, d)));
+  const hasMoods = days.some((d) => d.moods.length > 0);
+  const hasPlans = goals.length + habits.length + records.length > 0;
+  if (!hasPlans && !hasMoods) {
     return (
       <section className="page grid-paper">
         <h1>{year} em panorama</h1>
-        <p>O panorama aparece quando houver <Link href={`/anual/${year}/metas`}>metas</Link> ou <Link href={`/anual/${year}/semana/acompanhar`}>hábitos e registros</Link>.</p>
+        <p>O panorama aparece quando houver <Link href={`/anual/${year}/metas`}>metas</Link>, <Link href={`/anual/${year}/semana/acompanhar`}>hábitos e registros</Link> ou emoções anotadas no <Link href={`/anual/${year}/diario`}>Diário</Link>.</p>
         <YearClosing />
       </section>
     );
@@ -34,7 +39,7 @@ export default function Panorama() {
     <section className="page grid-paper panorama">
       <header>
         <h1>{year} em panorama</h1>
-        <p>Cada azulejo é um mês e se preenche com o que você marcou. Na barra, o traço mostra o ritmo esperado até hoje.</p>
+        {hasPlans && <p>Cada azulejo é um mês e se preenche com o que você marcou. Na barra, o traço mostra o ritmo esperado até hoje.</p>}
       </header>
       <YearClosing />
       {goals.map((m) => (
@@ -60,6 +65,15 @@ export default function Panorama() {
         <article style={areaColors("interior")}>
           <header><h2><Link href={`/anual/${year}/semana/acompanhar`}>Registros</Link></h2></header>
           <RecordsTable records={records} />
+        </article>
+      )}
+      {hasMoods && (
+        <article style={areaColors("afetos")}>
+          <header><h2><Link href={`/anual/${year}/diario?ver=ano`}>Humor</Link></h2></header>
+          <div className="moods">
+            <YearMoods year={year} days={days} />
+            <div className="mood-summary"><MoodCounts days={days} period="no ano" families /></div>
+          </div>
         </article>
       )}
     </section>
